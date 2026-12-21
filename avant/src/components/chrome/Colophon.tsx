@@ -1,7 +1,17 @@
+import Link from "next/link";
 import { artworks } from "@/data/art";
 import { siteConfig } from "@/data/site-config";
 import { commonsPageUrl } from "@/lib/wikimedia";
 import s from "./Colophon.module.css";
+
+const FOOTER_LINKS = [
+  { href: "/#redesign", label: "Redesign" },
+  { href: "/#build", label: "From scratch" },
+  { href: "/active-jobs", label: "Episode 01" },
+  { href: "/readme", label: "Studio" },
+  { href: "/client-brief", label: "Start a project" },
+  { href: "/archive", label: "0,10", title: "Archive. Locked." },
+];
 
 /** Footer as a catalogue colophon: who made it, where to find us, and where every picture came from. */
 export function Colophon() {
@@ -44,6 +54,18 @@ export function Colophon() {
           </nav>
         </div>
       </div>
+
+      <nav aria-label="Footer" className={s.sitemap}>
+        <ul>
+          {FOOTER_LINKS.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="label" title={l.title}>
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <section aria-labelledby="credits-title" className={s.credits}>
         <h2 id="credits-title" className="label">

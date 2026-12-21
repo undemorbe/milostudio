@@ -21,8 +21,9 @@
 }
 
 .something {
-  --w: 50;
-  font-size: 20.4cqi;
+  --w: 64;
+  font-size: 15.1cqi;
+  letter-spacing: 0;
   color: var(--klein);
 }
 

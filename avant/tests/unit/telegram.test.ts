@@ -5,9 +5,10 @@ import { createTelegramNotifier } from "@/lib/telegram/client";
 const brief = {
   businessName: "Joe's <Bagels>",
   websiteOrInstagram: "@joes",
-  services: ["website", "merch"] as ("website" | "merch")[],
+  services: ["redesign"] as ("redesign" | "build" | "unsure")[],
   contact: "joe@joes.nyc",
   notes: "",
+  featureInSeries: false,
   company: "",
 };
 
@@ -16,9 +17,22 @@ describe("formatBriefMessage", () => {
     const msg = formatBriefMessage(brief, new Date("2026-12-20T15:00:00Z"));
     expect(msg).toContain("NEW CLIENT BRIEF — MILO VISUAL LAB");
     expect(msg).toContain("Business: Joe's <Bagels>");
-    expect(msg).toContain("Services: Website Redesign, Merch & Packaging");
+    expect(msg).toContain("Project: Redesign an existing site");
+    expect(msg).toContain("Current site / IG: @joes");
     expect(msg).toContain("Notes: —");
     expect(msg).toMatch(/Received: .*2026/);
+  });
+
+  it("marks a missing current site instead of printing an empty line", () => {
+    const msg = formatBriefMessage({ ...brief, services: ["build"], websiteOrInstagram: "" }, new Date("2026-12-20T15:00:00Z"));
+    expect(msg).toContain("Project: New site from scratch");
+    expect(msg).toContain("Current site / IG: none yet");
+  });
+
+  it("flags a series application so it stands out in the chat", () => {
+    expect(formatBriefMessage(brief, new Date()).includes("Series:")).toBe(false);
+    const msg = formatBriefMessage({ ...brief, featureInSeries: true }, new Date("2026-12-20T15:00:00Z"));
+    expect(msg).toContain("Series: YES, wants to be featured in an episode");
   });
 });
 

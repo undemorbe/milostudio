@@ -1,0 +1,20 @@
+.watch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.lead {
+  opacity: 0.7;
+}
+
+.link {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.soon em {
+  font-style: normal;
+  opacity: 0.6;
+}

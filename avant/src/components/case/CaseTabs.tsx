@@ -22,6 +22,17 @@ export function CaseTabs({ categories }: { categories: CaseCategory[] }) {
   };
 
   const cat = categories[active];
+
+  // One deliverable needs no tabs: show it straight.
+  if (categories.length === 1) {
+    return (
+      <div className={s.panel}>
+        <Diptych category={cat} />
+        <Changes list={cat.changes} />
+      </div>
+    );
+  }
+
   return (
     <div>
       <div role="tablist" aria-label="Concept deliverables" className={s.tabs} onKeyDown={onKey}>
@@ -45,15 +56,21 @@ export function CaseTabs({ categories }: { categories: CaseCategory[] }) {
       </div>
       <div role="tabpanel" id={`${base}-panel-${cat.id}`} aria-labelledby={`${base}-tab-${cat.id}`} className={s.panel}>
         <Diptych key={cat.id} category={cat} />
-        <div className={s.changes}>
-          <h3 className="label">What changed</h3>
-          <ol>
-            {cat.changes.map((ch) => (
-              <li key={ch}>{ch}</li>
-            ))}
-          </ol>
-        </div>
+        <Changes list={cat.changes} />
       </div>
+    </div>
+  );
+}
+
+function Changes({ list }: { list: string[] }) {
+  return (
+    <div className={s.changes}>
+      <h3 className="label">What changed</h3>
+      <ol>
+        {list.map((ch) => (
+          <li key={ch}>{ch}</li>
+        ))}
+      </ol>
     </div>
   );
 }

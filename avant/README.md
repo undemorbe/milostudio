@@ -1,11 +1,24 @@
 # Milo Visual Lab — avant-garde fork
 
-An experimental version of the Milo Visual Lab site. Same studio, same pages, same APIs, a different argument:
+An experimental version of the Milo Visual Lab site, built to sell two things and nothing else:
 
-> **The avant-garde always worked for shops.**
-> Malevich designed teapots, Mayakovsky and Rodchenko signed their ads "advertising constructors", Popova printed cotton for a factory, Schwitters ran an ad agency in Hanover. Milo does the same for Brooklyn's delis.
+1. **Redesign** of an existing website.
+2. **Development from scratch** of a new one.
 
-The site is built as an exhibition. Real public-domain paintings hang on its walls with museum labels; the studio's work hangs next to them.
+The studio's own series is the proof: every episode is one public redesign. The home page goes offer → the two products → the series (flip an episode before/after) → one team from design to code → process → FAQ → brief. Every section answers one question a buyer has.
+
+Real public-domain paintings hang on its walls with museum labels, each with one job: Stella's bridge is the hero you can "redesign" with the cursor, Malevich's *Black Square* is the zero a build starts from, Lissitzky's Proun cube is drawn flat and then built in CSS 3D next to it.
+
+## Where the words live
+
+| File | What |
+| --- | --- |
+| `src/data/offer.ts` | The two products, capabilities, process, FAQ. Prices and durations are deliberately absent. |
+| `src/data/series.ts` | The series: name (placeholder, change it here), format, casting copy, disclosure. |
+| `src/data/cases.ts` | Episodes (one case = one episode): before/after mockups, what changed, vote. |
+| `src/lib/validation/brief.ts` | Brief options: redesign / build / not sure, plus the "feature us in the series" opt-in. |
+
+Business promises written into the copy that the owner should confirm: fixed price and scope in writing before work starts; the client owns code, files, domain and accounts; CMS editing by the client; work with businesses outside NYC.
 
 ## Run it
 
@@ -49,13 +62,10 @@ Catalogue data lives in `src/data/art.ts`. `tests/unit/art.test.ts` checks every
 | Fig. | Work | Where it hangs |
 | --- | --- | --- |
 | 1 | Joseph Stella, *Brooklyn Bridge*, 1919–20, Yale | Home hero, the "redesign" canvas |
-| 2 | Kazimir Malevich, *Black Square*, 1915, Tretyakov Gallery | Home closer, archive door |
-| 3 | Malevich, *Airplane Flying*, 1915, MoMA | Works: identity |
-| 4 | Malevich, *Boy with a Knapsack*, 1915, MoMA | Statement: Milo's "portrait" |
-| 5 | El Lissitzky, *Proun 99*, c. 1923–25, Yale | Works: website |
-| 6 | Lyubov Popova, *Painterly Architectonic*, 1918, Dallas Museum of Art | Commission |
-| 7 | Kurt Schwitters, *Merzz. 53. Red Bonbon*, 1920, Guggenheim | Works: merch |
-| 8 | Wassily Kandinsky, *Composition VIII*, 1923, Guggenheim | Process |
+| 2 | Kazimir Malevich, *Black Square*, 1915, Tretyakov Gallery | "From scratch" offer, archive door |
+| 3 | Malevich, *Boy with a Knapsack*, 1915, MoMA | Studio page: Milo's "portrait" |
+| 4 | El Lissitzky, *Proun 99*, c. 1923–25, Yale | "Designed. Then built." with the CSS cube |
+| 5 | Lyubov Popova, *Painterly Architectonic*, 1918, Dallas Museum of Art | Brief page |
 
 ## Art direction
 
@@ -80,6 +90,8 @@ Catalogue data lives in `src/data/art.ts`. `tests/unit/art.test.ts` checks every
 - **Scroll-driven animation** (`animation-timeline: view()`) behind `@supports`; no JS scroll listeners.
 - **Duotone paintings** through an SVG filter (carbon → Klein → gesso) that lifts on hover.
 - **Masthead in `mix-blend-mode: difference`** so it reads on gesso, carbon and Klein sections alike.
-- **Pages as gallery rooms:** Exhibit Nº01 (case + vote), Commission (the brief form as a contract), 0,10 (the archive lock inside *Black Square*), Statement (README as an artist statement), 404 "Wrong block."
+- **Micro 3D, no libraries:** offer visuals lean toward the cursor with a moving glare and layered depth (`components/motion/Tilt`); episodes flip in 3D from before to after (`components/series/EpisodeFlip`, turns once by itself on first view); Lissitzky's cube as six CSS planes (`components/motion/Cube`); process glyphs turn over as they scroll in; buttons sit on a hard shadow and press into the page; FAQ answers open with animated height (`::details-content`). Every piece is off for touch (tilt) or for `prefers-reduced-motion`.
+- **A "now showing" ribbon** for the current episode, tilted across the page and clipped so it never widens it.
+- **Pages:** home (offer + series), Episode 01 (before/after slider + vote + casting for the next episode), brief (project type + series opt-in), Studio (statement, why the avant-garde, palette), 0,10 (the archive lock inside *Black Square*, linked from the footer), 404 "Wrong block."
 
 The repo root `tsconfig.json` and `eslint.config.mjs` exclude `avant/`, so the fork is type-checked and linted only by its own configs.

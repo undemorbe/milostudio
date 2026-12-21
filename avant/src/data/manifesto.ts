@@ -1,6 +1,3 @@
-import type { ArtworkId } from "./art";
-import type { Service } from "./services";
-
 /**
  * Copy for the avant fork. Every historical line here was checked against museum or
  * collection sources before it went in; keep it that way. No claims about real shops.
@@ -28,31 +25,7 @@ export const theses: Thesis[] = [
   },
   {
     year: "2026",
-    text: "Milo, 19, Williamsburg. Delis, bakeries, corner shops. Same job, new block.",
-  },
-];
-
-/** Each service hangs next to a painting that already did that job. */
-export type Work = { service: Service["id"]; art: ArtworkId; shape: "frame" | "circle" | "slant"; why: string };
-
-export const works: Work[] = [
-  {
-    service: "website",
-    art: "proun-99",
-    shape: "frame",
-    why: "Lissitzky called his Prouns the station where you change from painting to architecture. A website is architecture you scroll.",
-  },
-  {
-    service: "merch",
-    art: "red-bonbon",
-    shape: "circle",
-    why: "Schwitters glued wrappers, tickets and labels into pictures. Packaging was always art. Most of it just gets thrown away; we design the kind people keep.",
-  },
-  {
-    service: "identity",
-    art: "airplane-flying",
-    shape: "slant",
-    why: "A few rectangles, four colors and one rule about how they move. Malevich called it Suprematism. We call it a brand guide.",
+    text: "Milo Visual Lab, Brooklyn. Websites for delis, bakeries and corner shops. Same job, new medium.",
   },
 ];
 

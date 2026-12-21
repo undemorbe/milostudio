@@ -183,6 +183,8 @@ textarea {
   border: 2px solid var(--carbon);
   background: var(--bg);
   color: var(--fg);
+  /* Micro 3D: a printed block that sits on a hard shadow and gets pressed into the page. */
+  box-shadow: 4px 4px 0 var(--depth, var(--carbon));
   font-family: var(--font-text), sans-serif;
   font-size: 14px;
   font-weight: 600;
@@ -192,6 +194,7 @@ textarea {
   cursor: pointer;
   transition:
     transform 220ms var(--ease),
+    box-shadow 220ms var(--ease),
     background-color 160ms var(--ease);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -204,15 +207,19 @@ textarea {
   flex: none;
 }
 .btn:hover {
-  transform: rotate(-2deg);
+  transform: translate(-2px, -2px) rotate(-2deg);
+  box-shadow: 7px 7px 0 var(--depth, var(--carbon));
 }
 .btn:active {
-  transform: rotate(-2deg) translateY(1px);
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--depth, var(--carbon));
+  transition-duration: 60ms;
 }
 .btn:disabled {
   cursor: not-allowed;
   opacity: 0.55;
   transform: none;
+  box-shadow: none;
 }
 .btn[data-tone="klein"] {
   --bg: var(--klein);
@@ -230,6 +237,7 @@ textarea {
 .btn[data-tone="line"] {
   --bg: transparent;
   --fg: currentColor;
+  --depth: currentColor;
   border-color: currentColor;
 }
 .btn[data-tone="line"]::before {

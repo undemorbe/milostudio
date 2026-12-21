@@ -4,7 +4,7 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import Image from "next/image";
 import type { ComponentType } from "react";
 import type { CaseVisual } from "@/data/cases";
-import { DeliMerchAfter, DeliMerchBefore, DeliWebAfter, DeliWebBefore } from "./mockups/DeliMockups";
+import { DeliWebAfter, DeliWebBefore } from "./mockups/DeliMockups";
 import { ScaleToFit } from "./mockups/ScaleToFit";
 
 /*
@@ -18,8 +18,6 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variab
 const MOCKUPS: Record<string, { component: ComponentType<{ compact?: boolean }>; size: [number, number]; compactSize?: [number, number] }> = {
   "deli-web-before": { component: DeliWebBefore, size: [860, 640] },
   "deli-web-after": { component: DeliWebAfter, size: [860, 640], compactSize: [340, 650] },
-  "deli-merch-before": { component: DeliMerchBefore, size: [860, 640] },
-  "deli-merch-after": { component: DeliMerchAfter, size: [860, 640] },
 };
 
 const fill = { position: "absolute", inset: 0 } as const;

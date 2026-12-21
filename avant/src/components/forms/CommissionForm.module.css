@@ -100,7 +100,12 @@
   border-color: var(--vermilion);
 }
 
-.service[aria-checked="true"] {
+.service:has(input:focus-visible) {
+  outline: 3px solid var(--klein);
+  outline-offset: 3px;
+}
+
+.service:has(input:checked) {
   background: var(--carbon);
   color: var(--gesso);
 }
@@ -125,10 +130,24 @@
   transform: rotate(var(--tilt));
 }
 
-.service[aria-checked="true"] .mark {
+.service:has(input:checked) .mark {
   background: var(--vermilion);
   border-color: var(--vermilion);
   opacity: 1;
+}
+
+/* The series opt-in sits apart from the project choice: it adds to any of them. */
+.series {
+  margin-top: 14px;
+  border-style: dashed;
+  padding-block: 12px;
+}
+
+.seriesHint {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.75;
 }
 
 .error {
@@ -201,10 +220,4 @@
 
 .sentActions :global(.btn) {
   color: var(--gesso);
-}
-
-@media (min-width: 640px) {
-  .services {
-    grid-template-columns: 1fr 1fr;
-  }
 }

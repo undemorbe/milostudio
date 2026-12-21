@@ -18,7 +18,7 @@ export default function NotFound() {
       <p className="measure">This wall is bare. Malevich might call it a masterpiece; we call it a broken link.</p>
       <div>
         <Link href="/" className="btn" data-tone="klein">
-          Back to the manifesto
+          Back to the studio
         </Link>
       </div>
     </main>

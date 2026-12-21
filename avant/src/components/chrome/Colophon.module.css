@@ -104,3 +104,20 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.sitemap ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  padding-block: 24px;
+  border-top: 1px solid rgb(238 231 215 / 0.2);
+}
+
+.sitemap a {
+  text-decoration: none;
+}
+
+.sitemap a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}

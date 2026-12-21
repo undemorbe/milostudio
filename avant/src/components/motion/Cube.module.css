@@ -1,0 +1,94 @@
+.scene {
+  --half: calc(var(--size) / 2);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  perspective: calc(var(--size) * 5);
+}
+
+.cube {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(-38deg);
+  animation: turn 22s linear infinite;
+}
+
+.scene:hover .cube {
+  animation-duration: 6s;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(12 12 13 / 0.35);
+  backface-visibility: hidden;
+}
+
+/* Proun 99: white, black and a grey, troweled face. */
+.face[data-face="front"] {
+  background: #f4f1ea;
+  transform: translateZ(var(--half));
+}
+.face[data-face="left"] {
+  background: var(--carbon);
+  transform: rotateY(-90deg) translateZ(var(--half));
+}
+.face[data-face="top"] {
+  background:
+    radial-gradient(circle at 30% 40%, rgb(255 255 255 / 0.25), transparent 40%),
+    radial-gradient(circle at 70% 70%, rgb(0 0 0 / 0.12), transparent 45%),
+    #a7a399;
+  transform: rotateX(90deg) translateZ(var(--half));
+}
+/* The sides Lissitzky never showed get the studio's colors. */
+.face[data-face="right"] {
+  background: var(--klein);
+  transform: rotateY(90deg) translateZ(var(--half));
+}
+.face[data-face="back"] {
+  background: var(--vermilion);
+  transform: rotateY(180deg) translateZ(var(--half));
+}
+.face[data-face="bottom"] {
+  background: var(--viridian);
+  transform: rotateX(-90deg) translateZ(var(--half));
+}
+
+.shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -28%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(12 12 13 / 0.35), transparent);
+  animation: breathe 22s linear infinite;
+}
+
+.scene:hover .shadow {
+  animation-duration: 6s;
+}
+
+@keyframes turn {
+  from {
+    transform: rotateX(-24deg) rotateY(-38deg);
+  }
+  to {
+    transform: rotateX(-24deg) rotateY(322deg);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scaleX(0.8);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cube,
+  .shadow {
+    animation: none;
+  }
+}

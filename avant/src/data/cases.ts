@@ -10,7 +10,7 @@ export type CaseVisual =
   | { kind: "image"; src: string; alt: string; caption: string; width: number; height: number };
 
 export type CaseCategory = {
-  id: "website" | "merch";
+  id: "website";
   label: string;
   before: CaseVisual;
   after: CaseVisual;
@@ -44,7 +44,7 @@ export const cases: CaseStudy[] = [
     neighborhood: "Carroll Gardens, Brooklyn",
     status: "INDEPENDENT CONCEPT REDESIGN",
     summary:
-      "An iconic Brooklyn appetizing deli with a neighborhood soul. We imagined a refreshed mobile experience and a small merch capsule that feels current without losing what makes the place special.",
+      "An iconic Brooklyn appetizing deli with a neighborhood soul. We redesigned its mobile site as a concept: what's in the case, the hours and the order button first, without losing what makes the place special.",
     disclosure:
       "Independent, speculative concept made by Milo Visual Lab for portfolio and storytelling. Not commissioned, approved or endorsed by Shelsky's of Brooklyn. The 'before' panels are a generic illustration of a typical older small-business site, not a capture of Shelsky's actual website.",
     palette: [
@@ -66,10 +66,6 @@ export const cases: CaseStudy[] = [
       {
         title: "Butcher paper, navy, one red",
         body: "Warm paper as the base, counter navy for structure and a single sign-red for anything you tap. Lox pink shows up only on food, where it belongs.",
-      },
-      {
-        title: "Merch people would actually wear",
-        body: "A tote and a crewneck that look like something you'd buy at the counter, not conference swag. Small type, a hand-drawn bagel, the neighborhood name.",
       },
     ],
     categories: [
@@ -94,27 +90,6 @@ export const cases: CaseStudy[] = [
           "One red for actions, so the next tap is always obvious.",
         ],
       },
-      {
-        id: "merch",
-        label: "MERCH & PACKAGING",
-        before: {
-          kind: "mockup",
-          id: "deli-merch-before",
-          alt: "Illustration of generic deli packaging: a plain white cup and a brown paper bag with a sticker label.",
-          caption: "Illustration: generic takeaway packaging, not Shelsky's actual packaging.",
-        },
-        after: {
-          kind: "mockup",
-          id: "deli-merch-after",
-          alt: "Concept merch capsule: cream coffee cup with navy band and red lettering, a canvas tote with a hand-drawn bagel and the words Carroll Gardens.",
-          caption: "Concept: cup, tote and deli wrap, by Milo Visual Lab.",
-        },
-        changes: [
-          "A cup band and wrap that work at any size, from sticker to storefront.",
-          "A tote people carry outside the neighborhood, so the shop travels with them.",
-          "Same two typefaces and palette as the website, so it reads as one shop.",
-        ],
-      },
     ],
     votePrompt: "SHOULD THIS CONCEPT MAKE THE CUT?",
     voteOptions: [
@@ -124,7 +99,7 @@ export const cases: CaseStudy[] = [
     share: {
       title: "Shelsky's, reimagined — Milo Visual Lab #01",
       description:
-        "An independent concept redesign of a Brooklyn appetizing classic: mobile site, menu and a small merch capsule. Vote on it.",
+        "An independent concept redesign of a Brooklyn appetizing classic's mobile site and menu. Drag before and after.",
     },
   },
 ];

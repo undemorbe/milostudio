@@ -1,0 +1,66 @@
+/* Clips the tilted ribbon's ends sideways only, so it never widens the page. */
+.frame {
+  overflow-x: clip;
+  padding-block: 28px;
+}
+
+.ribbon {
+  position: relative;
+  z-index: 2;
+  margin-inline: -4vw;
+  overflow: hidden;
+  border-block: 2px solid var(--carbon);
+  background: var(--vermilion);
+  color: var(--carbon);
+  transform: rotate(-2.5deg);
+}
+
+.ribbon[data-tone="klein"] {
+  background: var(--klein);
+  color: var(--gesso);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  padding-block: 14px;
+  font-size: 15px;
+  animation: crawl 38s linear infinite;
+}
+
+.ribbon:hover .track {
+  animation-play-state: paused;
+}
+
+.run {
+  display: flex;
+  flex: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  white-space: nowrap;
+}
+
+/* A tiny suprematist square between items. */
+.sep {
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  transform: rotate(var(--tilt));
+}
+
+@keyframes crawl {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

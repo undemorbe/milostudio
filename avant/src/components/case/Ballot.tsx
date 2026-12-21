@@ -118,7 +118,7 @@ export function Ballot({ study }: { study: CaseStudy }) {
 
   return (
     <section id="vote" aria-labelledby="vote-title" className={s.ballot}>
-      <p className="label">Ballot · Exhibit {study.number}</p>
+      <p className="label">Ballot · Episode {study.number.replace("#", "")}</p>
       <h2 id="vote-title" className={`${s.title} display`}>
         {study.votePrompt}
       </h2>

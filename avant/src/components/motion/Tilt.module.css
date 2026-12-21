@@ -1,0 +1,41 @@
+.tilt {
+  perspective: 1000px;
+}
+
+.surface {
+  position: relative;
+  height: 100%;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease);
+}
+
+.tilt[data-live]:hover .surface {
+  transition-duration: 140ms;
+}
+
+/* Glare: a light that follows the cursor across the surface. */
+.tilt[data-live] .surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.28), transparent 55%);
+  mix-blend-mode: soft-light;
+  transition: opacity 300ms var(--ease);
+}
+
+.tilt[data-live]:hover .surface::after {
+  opacity: 1;
+}
+
+/* `translate` composes with any rotate/transform the child already has. */
+.surface :global([data-depth="1"]) {
+  translate: 0 0 28px;
+}
+
+.surface :global([data-depth="2"]) {
+  translate: 0 0 56px;
+}

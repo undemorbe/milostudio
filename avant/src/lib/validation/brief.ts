@@ -2,10 +2,9 @@ import { z } from "zod";
 
 /** Shared by the client form and the /api/brief route. */
 export const SERVICE_OPTIONS = [
-  { id: "website", label: "Website Redesign" },
-  { id: "merch", label: "Merch & Packaging" },
-  { id: "identity", label: "Brand Identity" },
-  { id: "episode", label: "Feature in an Episode" },
+  { id: "redesign", label: "Redesign an existing site" },
+  { id: "build", label: "New site from scratch" },
+  { id: "unsure", label: "Not sure yet, advise me" },
 ] as const;
 
 export type ServiceOptionId = (typeof SERVICE_OPTIONS)[number]["id"];
@@ -37,7 +36,13 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const briefSchema = z.object({
   businessName: requiredText(LIMITS.businessName, "Business name"),
-  websiteOrInstagram: requiredText(LIMITS.websiteOrInstagram, "Website or Instagram"),
+  /** Optional: a build from scratch may have no site or account yet. */
+  websiteOrInstagram: z
+    .string()
+    .optional()
+    .default("")
+    .transform(clean)
+    .pipe(z.string().max(LIMITS.websiteOrInstagram, { error: `Link is too long (max ${LIMITS.websiteOrInstagram} characters).` })),
   services: z
     .array(z.enum(serviceIds, { error: "Unknown service." }), { error: "Pick at least one option." })
     .max(serviceIds.length)
@@ -52,6 +57,8 @@ export const briefSchema = z.object({
     .default("")
     .transform(clean)
     .pipe(z.string().max(LIMITS.notes, { error: `Notes are too long (max ${LIMITS.notes} characters).` })),
+  /** Wants the project shown on camera as an episode of the studio's series. */
+  featureInSeries: z.boolean({ error: "Invalid series choice." }).optional().default(false),
   /** Honeypot. Humans never see or fill it. */
   company: z.string().max(200).optional().default(""),
 });

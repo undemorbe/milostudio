@@ -11,6 +11,7 @@ type Values = {
   services: ServiceOptionId[];
   contact: string;
   notes: string;
+  featureInSeries: boolean;
   company: string;
 };
 
@@ -23,24 +24,24 @@ const SERVER_ERRORS: Record<string, string> = {
   "payload-too-large": "That's a bit long. Trim the notes and try again.",
 };
 
-/** Suprematist marks for the service chips: one basic form per service. */
-const SERVICE_SHAPE: Record<ServiceOptionId, "square" | "circle" | "triangle" | "bar"> = {
-  website: "square",
-  merch: "circle",
-  identity: "triangle",
-  episode: "bar",
+/** Suprematist marks for the project options: one basic form per option. */
+const SERVICE_SHAPE: Record<ServiceOptionId, "square" | "circle" | "triangle"> = {
+  redesign: "square",
+  build: "triangle",
+  unsure: "circle",
 };
 
 const FIELD_ORDER: BriefField[] = ["businessName", "websiteOrInstagram", "services", "contact", "notes"];
 
 /** Same brief, validation and API as the main site; laid out as a commission contract. */
-export function CommissionForm({ initialService }: { initialService?: ServiceOptionId }) {
+export function CommissionForm({ initialService, initialSeries = false }: { initialService?: ServiceOptionId; initialSeries?: boolean }) {
   const [values, setValues] = useState<Values>({
     businessName: "",
     websiteOrInstagram: "",
     services: initialService ? [initialService] : [],
     contact: "",
     notes: "",
+    featureInSeries: initialSeries,
     company: "",
   });
   const [errors, setErrors] = useState<Partial<Record<BriefField, string>>>({});
@@ -59,8 +60,7 @@ export function CommissionForm({ initialService }: { initialService?: ServiceOpt
     if (errors[key as BriefField]) setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
-  const toggleService = (id: ServiceOptionId) =>
-    set("services", values.services.includes(id) ? values.services.filter((x) => x !== id) : [...values.services, id]);
+  const chooseService = (id: ServiceOptionId) => set("services", [id]);
 
   const focusFirstError = (errs: Partial<Record<BriefField, string>>) => {
     const first = FIELD_ORDER.find((k) => errs[k]);
@@ -107,16 +107,16 @@ export function CommissionForm({ initialService }: { initialService?: ServiceOpt
   if (phase.kind === "sent") {
     return (
       <div ref={sentRef} tabIndex={-1} className={s.sent} role="status" aria-live="polite">
-        <p className="label">Commission received</p>
+        <p className="label">Brief received</p>
         <p className={`${s.sentTitle} display`}>Signed. Sealed.</p>
-        <p className={s.sentBody}>We&apos;ll take a look at your brand and get back to you soon.</p>
+        <p className={s.sentBody}>We&apos;ll read it, look at what you have and reply with questions and next steps.</p>
         {phase.devMock && <p className={`${s.dev} label`}>Dev mode: Telegram isn&apos;t configured, so this brief was only printed to the server console.</p>}
         <div className={s.sentActions}>
           <Link href="/active-jobs" className="btn" data-tone="line">
-            See Exhibit Nº01
+            See the redesign case
           </Link>
           <Link href="/" className="btn" data-tone="line">
-            Back to the manifesto
+            Back to the studio
           </Link>
         </div>
       </div>
@@ -143,7 +143,7 @@ export function CommissionForm({ initialService }: { initialService?: ServiceOpt
         />
       </Field>
 
-      <Field n={2} id="websiteOrInstagram" label="Website or Instagram" error={errors.websiteOrInstagram}>
+      <Field n={2} id="websiteOrInstagram" label="Current site or Instagram" optional error={errors.websiteOrInstagram}>
         <input
           id="websiteOrInstagram"
           data-field="websiteOrInstagram"
@@ -152,7 +152,7 @@ export function CommissionForm({ initialService }: { initialService?: ServiceOpt
           autoCapitalize="none"
           autoCorrect="off"
           maxLength={LIMITS.websiteOrInstagram}
-          placeholder="@yourbrand or yoursite.com"
+          placeholder="yoursite.com, @yourbrand, or leave empty"
           value={values.websiteOrInstagram}
           onChange={(e) => set("websiteOrInstagram", e.target.value)}
           aria-invalid={!!errors.websiteOrInstagram}
@@ -163,32 +163,44 @@ export function CommissionForm({ initialService }: { initialService?: ServiceOpt
 
       <fieldset className={s.fieldset} aria-describedby={errors.services ? "services-error" : undefined}>
         <legend className={s.legend}>
-          <span className={`${s.num} display`}>3</span> What do you need? <span className={s.hint}>Pick one or more</span>
+          <span className={`${s.num} display`}>3</span> What do you need?
         </legend>
-        <div className={s.services} data-field="services" tabIndex={-1}>
-          {SERVICE_OPTIONS.map((o) => {
-            const on = values.services.includes(o.id);
-            return (
-              <button
-                key={o.id}
-                type="button"
-                role="checkbox"
-                aria-checked={on}
-                onClick={() => toggleService(o.id)}
-                className={s.service}
-                data-invalid={errors.services ? true : undefined}
-              >
-                <span className={s.mark} data-shape={SERVICE_SHAPE[o.id]} aria-hidden />
-                {o.label}
-              </button>
-            );
-          })}
+        <div className={s.services}>
+          {SERVICE_OPTIONS.map((o, i) => (
+            <label key={o.id} className={s.service} data-invalid={errors.services ? true : undefined}>
+              <input
+                type="radio"
+                name="service"
+                value={o.id}
+                checked={values.services.includes(o.id)}
+                onChange={() => chooseService(o.id)}
+                data-field={i === 0 ? "services" : undefined}
+                className="sr-only"
+              />
+              <span className={s.mark} data-shape={SERVICE_SHAPE[o.id]} aria-hidden />
+              {o.label}
+            </label>
+          ))}
         </div>
         {errors.services && (
           <p id="services-error" className={s.error}>
             {errors.services}
           </p>
         )}
+        <label className={`${s.service} ${s.series}`}>
+          <input
+            type="checkbox"
+            name="featureInSeries"
+            checked={values.featureInSeries}
+            onChange={(e) => set("featureInSeries", e.target.checked)}
+            className="sr-only"
+          />
+          <span className={s.mark} data-shape="bar" aria-hidden />
+          <span>
+            Feature us in the series
+            <span className={s.seriesHint}>Your project can become an episode. Optional.</span>
+          </span>
+        </label>
       </fieldset>
 
       <Field n={4} id="contact" label="Email or best contact" error={errors.contact}>
@@ -215,7 +227,7 @@ export function CommissionForm({ initialService }: { initialService?: ServiceOpt
           name="notes"
           rows={4}
           maxLength={LIMITS.notes}
-          placeholder="Tell us what's broken or what you're launching..."
+          placeholder="What should the site do? A menu and hours, booking, ordering, a store..."
           value={values.notes}
           onChange={(e) => set("notes", e.target.value)}
           aria-invalid={!!errors.notes}

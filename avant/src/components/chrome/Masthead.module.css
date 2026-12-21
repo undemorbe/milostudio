@@ -54,8 +54,33 @@
   transform: rotate(-4deg);
 }
 
+/* The one boxed link. In difference mode the box reads on every background. */
+.cta {
+  padding: 0 14px;
+  border: 2px solid currentColor;
+}
+
+.cta:hover {
+  background: currentColor;
+}
+
+.cta:hover > span {
+  color: #000;
+}
+
+.cta[aria-current="page"]::after,
+.cta:hover::after {
+  content: none;
+}
+
 .short {
   display: none;
+}
+
+@media (max-width: 900px) {
+  .wideOnly {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {

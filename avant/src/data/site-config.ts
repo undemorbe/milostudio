@@ -14,16 +14,16 @@ export const siteConfig = {
   name: "MILO VISUAL LAB",
   shortName: "Milo Visual Lab",
   tagline: "SMALL IDEAS. BIG CITY.",
-  supportingLine: "Rebuilding NYC's local legends: websites, merch & visual identity.",
+  supportingLine: "Website redesign and development from scratch for small businesses.",
   location: "BROOKLYN, NY",
   availability: "OPEN FOR WORK",
   timezone: "America/New_York",
   /** Set NEXT_PUBLIC_SITE_URL in the deployment environment. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   seo: {
-    title: "Milo Visual Lab — NYC Design Studio",
+    title: "Milo Visual Lab — website redesign and development, Brooklyn",
     description:
-      "Rebuilding NYC’s local legends — websites, merch & visual identity. Meet Milo and explore the latest design concept.",
+      "A Brooklyn web studio: we redesign websites and build new ones from scratch, and film the redesigns as a series. Flip through the latest episode.",
   },
   socials: [
     { id: "tiktok", label: "TikTok", href: null },

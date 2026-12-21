@@ -9,12 +9,9 @@ import type { CommonsFile } from "@/lib/wikimedia";
 export type ArtworkId =
   | "brooklyn-bridge"
   | "black-square"
-  | "airplane-flying"
   | "boy-with-knapsack"
   | "proun-99"
-  | "painterly-architectonic"
-  | "red-bonbon"
-  | "composition-8";
+  | "painterly-architectonic";
 
 export type Artwork = {
   id: ArtworkId;
@@ -67,18 +64,6 @@ export const artworks: Artwork[] = [
     alt: "Kazimir Malevich's Black Square: a black square on a white field, its paint cracked with age into a web of fine lines.",
   },
   {
-    id: "airplane-flying",
-    title: "Suprematist Composition: Airplane Flying",
-    artist: "Kazimir Malevich",
-    artistDied: 1935,
-    date: "1915",
-    completed: 1915,
-    medium: "Oil on canvas",
-    collection: "The Museum of Modern Art, New York",
-    file: { name: "Suprematist Composition - Airplane Flying (Malevich, 1915).jpg", hash: "7/73", width: 1660, height: 2000 },
-    alt: "Malevich's Airplane Flying: black, yellow, red and blue rectangles of different lengths tilt together across a white ground.",
-  },
-  {
     id: "boy-with-knapsack",
     title: "Painterly Realism of a Boy with a Knapsack – Color Masses in the Fourth Dimension",
     artist: "Kazimir Malevich",
@@ -113,35 +98,6 @@ export const artworks: Artwork[] = [
     collection: "Dallas Museum of Art",
     file: { name: "Lyubov Popova - Painterly Architectonics - 1982.10 - Dallas Museum of Art.jpg", hash: "1/1f", width: 6041, height: 9072 },
     alt: "Lyubov Popova's Painterly Architectonic: overlapping planes of red, black, green, white and ochre stacked at angles, like signs on a wall.",
-  },
-  {
-    id: "red-bonbon",
-    title: "Merzz. 53. Red Bonbon",
-    artist: "Kurt Schwitters",
-    artistDied: 1948,
-    date: "1920",
-    completed: 1920,
-    medium: "Collage",
-    collection: "Solomon R. Guggenheim Museum, New York",
-    file: { name: "'Merzz. 53. Red Bonbon' by Kurt Schwitters, 1920.JPG", hash: "8/88", width: 2235, height: 3108 },
-    alt: "Kurt Schwitters' Red Bonbon: scraps of red, pink, pale blue and brown paper, gauze and printed labels glued into a dense collage, signed in pencil below.",
-  },
-  {
-    id: "composition-8",
-    title: "Composition VIII",
-    artist: "Vasily Kandinsky",
-    artistDied: 1944,
-    date: "1923",
-    completed: 1923,
-    medium: "Oil on canvas",
-    collection: "Solomon R. Guggenheim Museum, New York",
-    file: {
-      name: "Vassily Kandinsky, 1923 - Composition 8, huile sur toile, 140 cm x 201 cm, Musée Guggenheim, New York.jpg",
-      hash: "4/47",
-      width: 1090,
-      height: 755,
-    },
-    alt: "Kandinsky's Composition VIII: circles, triangles, grids and thin crossing lines scattered over a pale ground like a musical score.",
   },
 ];
 

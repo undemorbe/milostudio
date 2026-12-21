@@ -202,3 +202,21 @@
   font-size: 19px;
   color: var(--muted-on-dark);
 }
+
+.watch {
+  margin-top: 22px;
+}
+
+.nextActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.next :global(.btn) {
+  --depth: var(--gesso);
+}
+
+.next :global(.btn)[data-tone="line"] {
+  color: var(--gesso);
+}

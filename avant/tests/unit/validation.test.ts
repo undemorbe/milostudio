@@ -5,7 +5,7 @@ import { voteSchema } from "@/lib/validation/vote";
 const valid = {
   businessName: "  Joe's Bagels ",
   websiteOrInstagram: "@joesbagels",
-  services: ["website"],
+  services: ["redesign"],
   contact: "joe@joes.nyc",
   notes: "",
   company: "",
@@ -23,16 +23,35 @@ describe("briefSchema", () => {
     expect(r.success).toBe(false);
   });
 
-  it("rejects unknown services", () => {
-    const r = briefSchema.safeParse({ ...valid, services: ["crypto"] });
-    expect(r.success).toBe(false);
+  it("rejects unknown services, including the old merch and identity offers", () => {
+    for (const id of ["crypto", "merch", "identity", "episode", "website"]) {
+      expect(briefSchema.safeParse({ ...valid, services: [id] }).success, id).toBe(false);
+    }
   });
 
-  it("requires business, link and contact", () => {
-    for (const key of ["businessName", "websiteOrInstagram", "contact"] as const) {
+  it("accepts the three studio options", () => {
+    for (const id of ["redesign", "build", "unsure"]) {
+      expect(briefSchema.safeParse({ ...valid, services: [id] }).success, id).toBe(true);
+    }
+  });
+
+  it("requires business and contact", () => {
+    for (const key of ["businessName", "contact"] as const) {
       const r = briefSchema.safeParse({ ...valid, [key]: "   " });
       expect(r.success, key).toBe(false);
     }
+  });
+
+  it("treats the current site as optional: a build from scratch may have none", () => {
+    const blank = briefSchema.safeParse({ ...valid, services: ["build"], websiteOrInstagram: "   " });
+    expect(blank.success && blank.data.websiteOrInstagram).toBe("");
+    const missing = briefSchema.safeParse({ ...valid, services: ["build"], websiteOrInstagram: undefined });
+    expect(missing.success && missing.data.websiteOrInstagram).toBe("");
+  });
+
+  it("still limits the current site length", () => {
+    const r = briefSchema.safeParse({ ...valid, websiteOrInstagram: "x".repeat(LIMITS.websiteOrInstagram + 1) });
+    expect(r.success).toBe(false);
   });
 
   it("validates email only when it looks like an email", () => {
@@ -46,9 +65,17 @@ describe("briefSchema", () => {
     expect(r.success).toBe(false);
   });
 
+  it("defaults the series application to no and accepts an explicit yes", () => {
+    const plain = briefSchema.safeParse(valid);
+    expect(plain.success && plain.data.featureInSeries).toBe(false);
+    const yes = briefSchema.safeParse({ ...valid, featureInSeries: true });
+    expect(yes.success && yes.data.featureInSeries).toBe(true);
+    expect(briefSchema.safeParse({ ...valid, featureInSeries: "yes" }).success).toBe(false);
+  });
+
   it("dedupes services", () => {
-    const r = briefSchema.safeParse({ ...valid, services: ["website", "website", "merch"] });
-    expect(r.success && r.data.services).toEqual(["website", "merch"]);
+    const r = briefSchema.safeParse({ ...valid, services: ["redesign", "redesign", "unsure"] });
+    expect(r.success && r.data.services).toEqual(["redesign", "unsure"]);
   });
 });
 

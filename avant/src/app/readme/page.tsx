@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Painting } from "@/components/art/Painting";
 import { WallLabel } from "@/components/art/WallLabel";
 import { getArtwork } from "@/data/art";
-import { studioPalette } from "@/data/manifesto";
+import { studioPalette, theses } from "@/data/manifesto";
+import { series } from "@/data/series";
 import { siteConfig } from "@/data/site-config";
 import s from "./statement.module.css";
 
 export const metadata: Metadata = {
-  title: "Statement",
-  description: "Milo Visual Lab is a small creative studio in Brooklyn rebuilding the internet's favorite local businesses.",
+  title: "Studio",
+  description: "Milo Visual Lab is a small web studio in Brooklyn. We redesign websites, build new ones from scratch and film the redesigns as a series.",
   alternates: { canonical: "/readme" },
 };
 
@@ -37,36 +38,47 @@ export default function StatementPage() {
 
       <article className={s.text}>
         <p className="label">
-          Statement <span aria-hidden>{"//"}</span> {siteConfig.location}
+          Studio statement <span aria-hidden>{"//"}</span> {siteConfig.location}
         </p>
         <h1 className={`${s.title} display`}>
           We rebuild <span className={s.wide}>local legends.</span>
         </h1>
         <p className={s.lead}>
-          We are a small creative studio rebuilding the internet&apos;s favorite local businesses, one website, hoodie and packaging drop at a
-          time.
+          We are a small web studio in Brooklyn. We redesign websites and build new ones from scratch, and we film the redesigns as a series,
+          so you can see how we work before you hire us.
         </p>
 
         <ul className={s.list}>
           <li>
-            Watch the process on TikTok, Instagram and YouTube.
+            Watch {series.name} on TikTok, Instagram and YouTube.
             {socialsLive.length === 0 && <span className={s.soon}> Links coming soon.</span>}
           </li>
           <li>
-            Vote on the current concept in <Link href="/active-jobs#vote">Exhibit Nº01</Link>.
+            Flip and vote on the latest concept in <Link href="/active-jobs">Episode 01</Link>.
           </li>
           <li>
-            Want to work together? <Link href="/client-brief">Commission a redesign</Link>.
+            Want to work together? <Link href="/client-brief">Start a project</Link>.
           </li>
         </ul>
 
         <h2 className={`${s.sub} label`}>Who is Milo</h2>
         <p>
           Milo is 19 and lives in Williamsburg. He notices the things most people walk past: an old sign above a deli, a faded menu, a
-          hand-painted window. Each episode he picks one local business and imagines how it could look today, without losing what makes it
-          special.
+          hand-painted window. Each episode he picks one local business and redesigns its website on camera, without losing what makes the
+          place special.
         </p>
         <p>Green sweater, cream beanie, a small blue tag on his bag. If you see him on your block, he&apos;s probably taking notes.</p>
+
+        <h2 className={`${s.sub} label`}>Why the avant-garde</h2>
+        <p>The artists on our walls never thought design was beneath them. They worked for shops and factories, and so do we.</p>
+        <ol className={s.theses}>
+          {theses.map((t, i) => (
+            <li key={`${t.year}-${i}`}>
+              <span className={`${s.year} display`}>{t.year}</span>
+              <span>{t.text}</span>
+            </li>
+          ))}
+        </ol>
 
         <h2 className={`${s.sub} label`}>The palette is Milo</h2>
         <ul className={s.palette}>

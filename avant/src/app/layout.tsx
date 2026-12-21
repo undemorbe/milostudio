@@ -8,7 +8,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: { default: `${siteConfig.shortName} — The avant-garde always worked for shops`, template: "%s · Milo Visual Lab" },
+  title: { default: `${siteConfig.shortName} — Website redesign or build from scratch`, template: "%s · Milo Visual Lab" },
   description: siteConfig.seo.description,
   applicationName: siteConfig.shortName,
   openGraph: { type: "website", siteName: siteConfig.shortName, title: siteConfig.seo.title, description: siteConfig.seo.description },
