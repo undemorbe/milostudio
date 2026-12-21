@@ -16,7 +16,7 @@ type ShotSet = Record<ShotId, { landscape: Shot; portrait: Shot }>;
 export const shots: ShotSet = {
   home: {
     landscape: { position: [-0.6, 1.6, 12.0], target: [-1.0, 3.2, 0], fov: 40 },
-    portrait: { position: [2.3, 1.45, 10.8], target: [1.9, 2.55, 0.8], fov: 54 },
+    portrait: { position: [2.3, 1.45, 10.8], target: [2.3, -0.9, 1.4], fov: 54 },
   },
   "active-jobs": {
     landscape: { position: [-1.6, 2.1, 5.6], target: [0.4, 2.3, 0], fov: 38 },

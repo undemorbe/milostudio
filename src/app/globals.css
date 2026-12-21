@@ -3,21 +3,23 @@
  * Product:   a one-person NYC design studio that redesigns independent shops; the site sells
  *            websites, merch and identity to owners who arrive from short videos.
  * Character: cozy, observant, hand-made exact.
- * World:     one winter block in Brooklyn after 5pm. Slate-blue snow outside, amber windows inside.
- * Moments:   the 3D street (home) and the Shelsky's before/after (case page). Chrome stays quiet.
+ * World:     one winter block in Brooklyn after 5pm, built as a paper diorama on a wooden board:
+ *            slate-blue paper sky, amber windows, ink outlines. You can walk it as Milo.
+ * Moments:   the walkable street (home) and the Shelsky's before/after (case page). Chrome stays quiet,
+ *            and HTML panels read as paper placards laid on the model.
  * Signature: Milo's cobalt bag tag. Every badge, label and active state is that tag shape:
  *            a small cobalt tab with a punched hole.
  */
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #0b0c0e;
-  --color-surface: #14161a;
-  --color-surface-2: #1b1e24;
-  --color-line: #262a32;
-  --color-line-strong: #353a45;
-  --color-ink: #f4f5f7;
-  --color-muted: #8e95a2;
+  --color-canvas: #1b2230;
+  --color-surface: #232c3d;
+  --color-surface-2: #2a3448;
+  --color-line: #36405a;
+  --color-line-strong: #4a557a;
+  --color-ink: #f6efe2;
+  --color-muted: #a5acb8;
   --color-milo: #3b82f6;
   --color-milo-deep: #1f5fd1;
   --color-live: #22c55e;
@@ -26,6 +28,9 @@
   --color-window: #f2b66d;
   --color-forest: #244b3a;
   --color-cream: #e9e0cf;
+  --color-placard: #f3ece0;
+  --color-placard-ink: #211b15;
+  --color-placard-muted: #6f6457;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-jb), ui-monospace, "SFMono-Regular", monospace;
@@ -176,7 +181,7 @@ body {
 }
 .btn-ghost {
   border: 1px solid var(--color-line-strong);
-  background: rgb(11 12 14 / 0.55);
+  background: color-mix(in srgb, var(--color-canvas) 60%, transparent);
   color: var(--color-ink);
 }
 .btn-ghost:hover {
@@ -186,6 +191,80 @@ body {
 .btn[aria-disabled="true"] {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+/* Layered so Tailwind utilities (hidden, absolute, spacing) can still override them. */
+@layer components {
+  /* Paper placard: an exhibit label laid on the model. Cream card stock, a printed edge, a pin. */
+  .placard {
+    background: var(--color-placard);
+    color: var(--color-placard-ink);
+    border-radius: 4px;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 2px 0 rgb(0 0 0 / 0.18),
+      0 18px 40px -18px rgb(0 0 0 / 0.65);
+  }
+  .placard-pin {
+    position: relative;
+  }
+  .placard-pin::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-milo);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+  }
+  .btn-paper {
+    background: var(--color-placard);
+    color: var(--color-placard-ink);
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.2);
+  }
+  .btn-paper:hover {
+    background: #fffaf0;
+  }
+  .btn-ink {
+    border: 1.5px solid var(--color-placard-ink);
+    color: var(--color-placard-ink);
+  }
+  .btn-ink:hover {
+    background: rgb(33 27 21 / 0.06);
+  }
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border: 1px solid rgb(33 27 21 / 0.35);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-placard-ink);
+    background: #fffaf0;
+  }
+}
+
+/* Walk mode: the page steps aside so the model is the whole screen. */
+#main,
+[data-dock] {
+  transition: opacity 360ms var(--ease-out-soft), visibility 0s linear 0s;
+}
+html[data-walking="on"] {
+  overflow: hidden;
+}
+html[data-walking="on"] #main,
+html[data-walking="on"] [data-dock] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 360ms var(--ease-out-soft), visibility 0s linear 360ms;
 }
 
 /* Page content entering over the persistent world. */

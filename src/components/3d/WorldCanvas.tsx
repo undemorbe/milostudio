@@ -54,7 +54,7 @@ export default function WorldCanvas() {
         gl={{ antialias: high, powerPreference: "high-performance", alpha: false, stencil: false }}
         camera={{ position: [2.4, 1.6, 9], fov: 40, near: 0.1, far: 200 }}
         onCreated={({ gl }) => {
-          gl.setClearColor("#0b0c0e");
+          gl.setClearColor("#26314a");
           requestAnimationFrame(() => sceneActions.setReady());
         }}
         aria-hidden

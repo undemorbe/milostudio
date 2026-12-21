@@ -56,8 +56,9 @@ export function Snowfall({ density = 1, size = 1, speed = 1 }: { density?: numbe
             p.z += cos(t * 0.5 + aSeed * 17.0) * 0.25;
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
             gl_Position = projectionMatrix * mv;
-            gl_PointSize = (1.6 + aSeed * 2.6) * uSize * uPixelRatio * (9.0 / -mv.z);
-            vAlpha = smoothstep(0.6, 2.5, -mv.z) * (1.0 - smoothstep(18.0, 30.0, -mv.z)) * (0.55 + aSeed * 0.45);
+            // Capped so a flake drifting past the lens never becomes a blot over the scene.
+            gl_PointSize = min((1.6 + aSeed * 2.6) * uSize * uPixelRatio * (9.0 / -mv.z), 18.0 * uPixelRatio);
+            vAlpha = smoothstep(3.0, 6.0, -mv.z) * (1.0 - smoothstep(18.0, 30.0, -mv.z)) * (0.55 + aSeed * 0.45);
           }
         `,
         fragmentShader: /* glsl */ `

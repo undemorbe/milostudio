@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CaseVisualView } from "@/components/cases/CaseVisual";
+import { ExploreHUD, WalkButton } from "@/components/explore/ExploreHUD";
 import { HomeScrollSync } from "@/components/home/HomeScrollSync";
 import { Dock } from "@/components/navigation/Dock";
 import { FolderCard } from "@/components/navigation/FolderCard";
@@ -15,43 +16,50 @@ export default function HomePage() {
   return (
     <>
       <HomeScrollSync />
+      <ExploreHUD />
       {/* The world sits behind; empty areas pass pointer events through to the 3D hotspots. */}
       <main id="main" className="pointer-events-none relative z-10">
-        {/* Hero */}
-        <section className="relative flex min-h-[100svh] flex-col justify-between px-4 pb-4 pt-[calc(var(--statusbar-h)+28px)] sm:px-6 lg:px-10 lg:pb-8">
-          <div className="pointer-events-auto max-w-[620px]">
-            <p className="type-label enter text-winter">
-              {siteConfig.name} {"//"} {siteConfig.location}
+        {/* Hero: an exhibit placard laid on the model, the street fills the screen above it */}
+        <section className="relative flex min-h-[100svh] flex-col justify-end gap-6 px-4 pb-6 pt-[calc(var(--statusbar-h)+28px)] sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:pb-10">
+          <div className="placard placard-pin enter pointer-events-auto w-full max-w-[460px] p-5 sm:p-7">
+            <p className="type-label text-placard-muted">
+              Exhibit 01 · One block in {siteConfig.location}, built by hand
             </p>
-            <h1 className="type-sign enter-2 mt-4 text-[clamp(64px,13vw,168px)] text-ink">
+            <h1 className="type-sign mt-3 text-[clamp(44px,5.6vw,84px)] text-placard-ink">
               Small ideas.
               <br />
               Big city.
             </h1>
-            <p className="enter-3 mt-5 max-w-[34ch] text-[17px] leading-[1.5] text-ink/85 sm:text-[19px]">
+            <p className="mt-3 max-w-[36ch] text-[15px] leading-[1.5] text-placard-ink/85 sm:mt-4 sm:text-[16px]">
               {siteConfig.supportingLine} Made in Brooklyn by Milo, 19, one shop at a time.
             </p>
-            <div className="enter-3 mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link href="/active-jobs" className="btn btn-primary">
-                Explore the projects
-              </Link>
-              <Link href="/client-brief" className="btn btn-ghost">
-                Work with Milo
+            <div className="mt-5 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
+              <WalkButton />
+              <Link href="/active-jobs" className="btn btn-ink">
+                See the Shelsky&apos;s case
               </Link>
             </div>
+            <p className="type-label mt-4 text-placard-muted pointer-coarse:hidden">
+              Walk with <kbd className="kbd">W</kbd> <kbd className="kbd">A</kbd> <kbd className="kbd">S</kbd> <kbd className="kbd">D</kbd> · six things to find ·{" "}
+              <Link href="/client-brief" className="text-placard-ink underline underline-offset-4">
+                or just brief Milo
+              </Link>
+            </p>
           </div>
 
-          <div className="mt-[38svh] lg:mt-0">
-            <p className="type-label mb-3 flex items-center gap-2 text-muted">
-              <span aria-hidden>▾</span> DESKTOP · click a window, a folder, or walk down the block
-            </p>
-            <nav aria-label="Studio folders" className="pointer-events-auto grid grid-cols-1 gap-2 sm:grid-cols-2 lg:max-w-[1100px] lg:grid-cols-4">
-              {folders.map((f) => (
-                <FolderCard key={f.id} item={f} />
-              ))}
-            </nav>
-          </div>
+          <nav aria-label="Studio folders" className="enter-2 pointer-events-auto hidden w-full grid-cols-2 gap-2 lg:grid lg:w-[min(560px,42vw)]">
+            {folders.map((f) => (
+              <FolderCard key={f.id} item={f} />
+            ))}
+          </nav>
         </section>
+
+        {/* Phones and tablets: the folders sit just under the first screen, so the model gets the whole view */}
+        <nav aria-label="Studio folders" className="pointer-events-auto grid grid-cols-1 gap-2 px-4 pt-2 sm:grid-cols-2 sm:px-6 lg:hidden">
+          {folders.map((f) => (
+            <FolderCard key={f.id} item={f} />
+          ))}
+        </nav>
 
         {/* Services as a deli price board */}
         <section aria-labelledby="menu-title" className="px-4 py-20 sm:px-6 lg:px-10">

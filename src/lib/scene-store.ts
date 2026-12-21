@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { StyleId } from "@/data/styles";
 
 /**
  * Tiny shared store between the HTML UI and the 3D world.
@@ -21,8 +20,6 @@ type SceneState = {
   /** Increments to ask Milo to wave. */
   waveNonce: number;
   ready: boolean;
-  /** Active art direction (Style Lab preview). */
-  style: StyleId;
 };
 
 const state: SceneState = {
@@ -32,7 +29,6 @@ const state: SceneState = {
   hovered: null,
   waveNonce: 0,
   ready: false,
-  style: "cozy",
 };
 
 const listeners = new Set<() => void>();
@@ -66,11 +62,6 @@ export const sceneActions = {
   },
   wave() {
     state.waveNonce += 1;
-    emit();
-  },
-  setStyle(style: StyleId) {
-    if (state.style === style) return;
-    state.style = style;
     emit();
   },
   setReady() {

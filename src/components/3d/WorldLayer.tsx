@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useExplore } from "@/lib/explore-store";
 import { pathToShot, sceneActions, useSceneState } from "@/lib/scene-store";
 import { hasWebGL } from "./quality";
 import { StaticStreet } from "./StaticStreet";
@@ -39,6 +40,7 @@ export function WorldLayer() {
   }, []);
 
   const isHome = shot === "home";
+  const walking = useExplore((s) => s.active) && isHome;
 
   return (
     <div className="fixed inset-0 z-0" data-shot={shot}>
@@ -56,7 +58,7 @@ export function WorldLayer() {
         aria-hidden
         className="pointer-events-none absolute inset-0 transition-opacity duration-700"
         style={{
-          opacity: isHome ? "var(--scrim, 1)" : 0,
+          opacity: isHome && !walking ? 1 : 0,
           background:
             "linear-gradient(90deg, color-mix(in srgb, var(--color-canvas) 78%, transparent) 0%, color-mix(in srgb, var(--color-canvas) 35%, transparent) 34%, transparent 55%), linear-gradient(0deg, color-mix(in srgb, var(--color-canvas) 60%, transparent) 0%, transparent 30%)",
         }}

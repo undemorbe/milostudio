@@ -4,6 +4,7 @@ import { Instance, Instances } from "@react-three/drei";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { sharedGeometry, sharedMaterials } from "./materials";
+import { toon } from "./toon";
 import { brickTextures, brownstoneTextures, windowInteriorTexture } from "./textures";
 
 export type BuildingSpec = {
@@ -32,7 +33,7 @@ function rng(seed: number) {
   };
 }
 
-type WindowSlot = { x: number; y: number; lit: boolean; variant: number; warmth: number };
+type WindowSlot = { x: number; y: number; lit: boolean; variant: number; warmth: number; extra: "none" | "planter" | "ac" };
 
 /** Brownstones have a raised parlor floor above the stoop. */
 export const groundHeight = (spec: BuildingSpec) => (spec.ground === "stoop" ? 4.5 : GROUND_H);
@@ -53,6 +54,7 @@ function windowSlots(spec: BuildingSpec): WindowSlot[] {
         lit: r() < 0.56,
         variant: Math.floor(r() * 4),
         warmth: 0.5 + r() * 0.3,
+        extra: ((v) => (v < 0.18 ? "planter" : v < 0.3 ? "ac" : "none"))(r()),
       });
     }
   }
@@ -92,7 +94,7 @@ export function Building({ spec }: { spec: BuildingSpec }) {
       t.repeat.set(rx, ry);
       t.needsUpdate = true;
     }
-    return new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 1.2, roughness: 0.92 });
+    return toon({ map, bumpMap: bump, bumpScale: 1.2 });
   }, [spec]);
 
   const frameMat = spec.kind === "brownstone" ? m.ironGreen : m.trimCream;
@@ -117,7 +119,14 @@ export function Building({ spec }: { spec: BuildingSpec }) {
         <mesh geometry={g.box} material={m.snow} position={[0, 0.04, 0.14]} scale={[spec.width + 0.1, 0.1, 0.5]} />
         {/* roof snow */}
         <mesh geometry={g.box} material={m.snow} position={[0, 0.02, -4]} scale={[spec.width, 0.06, 7.6]} />
+        {/* brackets under the cornice */}
+        <Instances geometry={g.box} material={m.trimDark} limit={24}>
+          {Array.from({ length: Math.floor(spec.width / 0.55) }, (_, i) => (
+            <Instance key={i} position={[-spec.width / 2 + 0.3 + i * 0.55, -0.78, 0.2]} scale={[0.12, 0.26, 0.3]} />
+          ))}
+        </Instances>
       </group>
+      <Roof spec={spec} />
 
       {/* Floor bands between ground and upper floors */}
       <mesh geometry={g.box} material={lintelMat} position={[0, gh + 0.05, 0.06]} scale={[spec.width, 0.22, 0.2]} castShadow />
@@ -171,9 +180,80 @@ export function Building({ spec }: { spec: BuildingSpec }) {
         ])}
       </Instances>
 
+      {/* Window boxes with winter greens, and the odd air conditioner */}
+      {slots.map((s, i) =>
+        s.extra === "planter" ? (
+          <group key={`x${i}`} position={[s.x, s.y - WIN_H / 2 - 0.2, 0.26]}>
+            <mesh geometry={g.box} material={m.woodDark} scale={[WIN_W + 0.1, 0.22, 0.26]} castShadow />
+            <Instances geometry={g.sphere} material={m.leaf} limit={6}>
+              {[-0.36, -0.12, 0.12, 0.36].map((px) => (
+                <Instance key={px} position={[px, 0.17, 0]} scale={[0.26, 0.2, 0.22]} />
+              ))}
+            </Instances>
+            <mesh geometry={g.box} material={m.snow} position={[0, 0.26, 0]} scale={[WIN_W, 0.05, 0.2]} />
+          </group>
+        ) : s.extra === "ac" && !spec.fireEscape ? (
+          <group key={`x${i}`} position={[s.x + 0.12, s.y - WIN_H / 2 + 0.28, 0.2]}>
+            <mesh geometry={g.box} material={m.trimCream} scale={[0.6, 0.38, 0.42]} castShadow />
+            <mesh geometry={g.box} material={m.iron} position={[0, 0, 0.212]} scale={[0.5, 0.26, 0.01]} />
+            <mesh geometry={g.box} material={m.snow} position={[0, 0.21, 0]} scale={[0.6, 0.05, 0.42]} />
+          </group>
+        ) : null,
+      )}
+
       {spec.fireEscape && <FireEscape width={Math.min(spec.width - 1.2, 3.6)} floors={Math.floor((spec.height - gh - 0.9) / FLOOR_H)} />}
       {spec.ground === "stoop" && <Stoop width={spec.width} />}
       {spec.ground === "plain" && <PlainGround width={spec.width} seed={spec.seed} />}
+    </group>
+  );
+}
+
+/** Rooftops are on show from the diorama angle: parapet, chimneys, vents, and a water tower on the tall ones. */
+function Roof({ spec }: { spec: BuildingSpec }) {
+  const m = sharedMaterials();
+  const g = sharedGeometry();
+  const items = useMemo(() => {
+    const r = rng(spec.seed * 31 + 7);
+    const chimneys = Array.from({ length: 1 + Math.floor(r() * 2) }, () => ({ x: (r() - 0.5) * (spec.width - 1.4), z: -1.5 - r() * 5 }));
+    const vent = { x: (r() - 0.5) * (spec.width - 1.6), z: -3 - r() * 3 };
+    return { chimneys, vent, tower: spec.height > 12 };
+  }, [spec.seed, spec.width, spec.height]);
+  const tank = useMemo(() => toon({ color: "#6b4a32" }), []);
+  return (
+    <group position={[0, spec.height, 0]}>
+      {/* parapet */}
+      {[-1, 1].map((s) => (
+        <mesh key={s} geometry={g.box} material={m.trimDark} position={[(s * spec.width) / 2 - s * 0.08, 0.25, -4]} scale={[0.16, 0.5, 7.9]} castShadow />
+      ))}
+      <mesh geometry={g.box} material={m.trimDark} position={[0, 0.25, -7.92]} scale={[spec.width, 0.5, 0.16]} />
+      {items.chimneys.map((c, i) => (
+        <group key={i} position={[c.x, 0, c.z]}>
+          <mesh geometry={g.box} material={m.stoneWarm} position={[0, 0.6, 0]} scale={[0.6, 1.2, 0.5]} castShadow />
+          <mesh geometry={g.box} material={m.trimDark} position={[0, 1.24, 0]} scale={[0.7, 0.1, 0.6]} />
+          <mesh geometry={g.box} material={m.snow} position={[0, 1.31, 0]} scale={[0.66, 0.05, 0.56]} />
+        </group>
+      ))}
+      <group position={[items.vent.x, 0, items.vent.z]}>
+        <mesh geometry={g.cyl} material={m.stoneLight} position={[0, 0.35, 0]} scale={[0.3, 0.7, 0.3]} />
+        <mesh geometry={g.cyl} material={m.iron} position={[0, 0.74, 0]} scale={[0.44, 0.08, 0.44]} />
+      </group>
+      {items.tower && (
+        <group position={[spec.width * 0.18, 0, -4.6]}>
+          {[-0.55, 0.55].flatMap((lx) =>
+            [-0.55, 0.55].map((lz) => <mesh key={`${lx}${lz}`} geometry={g.box} material={m.iron} position={[lx, 0.7, lz]} scale={[0.07, 1.4, 0.07]} />),
+          )}
+          <mesh geometry={g.cyl} material={tank} position={[0, 2.25, 0]} scale={[1.6, 1.7, 1.6]} castShadow />
+          {[1.7, 2.3, 2.9].map((hy) => (
+            <mesh key={hy} geometry={g.cyl} material={m.iron} position={[0, hy, 0]} scale={[1.63, 0.04, 1.63]} />
+          ))}
+          <mesh position={[0, 3.4, 0]} material={m.trimDark} castShadow>
+            <coneGeometry args={[0.92, 0.6, 16]} />
+          </mesh>
+          <mesh position={[0, 3.48, 0]} material={m.snow}>
+            <coneGeometry args={[0.8, 0.4, 16]} />
+          </mesh>
+        </group>
+      )}
     </group>
   );
 }
@@ -247,6 +327,14 @@ function Stoop({ width }: { width: number }) {
         <mesh geometry={g.plane} material={m.bulb} position={[0, 2.25, 0.16]} scale={[1.0, 0.22, 1]} />
         <mesh geometry={g.box} material={m.stoneLight} position={[0, 2.62, 0.2]} scale={[1.8, 0.16, 0.3]} castShadow />
         <mesh geometry={g.box} material={m.snow} position={[0, 2.73, 0.2]} scale={[1.8, 0.06, 0.28]} />
+        {/* winter wreath and house number */}
+        <mesh material={m.leaf} position={[0, 1.45, 0.17]}>
+          <torusGeometry args={[0.2, 0.07, 8, 20]} />
+        </mesh>
+        <mesh geometry={g.sphere} position={[0, 1.27, 0.24]} scale={0.06}>
+          <meshBasicMaterial color="#c8382c" />
+        </mesh>
+        <mesh geometry={g.box} material={m.brass} position={[0.68, 1.7, 0.17]} scale={[0.16, 0.22, 0.02]} />
       </group>
       {/* Steps */}
       {Array.from({ length: steps }, (_, i) => {

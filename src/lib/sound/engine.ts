@@ -4,9 +4,9 @@
  * Always starts OFF; only an explicit user action calls enable().
  *
  * Score: slow lo-fi e-piano over Fmaj7 / Em7 / Dm7 / Cmaj7, a soft sine bass,
- * a sparse pentatonic melody, vinyl crackle and a low winter-street hush.
+ * and a sparse pentatonic melody. No noise layers: the score stays clean (no hiss, no crackle).
  */
-export type Sfx = "tick" | "open" | "chime" | "deny" | "key" | "send";
+export type Sfx = "tick" | "open" | "chime" | "deny" | "key" | "send" | "step" | "meow";
 
 const BPM = 68;
 const BEAT = 60 / BPM;
@@ -36,7 +36,6 @@ class SoundEngine {
   private master!: GainNode;
   private music!: GainNode;
   private sfxBus!: GainNode;
-  private ambience: AudioBufferSourceNode[] = [];
   private timer: ReturnType<typeof setInterval> | null = null;
   private nextBarTime = 0;
   private barIndex = 0;
@@ -83,58 +82,6 @@ class SoundEngine {
     this.sfxBus.gain.value = 0.5;
     this.sfxBus.connect(this.master);
     return ctx;
-  }
-
-  private noiseBuffer(seconds: number, kind: "crackle" | "brown") {
-    const ctx = this.ctx!;
-    const len = Math.floor(ctx.sampleRate * seconds);
-    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < len; i++) {
-      if (kind === "crackle") {
-        const r = Math.random();
-        d[i] = r > 0.9993 ? (Math.random() * 2 - 1) * 0.9 : r > 0.995 ? (Math.random() * 2 - 1) * 0.08 : 0;
-      } else {
-        last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
-        d[i] = last * 3.5;
-      }
-    }
-    return buf;
-  }
-
-  private startAmbience() {
-    const ctx = this.ctx!;
-    const crackle = ctx.createBufferSource();
-    crackle.buffer = this.noiseBuffer(4, "crackle");
-    crackle.loop = true;
-    const hp = ctx.createBiquadFilter();
-    hp.type = "highpass";
-    hp.frequency.value = 1200;
-    const cg = ctx.createGain();
-    cg.gain.value = 0.16;
-    crackle.connect(hp).connect(cg).connect(this.master);
-
-    const hush = ctx.createBufferSource();
-    hush.buffer = this.noiseBuffer(6, "brown");
-    hush.loop = true;
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.value = 380;
-    const hg = ctx.createGain();
-    hg.gain.value = 0.11;
-    // Slow swell, like distant traffic under snow.
-    const lfo = ctx.createOscillator();
-    lfo.frequency.value = 0.05;
-    const lfoGain = ctx.createGain();
-    lfoGain.gain.value = 0.045;
-    lfo.connect(lfoGain).connect(hg.gain);
-    lfo.start();
-    hush.connect(lp).connect(hg).connect(this.master);
-
-    crackle.start();
-    hush.start();
-    this.ambience = [crackle, hush];
   }
 
   /** Soft electric-piano voice: sine + decaying bell partial, slight detune. */
@@ -211,7 +158,6 @@ class SoundEngine {
     const ctx = this.setup();
     await ctx.resume();
     this.enabled = true;
-    if (!this.ambience.length) this.startAmbience();
     this.nextBarTime = ctx.currentTime + 0.15;
     if (!this.timer) this.timer = setInterval(this.tickScheduler, 250);
     this.tickScheduler();
@@ -265,6 +211,39 @@ class SoundEngine {
       case "chime":
         [79, 83, 86, 91].forEach((m, i) => blip(midiHz(m), t + i * 0.05, 0.9, 0.06));
         break;
+      case "step": {
+        // Soft felt thump on snow: a short pitch-dropping sine, no noise.
+        const o = ctx.createOscillator();
+        o.type = "sine";
+        o.frequency.setValueAtTime(150 + Math.random() * 30, t);
+        o.frequency.exponentialRampToValueAtTime(70, t + 0.07);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.05, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+        o.connect(g).connect(this.sfxBus);
+        o.start(t);
+        o.stop(t + 0.1);
+        break;
+      }
+      case "meow": {
+        // Two-formant glide: rises then falls, like a sleepy shop cat.
+        for (const [mult, vel] of [[1, 0.06], [2.02, 0.025]] as const) {
+          const o = ctx.createOscillator();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(520 * mult, t);
+          o.frequency.linearRampToValueAtTime(760 * mult, t + 0.16);
+          o.frequency.exponentialRampToValueAtTime(430 * mult, t + 0.5);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(vel, t + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+          o.connect(g).connect(this.sfxBus);
+          o.start(t);
+          o.stop(t + 0.6);
+        }
+        break;
+      }
       case "deny":
         blip(110, t, 0.12, 0.12, "square");
         blip(98, t + 0.13, 0.18, 0.12, "square");

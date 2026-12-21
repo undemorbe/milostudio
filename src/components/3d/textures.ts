@@ -397,3 +397,49 @@ export function radialTexture(key: string, inner = "rgba(255,255,255,1)", outer 
     return t;
   });
 }
+
+/** Black-and-white deli floor tiles. */
+export function checkerTexture() {
+  return cached("checker", () => {
+    const [c, g] = canvas(256, 256);
+    for (let y = 0; y < 8; y++)
+      for (let x = 0; x < 8; x++) {
+        g.fillStyle = (x + y) % 2 ? "#2a2724" : "#ece4d4";
+        g.fillRect(x * 32, y * 32, 32, 32);
+      }
+    return finish(c);
+  });
+}
+
+/** Tiny website mockup for the studio monitors: header, hero photo block, menu rows. */
+export function screenMockTexture(key: string, accent: string) {
+  return cached(`screen-${key}`, () => {
+    const [c, g] = canvas(320, 200);
+    g.fillStyle = "#f3ebdd";
+    g.fillRect(0, 0, 320, 200);
+    g.fillStyle = accent;
+    g.fillRect(0, 0, 320, 26);
+    g.fillStyle = "#f3ebdd";
+    g.fillRect(12, 9, 70, 8);
+    g.fillStyle = "#e8b07a";
+    g.fillRect(14, 38, 140, 100);
+    g.fillStyle = "#c46a3c";
+    g.beginPath();
+    g.ellipse(84, 88, 40, 26, 0, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "#f3ebdd";
+    g.beginPath();
+    g.ellipse(84, 88, 13, 8, 0, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = "#2a2420";
+    for (let i = 0; i < 5; i++) g.fillRect(170, 42 + i * 20, 120 - (i % 2) * 30, 7);
+    g.fillStyle = accent;
+    g.fillRect(170, 150, 80, 22);
+    g.fillStyle = "#2a2420";
+    g.fillRect(14, 150, 140, 6);
+    g.fillRect(14, 164, 100, 6);
+    const t = finish(c);
+    t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+    return t;
+  });
+}

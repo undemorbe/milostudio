@@ -1,32 +1,31 @@
 "use client";
 
 import * as THREE from "three";
+import { toon } from "./toon";
 
-/** Shared materials so dozens of meshes reuse a handful of shader programs. */
+/** Shared materials so dozens of meshes reuse a handful of shader programs. Paper-diorama palette. */
 let shared: ReturnType<typeof make> | null = null;
 
 function make() {
   return {
-    snow: new THREE.MeshStandardMaterial({ color: "#e9f0f8", roughness: 0.92, metalness: 0 }),
-    snowShaded: new THREE.MeshStandardMaterial({ color: "#c9d6e6", roughness: 0.95 }),
-    iron: new THREE.MeshStandardMaterial({ color: "#16181b", roughness: 0.55, metalness: 0.55 }),
-    ironGreen: new THREE.MeshStandardMaterial({ color: "#1d2a24", roughness: 0.5, metalness: 0.5 }),
-    trimCream: new THREE.MeshStandardMaterial({ color: "#d8d0bf", roughness: 0.7 }),
-    trimDark: new THREE.MeshStandardMaterial({ color: "#23201d", roughness: 0.6 }),
-    stoneLight: new THREE.MeshStandardMaterial({ color: "#8f8577", roughness: 0.85 }),
-    darkGlass: new THREE.MeshStandardMaterial({ color: "#0d1622", roughness: 0.12, metalness: 0.7 }),
-    shopGlass: new THREE.MeshPhysicalMaterial({
-      color: "#c8d8e8",
-      roughness: 0.05,
-      metalness: 0,
-      transparent: true,
-      opacity: 0.12,
-      depthWrite: false,
-    }),
-    wood: new THREE.MeshStandardMaterial({ color: "#5a3a24", roughness: 0.6 }),
-    woodDark: new THREE.MeshStandardMaterial({ color: "#3a2618", roughness: 0.65 }),
-    warmWall: new THREE.MeshStandardMaterial({ color: "#e8d6b6", roughness: 0.9 }),
-    tile: new THREE.MeshStandardMaterial({ color: "#d7cfc0", roughness: 0.4 }),
+    snow: toon({ color: "#eef2f7" }),
+    snowShaded: toon({ color: "#c9d6e6" }),
+    iron: toon({ color: "#23262b" }),
+    ironGreen: toon({ color: "#2a3d33" }),
+    trimCream: toon({ color: "#e4dccb" }),
+    trimDark: toon({ color: "#2b2724" }),
+    stoneLight: toon({ color: "#a89c8a" }),
+    stoneWarm: toon({ color: "#b8a487" }),
+    darkGlass: toon({ color: "#1b2638", emissive: "#0f1a2c", emissiveIntensity: 0.4 }),
+    shopGlass: new THREE.MeshBasicMaterial({ color: "#d6e4f2", transparent: true, opacity: 0.1, depthWrite: false }),
+    wood: toon({ color: "#8a5a36" }),
+    woodDark: toon({ color: "#4a3020" }),
+    woodLight: toon({ color: "#c49a6c" }),
+    warmWall: toon({ color: "#ead8b8" }),
+    tile: toon({ color: "#ddd3c2" }),
+    paper: toon({ color: "#f3ece0" }),
+    brass: toon({ color: "#c49a4a", emissive: "#3a2a10", emissiveIntensity: 0.3 }),
+    leaf: toon({ color: "#3f6b45" }),
     bulb: new THREE.MeshBasicMaterial({ color: "#ffd9a0", toneMapped: false }),
     bulbCool: new THREE.MeshBasicMaterial({ color: "#cfe0ff", toneMapped: false }),
     screen: new THREE.MeshBasicMaterial({ color: "#3b82f6", toneMapped: false }),

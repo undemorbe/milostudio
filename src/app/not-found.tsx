@@ -8,9 +8,9 @@ export default function NotFound() {
           404
         </span>
         <h1 className="type-sign mt-5 text-[56px]">Wrong block.</h1>
-        <p className="mt-3 text-ink/80">This file isn&apos;t on Milo&apos;s desktop. Maybe it moved, maybe it never existed.</p>
+        <p className="mt-3 text-ink/80">Nothing on this corner. Maybe it moved, maybe it never existed.</p>
         <Link href="/" className="btn btn-primary mt-6">
-          Back to desktop
+          Back to the street
         </Link>
       </div>
     </main>

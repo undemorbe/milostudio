@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/site-config";
  */
 export function Dock() {
   return (
-    <footer className="relative z-10 border-t border-line bg-canvas/90">
+    <footer data-dock className="relative z-10 border-t border-line bg-canvas/90">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p className="type-label text-muted">
           {siteConfig.name} · {siteConfig.location} · Concepts are independent and unaffiliated unless stated

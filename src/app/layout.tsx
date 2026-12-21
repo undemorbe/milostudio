@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, JetBrains_Mono } from "next/font/google";
 import { WorldLayer } from "@/components/3d/WorldLayer";
 import { StatusBar } from "@/components/navigation/StatusBar";
-import { StyleSync } from "@/components/style/StyleSync";
 import { siteConfig } from "@/data/site-config";
 import "./globals.css";
 
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c0e",
+  themeColor: "#1b2230",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -49,7 +48,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-14 focus:z-50 focus:rounded focus:bg-milo focus:px-3 focus:py-2 focus:text-white">
           Skip to content
         </a>
-        <StyleSync />
         <WorldLayer />
         <StatusBar />
         {children}

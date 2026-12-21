@@ -110,7 +110,7 @@ export function ClientBriefForm({ initialService }: { initialService?: ServiceOp
             See episode #01
           </Link>
           <Link href="/" className="btn btn-ghost">
-            Back to desktop
+            Back to the street
           </Link>
         </div>
       </div>

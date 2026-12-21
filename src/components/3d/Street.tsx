@@ -1,84 +1,52 @@
 "use client";
 
-import { Instance, Instances, MeshReflectorMaterial } from "@react-three/drei";
+import { Instance, Instances } from "@react-three/drei";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { sharedGeometry, sharedMaterials } from "./materials";
-import { useQuality } from "./quality";
+import { SIDEWALK_D, SNOW_BANKS } from "@/game/world";
 import { seeded } from "./rng";
-import { radialTexture, roadTextures, sidewalkTexture } from "./textures";
+import { radialTexture, sidewalkTexture } from "./textures";
+import { Toon, toon } from "./toon";
 
-const SIDEWALK_D = 3.2;
 const LENGTH = 70;
 
 export function Street() {
   const m = sharedMaterials();
   const g = sharedGeometry();
-  const { tier } = useQuality();
   const sidewalk = useMemo(() => {
     const t = sidewalkTexture().clone();
     t.repeat.set(LENGTH / 6.4, 1);
     t.needsUpdate = true;
     return t;
   }, []);
-  const road = useMemo(() => {
-    const { map, rough } = roadTextures();
-    const a = map.clone();
-    const b = rough.clone();
-    for (const t of [a, b]) {
-      t.repeat.set(LENGTH / 14, 1);
-      t.needsUpdate = true;
-    }
-    return { map: a, rough: b };
-  }, []);
-
-  const banks = useMemo(() => {
-    const out: { p: [number, number, number]; s: [number, number, number] }[] = [];
-    const r = seeded(7);
-    for (let x = -30; x < 30; x += 0.9 + r() * 1.4) {
-      // keep the crossing in front of the storefront clear
-      if (x > -1.4 && x < 3.8) continue;
-      out.push({ p: [x, 0.12, SIDEWALK_D - 0.25 + r() * 0.2], s: [0.9 + r() * 1.3, 0.3 + r() * 0.3, 0.55 + r() * 0.3] });
-    }
-    return out;
-  }, []);
+  const banks = SNOW_BANKS;
 
   return (
     <group>
       {/* Sidewalk */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.15, SIDEWALK_D / 2]} receiveShadow>
         <planeGeometry args={[LENGTH, SIDEWALK_D]} />
-        <meshStandardMaterial map={sidewalk} roughness={0.88} />
+        <Toon map={sidewalk} />
       </mesh>
       {/* Curb */}
       <mesh geometry={g.box} material={m.stoneLight} position={[0, 0.075, SIDEWALK_D + 0.08]} scale={[LENGTH, 0.15, 0.16]} receiveShadow />
-      {/* Road: wet asphalt, reflective on capable devices */}
+      {/* Road: packed snow over asphalt */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, SIDEWALK_D + 5]} receiveShadow>
         <planeGeometry args={[LENGTH, 10]} />
-        {tier === "high" ? (
-          <MeshReflectorMaterial
-            map={road.map}
-            roughnessMap={road.rough}
-            roughness={0.55}
-            metalness={0.25}
-            blur={[260, 90]}
-            resolution={512}
-            mixBlur={1.2}
-            mixStrength={2.2}
-            mirror={0.6}
-            depthScale={0.6}
-            minDepthThreshold={0.4}
-            maxDepthThreshold={1.2}
-            color="#3a414c"
-          />
-        ) : (
-          <meshStandardMaterial map={road.map} roughnessMap={road.rough} roughness={0.4} metalness={0.35} color="#4a525e" />
-        )}
+        <Toon color="#5b6372" />
       </mesh>
+      {/* Packed-snow tire tracks */}
+      {[SIDEWALK_D + 1.6, SIDEWALK_D + 2.5, SIDEWALK_D + 5.2, SIDEWALK_D + 6.1].map((z) => (
+        <mesh key={z} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, z]} receiveShadow>
+          <planeGeometry args={[LENGTH, 0.42]} />
+          <Toon color="#8f98a8" />
+        </mesh>
+      ))}
       {/* Snow banks along the curb */}
       <Instances geometry={g.sphere} material={m.snow} limit={banks.length} receiveShadow>
         {banks.map((b, i) => (
-          <Instance key={i} position={b.p} scale={b.s} />
+          <Instance key={i} position={[b.x, 0.12, b.z]} scale={[b.sx, b.sy, b.sz]} />
         ))}
       </Instances>
       {/* Snow line at the base of the buildings */}
@@ -88,7 +56,7 @@ export function Street() {
 }
 
 /** Classic Brooklyn post lamp with a warm lantern. */
-export function StreetLamp({ x, z = SIDEWALK_D - 0.45, withLight = true }: { x: number; z?: number; withLight?: boolean }) {
+export function StreetLamp({ x, z = SIDEWALK_D - 0.45, withLight = true, sticker = false }: { x: number; z?: number; withLight?: boolean; sticker?: boolean }) {
   const m = sharedMaterials();
   const g = sharedGeometry();
   const glow = useMemo(() => radialTexture("lamp-glow", "rgba(255,214,150,0.55)", "rgba(255,214,150,0)"), []);
@@ -104,7 +72,11 @@ export function StreetLamp({ x, z = SIDEWALK_D - 0.45, withLight = true }: { x: 
       <sprite position={[0, 4.55, 0.02]} scale={[2.2, 2.2, 1]}>
         <spriteMaterial map={glow} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
       </sprite>
-      {withLight && <pointLight position={[0, 4.3, 0.2]} color="#ffc27a" intensity={14} distance={11} decay={1.5} castShadow={false} />}
+      {sticker && (
+        // Milo's cobalt tag, stuck on the post at eye level
+        <mesh geometry={g.box} material={m.screen} position={[0, 1.45, 0.052]} rotation={[0, 0, 0.12]} scale={[0.09, 0.13, 0.006]} />
+      )}
+      {withLight && <pointLight position={[0, 4.3, 0.2]} color="#ffc27a" intensity={10} distance={6.5} decay={1.5} castShadow={false} />}
     </group>
   );
 }
@@ -115,14 +87,14 @@ export function Hydrant({ x, z }: { x: number; z: number }) {
   return (
     <group position={[x, 0.15, z]}>
       <mesh geometry={g.cyl} position={[0, 0.3, 0]} scale={[0.24, 0.6, 0.24]} castShadow>
-        <meshStandardMaterial color="#a63a2f" roughness={0.5} metalness={0.2} />
+        <Toon color="#a63a2f" />
       </mesh>
       <mesh geometry={g.sphere} position={[0, 0.62, 0]} scale={[0.26, 0.2, 0.26]}>
-        <meshStandardMaterial color="#a63a2f" roughness={0.5} metalness={0.2} />
+        <Toon color="#a63a2f" />
       </mesh>
       {[-1, 1].map((s) => (
         <mesh key={s} geometry={g.cyl} position={[s * 0.16, 0.4, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.1, 0.12, 0.1]}>
-          <meshStandardMaterial color="#c9b26a" roughness={0.4} metalness={0.6} />
+          <Toon color="#c9b26a" />
         </mesh>
       ))}
       <mesh geometry={g.sphere} material={m.snow} position={[0, 0.74, 0]} scale={[0.22, 0.08, 0.22]} />
@@ -139,7 +111,7 @@ export function NewspaperBoxes({ x, z }: { x: number; z: number }) {
       {colors.map((c, i) => (
         <group key={c} position={[i * 0.52, 0, 0]}>
           <mesh geometry={g.box} position={[0, 0.5, 0]} scale={[0.46, 0.9, 0.42]} castShadow>
-            <meshStandardMaterial color={c} roughness={0.55} metalness={0.15} />
+            <Toon color={c} />
           </mesh>
           <mesh geometry={g.plane} material={m.darkGlass} position={[0, 0.7, 0.215]} scale={[0.34, 0.28, 1]} />
           <mesh geometry={g.box} material={m.iron} position={[0, 0.03, 0]} scale={[0.3, 0.06, 0.3]} />
@@ -152,7 +124,7 @@ export function NewspaperBoxes({ x, z }: { x: number; z: number }) {
 
 export function Bicycle({ x, z, rot = 0 }: { x: number; z: number; rot?: number }) {
   const m = sharedMaterials();
-  const tube = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2b4c74", roughness: 0.4, metalness: 0.4 }), []);
+  const tube = useMemo(() => toon({ color: "#2b4c74" }), []);
   const g = sharedGeometry();
   return (
     <group position={[x, 0.15, z]} rotation={[0, rot, 0.06]}>
@@ -166,6 +138,9 @@ export function Bicycle({ x, z, rot = 0 }: { x: number; z: number; rot?: number 
       <mesh geometry={g.cyl} material={tube} position={[0.08, 0.72, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.04, 0.6, 0.04]} />
       <mesh geometry={g.box} material={m.trimDark} position={[-0.22, 0.86, 0]} scale={[0.22, 0.05, 0.1]} />
       <mesh geometry={g.cyl} material={m.iron} position={[0.45, 0.9, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[0.03, 0.45, 0.03]} />
+      <group position={[0.45, 0.9, 0.17]}>
+        <Tote />
+      </group>
       <mesh geometry={g.box} material={m.snow} position={[-0.22, 0.9, 0]} scale={[0.2, 0.04, 0.09]} />
     </group>
   );
@@ -184,7 +159,7 @@ export function MilkCrates({ x, z }: { x: number; z: number }) {
       {stack.map((s, i) => (
         <group key={i} position={s.p} rotation={[0, s.r, 0]}>
           <mesh geometry={g.box} scale={[0.42, 0.32, 0.42]} castShadow>
-            <meshStandardMaterial color={s.c} roughness={0.6} />
+            <Toon color={s.c} />
           </mesh>
           <mesh geometry={g.box} material={m.snow} position={[0, 0.17, 0]} scale={[0.4, 0.03, 0.4]} />
         </group>
@@ -199,7 +174,7 @@ export function TrashCan({ x, z }: { x: number; z: number }) {
   return (
     <group position={[x, 0.15, z]}>
       <mesh geometry={g.cyl} position={[0, 0.45, 0]} scale={[0.55, 0.9, 0.55]} castShadow>
-        <meshStandardMaterial color="#2c4a3a" roughness={0.6} metalness={0.4} />
+        <Toon color="#2c4a3a" />
       </mesh>
       <mesh geometry={g.sphere} material={m.snow} position={[0, 0.92, 0]} scale={[0.5, 0.12, 0.5]} />
     </group>
@@ -210,7 +185,7 @@ export function TrashCan({ x, z }: { x: number; z: number }) {
 export function Tree({ x, z, seed = 1 }: { x: number; z: number; seed?: number }) {
   const g = sharedGeometry();
   const m = sharedMaterials();
-  const bark = useMemo(() => new THREE.MeshStandardMaterial({ color: "#2a211c", roughness: 0.95 }), []);
+  const bark = useMemo(() => toon({ color: "#2a211c" }), []);
   const branches = useMemo(() => {
     const r = seeded(seed * 9301);
     const out: { pos: THREE.Vector3; quat: THREE.Quaternion; len: number; rad: number }[] = [];
@@ -247,99 +222,47 @@ export function Tree({ x, z, seed = 1 }: { x: number; z: number; seed?: number }
   );
 }
 
-/** Distant rooftops and water towers fading into the snow haze: depth without a skyline cliché. */
-export function DistantBlocks() {
+/** Someone built Milo a twin: three snowballs, coal eyes, a cream beanie. */
+export function Snowman({ x, z }: { x: number; z: number }) {
   const g = sharedGeometry();
-  const items = useMemo(() => {
-    const out: { p: [number, number, number]; s: [number, number, number] }[] = [];
-    const r = seeded(99);
-    for (let row = 0; row < 3; row++) {
-      for (let x = -45; x < 45; x += 4 + r() * 5) {
-        const h = 12 + row * 5 + r() * (10 + row * 8);
-        out.push({ p: [x, h / 2, -14 - row * 12 - r() * 4], s: [3.5 + r() * 5, h, 6] });
-      }
-    }
-    return out;
-  }, []);
-  const windows = useMemo(() => {
-    const out: [number, number, number][] = [];
-    const r = seeded(5);
-    for (const b of items) {
-      const n = Math.floor(r() * 6);
-      for (let i = 0; i < n; i++) out.push([b.p[0] + (r() - 0.5) * b.s[0] * 0.8, 2 + r() * (b.s[1] - 3), b.p[2] + 3.05]);
-    }
-    return out;
-  }, [items]);
+  const m = sharedMaterials();
+  const beanie = useMemo(() => toon({ color: "#f3e7cc" }), []);
+  const carrot = useMemo(() => toon({ color: "#e0793a" }), []);
   return (
-    <group>
-      <Instances geometry={g.box} limit={items.length}>
-        <meshStandardMaterial color="#1a2230" roughness={1} />
-        {items.map((b, i) => (
-          <Instance key={i} position={b.p} scale={b.s} />
-        ))}
-      </Instances>
-      <Instances geometry={g.plane} limit={windows.length}>
-        <meshBasicMaterial color="#e0a560" toneMapped={false} />
-        {windows.map((p, i) => (
-          <Instance key={i} position={p} scale={[0.5, 0.7, 1]} />
-        ))}
-      </Instances>
-      {/* water towers: the one rooftop shape every New Yorker knows */}
-      {[
-        [-8, 0],
-        [11, 1],
-        [26, 2],
-      ].map(([wx, i]) => {
-        const b = items[(i * 7 + 3) % items.length];
-        const top = items.reduce((best, it) => (Math.abs(it.p[0] - wx) < Math.abs(best.p[0] - wx) && it.p[2] > -20 ? it : best), b);
-        return (
-          <group key={wx} position={[top.p[0], top.s[1], top.p[2]]}>
-            <mesh geometry={g.cyl} position={[0, 1.9, 0]} scale={[1.7, 2.0, 1.7]}>
-              <meshStandardMaterial color="#2a2621" roughness={1} />
-            </mesh>
-            <mesh position={[0, 3.25, 0]}>
-              <coneGeometry args={[0.95, 0.7, 16]} />
-              <meshStandardMaterial color="#d9e2ee" roughness={1} />
-            </mesh>
-            {[-0.6, 0.6].map((lx) => (
-              <mesh key={lx} geometry={g.box} position={[lx, 0.45, 0]} scale={[0.08, 0.9, 0.08]}>
-                <meshStandardMaterial color="#1a1a1a" />
-              </mesh>
-            ))}
-          </group>
-        );
-      })}
+    <group position={[x, 0.15, z]} rotation={[0, -0.35, 0]}>
+      <mesh geometry={g.sphere} material={m.snow} position={[0, 0.3, 0]} scale={[0.7, 0.6, 0.7]} castShadow />
+      <mesh geometry={g.sphere} material={m.snow} position={[0, 0.76, 0]} scale={0.5} castShadow />
+      <mesh geometry={g.sphere} material={m.snow} position={[0, 1.12, 0]} scale={0.36} castShadow />
+      {[-1, 1].map((s) => (
+        <mesh key={s} geometry={g.sphere} material={m.iron} position={[s * 0.06, 1.16, 0.16]} scale={0.035} />
+      ))}
+      <mesh material={carrot} position={[0, 1.1, 0.2]} rotation={[Math.PI / 2, 0, 0]}>
+        <coneGeometry args={[0.03, 0.16, 8]} />
+      </mesh>
+      {/* the giveaway: a cream beanie with a rolled cuff */}
+      <mesh geometry={g.cyl} material={beanie} position={[0, 1.26, 0]} scale={[0.34, 0.08, 0.34]} />
+      <mesh geometry={g.sphere} material={beanie} position={[0, 1.31, -0.01]} scale={[0.31, 0.24, 0.31]} />
+      {/* twig arms */}
+      {[-1, 1].map((s) => (
+        <mesh key={s} geometry={g.cyl} material={m.woodDark} position={[s * 0.36, 0.86, 0]} rotation={[0, 0, s * 1.0]} scale={[0.025, 0.42, 0.025]} />
+      ))}
     </group>
   );
 }
 
-/** Night sky dome: deep blue overhead, a faint sodium glow at the horizon from the rest of the city. */
-export function SkyDome() {
-  const mat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        side: THREE.BackSide,
-        depthWrite: false,
-        fog: false,
-        uniforms: {},
-        vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `varying vec3 vP;
-          void main(){
-            float h = clamp(vP.y, -0.1, 1.0);
-            vec3 top = vec3(0.035, 0.055, 0.10);
-            vec3 mid = vec3(0.10, 0.15, 0.23);
-            vec3 glow = vec3(0.30, 0.24, 0.22);
-            vec3 c = mix(mid, top, smoothstep(0.05, 0.6, h));
-            c = mix(c, glow, smoothstep(0.18, 0.0, h) * 0.55);
-            gl_FragColor = vec4(c, 1.0);
-            #include <colorspace_fragment>
-          }`,
-      }),
-    [],
-  );
+/** A canvas deli tote hung on the handlebars. */
+export function Tote() {
+  const m = sharedMaterials();
+  const g = sharedGeometry();
   return (
-    <mesh material={mat} scale={120}>
-      <sphereGeometry args={[1, 32, 16]} />
-    </mesh>
+    <group>
+      <mesh geometry={g.box} material={m.paper} position={[0, -0.18, 0]} scale={[0.26, 0.3, 0.05]} castShadow />
+      <mesh geometry={g.box} position={[0, -0.18, 0.027]} scale={[0.12, 0.12, 0.005]}>
+        <Toon color="#b3362b" />
+      </mesh>
+      <mesh material={m.paper} position={[0, 0.0, 0]}>
+        <torusGeometry args={[0.07, 0.008, 6, 16, Math.PI]} />
+      </mesh>
+    </group>
   );
 }

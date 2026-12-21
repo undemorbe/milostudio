@@ -2,6 +2,7 @@
 
 import { Html } from "@react-three/drei";
 import { useRouter } from "next/navigation";
+import { useExplore } from "@/lib/explore-store";
 import { sceneActions, useSceneState, type HotspotId } from "@/lib/scene-store";
 import { playSfx } from "@/lib/sound/use-sound";
 
@@ -20,7 +21,8 @@ export function HotspotLabels() {
   const shot = useSceneState((s) => s.shot);
   const hovered = useSceneState((s) => s.hovered);
   const ready = useSceneState((s) => s.ready);
-  if (shot !== "home" || !ready) return null;
+  const walking = useExplore((s) => s.active);
+  if (shot !== "home" || !ready || walking) return null;
 
   return (
     <>
