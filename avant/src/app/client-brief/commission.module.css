@@ -1,0 +1,88 @@
+.page {
+  display: grid;
+  gap: 56px;
+  padding: calc(var(--masthead-h) + 40px) var(--gutter) clamp(72px, 10vw, 140px);
+}
+
+.intro {
+  container-type: inline-size;
+}
+
+.title {
+  display: grid;
+  margin-top: 18px;
+  white-space: nowrap;
+}
+
+/* Measured lockup: wide line ~9.0em long, condensed line ~4.8em, both set to fill the column. */
+.lets {
+  --w: 150;
+  font-size: 10.8cqi;
+}
+
+.something {
+  --w: 50;
+  font-size: 20.4cqi;
+  color: var(--klein);
+}
+
+.lede {
+  max-width: 40ch;
+  margin-top: 26px;
+  font-size: 19px;
+}
+
+/* Kept small on phones so the form starts within the first scroll. */
+.art {
+  max-width: min(340px, 56vw);
+  margin-top: 44px;
+  transform: rotate(-3deg);
+}
+
+.steps {
+  display: none;
+}
+
+.contract {
+  align-self: start;
+  padding: clamp(24px, 3.4vw, 48px);
+  border: 3px solid var(--carbon);
+  background: var(--gesso);
+  box-shadow: 14px 14px 0 var(--klein);
+}
+
+.contractHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--carbon);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 5vw, 96px);
+  }
+
+  .steps {
+    display: grid;
+    gap: 18px;
+    margin-top: 48px;
+    padding-left: 20px;
+    border-left: 3px solid var(--klein);
+  }
+
+  .stepTitle {
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .stepBody {
+    max-width: 42ch;
+    font-size: 15px;
+    color: var(--muted);
+  }
+}

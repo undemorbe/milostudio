@@ -1,0 +1,50 @@
+.room {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: calc(var(--masthead-h) + 32px) var(--gutter) 72px;
+  overflow: hidden;
+  background: var(--carbon);
+  color: var(--gesso);
+}
+
+/* The room number, too big to read at first. */
+.roomNo {
+  --w: 150;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 34vw;
+  line-height: 0.8;
+  color: #17171a;
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.door {
+  position: relative;
+  width: min(640px, 100%);
+}
+
+.canvas {
+  position: relative;
+}
+
+/* On small screens the lock sits under the painting, on the dark wall. */
+.inside {
+  display: flex;
+  justify-content: center;
+  padding-top: 28px;
+}
+
+@media (min-width: 640px) {
+  .inside {
+    position: absolute;
+    inset: 22%;
+    align-items: center;
+    padding: 0;
+  }
+}

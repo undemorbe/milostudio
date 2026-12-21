@@ -1,0 +1,204 @@
+.page {
+  padding: calc(var(--masthead-h) + 40px) var(--gutter) 0;
+}
+
+/* ---------- header ---------- */
+
+.head {
+  display: grid;
+  gap: 32px;
+  padding-bottom: clamp(40px, 6vw, 80px);
+  border-bottom: 2px solid var(--carbon);
+}
+
+.headText {
+  container-type: inline-size;
+}
+
+.title {
+  --w: 58;
+  margin-top: 18px;
+  font-size: clamp(56px, 15cqi, 176px);
+}
+
+.where {
+  margin-top: 18px;
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+.summary {
+  max-width: 46ch;
+  font-size: 19px;
+}
+
+.disclosure {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border: 2px solid var(--carbon);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.disclosure p + p {
+  margin-top: 6px;
+}
+
+@media (min-width: 1024px) {
+  .head {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    align-items: end;
+    gap: clamp(32px, 5vw, 80px);
+  }
+}
+
+/* ---------- concept + ballot ---------- */
+
+.grid {
+  display: grid;
+  gap: 48px;
+  padding: clamp(40px, 6vw, 80px) 0;
+}
+
+.side {
+  display: grid;
+  gap: 32px;
+  align-content: start;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+  }
+}
+
+/* Palette as a little suprematist composition of chips. */
+.palette {
+  padding-top: 8px;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.chip {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.swatch {
+  display: block;
+  aspect-ratio: 1;
+  border: 2px solid var(--carbon);
+}
+
+.chip[data-shape="circle"] .swatch {
+  border-radius: 50%;
+}
+
+.chip[data-shape="bar"] .swatch {
+  aspect-ratio: 1 / 1.6;
+  transform: rotate(var(--tilt));
+}
+
+.chip:nth-child(2) {
+  margin-top: 28px;
+}
+.chip:nth-child(4) {
+  margin-top: 14px;
+}
+
+.chipName {
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.chipHex {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* ---------- decisions ---------- */
+
+.why {
+  padding: clamp(56px, 8vw, 120px) 0;
+  border-top: 2px solid var(--carbon);
+}
+
+.whyTitle {
+  --w: 62;
+  font-size: clamp(48px, 8vw, 128px);
+}
+
+.wide {
+  font-variation-settings: "wdth" 150;
+  color: var(--klein);
+}
+
+.decisions {
+  display: grid;
+  gap: 40px 56px;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.decision {
+  position: relative;
+  padding-top: 18px;
+  border-top: 1px solid var(--carbon);
+}
+
+.decisionNum {
+  --w: 50;
+  display: block;
+  font-size: 72px;
+  color: var(--klein);
+}
+
+.decisionTitle {
+  margin-top: 10px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.decision p {
+  max-width: 52ch;
+  margin-top: 10px;
+  font-size: 17px;
+}
+
+@media (min-width: 800px) {
+  .decisions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .decision:nth-child(even) {
+    margin-top: 72px;
+  }
+}
+
+/* ---------- next ---------- */
+
+.next {
+  margin: 0 calc(var(--gutter) * -1);
+  padding: clamp(64px, 9vw, 140px) var(--gutter);
+  background: var(--carbon);
+  color: var(--gesso);
+}
+
+.nextTitle {
+  --w: 120;
+  max-width: 14ch;
+  margin: 16px 0 22px;
+  font-size: clamp(44px, 7vw, 112px);
+}
+
+.nextBody {
+  max-width: 40ch;
+  margin-bottom: 28px;
+  font-size: 19px;
+  color: var(--muted-on-dark);
+}

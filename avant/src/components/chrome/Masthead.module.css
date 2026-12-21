@@ -1,0 +1,93 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--masthead-h);
+  padding: 0 var(--gutter);
+  color: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+.bar a {
+  pointer-events: auto;
+}
+
+.mark {
+  --w: 62;
+  font-size: 22px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wide {
+  font-variation-settings: "wdth" 150;
+}
+
+.links {
+  display: flex;
+  gap: clamp(10px, 2.4vw, 32px);
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+/* The tilted plane marks where you are. */
+.link[aria-current="page"]::after,
+.link:hover::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 6px;
+  height: 3px;
+  background: currentColor;
+  transform: rotate(-4deg);
+}
+
+.short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .mark {
+    font-size: 17px;
+  }
+  /* Visually swapped for the short label, still the link's accessible name. */
+  .full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .short {
+    display: inline;
+  }
+  .links {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .bar {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    height: 76px;
+  }
+  .link {
+    min-height: 32px;
+  }
+}

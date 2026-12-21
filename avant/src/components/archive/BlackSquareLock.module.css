@@ -1,0 +1,55 @@
+/* Sits inside the black of the painting, so it is always light on black. */
+.lock {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 360px);
+  color: var(--gesso);
+}
+
+.title {
+  margin-bottom: 18px;
+  color: var(--vermilion);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 3px solid var(--gesso);
+  background: transparent;
+  color: var(--gesso);
+  font-family: var(--font-display), sans-serif;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.5em;
+  text-align: center;
+  outline: none;
+}
+
+.input:focus-visible {
+  border-bottom-color: var(--vermilion);
+}
+
+.input::placeholder {
+  color: rgb(238 231 215 / 0.4);
+}
+
+.status {
+  min-height: 40px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--vermilion);
+}
+
+.status [data-ok] {
+  color: var(--gesso);
+}

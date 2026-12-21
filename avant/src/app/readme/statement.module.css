@@ -1,0 +1,154 @@
+.page {
+  display: grid;
+  gap: 56px;
+  padding: calc(var(--masthead-h) + 40px) var(--gutter) clamp(72px, 10vw, 140px);
+}
+
+.portrait {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+  max-width: 400px;
+}
+
+.miloLabel {
+  display: grid;
+  gap: 2px;
+  max-width: 44ch;
+  padding: 14px 16px;
+  border: 3px solid var(--klein);
+  font-size: 14px;
+  line-height: 1.4;
+  transform: rotate(-2deg);
+}
+
+.miloLabel i {
+  font-size: 16px;
+}
+
+.miloName {
+  font-weight: 600;
+}
+
+.miloMeta {
+  color: var(--muted);
+}
+
+.miloNote {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--klein);
+}
+
+.text {
+  container-type: inline-size;
+  max-width: 760px;
+}
+
+.text p {
+  max-width: 58ch;
+  margin-top: 16px;
+  font-size: 18px;
+}
+
+.title {
+  --w: 60;
+  display: grid;
+  margin-top: 18px;
+  font-size: 15cqi;
+}
+
+.wide {
+  font-variation-settings: "wdth" 150;
+  font-size: 0.5em;
+  color: var(--klein);
+}
+
+.text .lead {
+  margin-top: 28px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 18px;
+}
+
+.list li {
+  padding-left: 28px;
+  position: relative;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 16px;
+  height: 3px;
+  background: var(--klein);
+  transform: rotate(var(--tilt));
+}
+
+.list a {
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.soon {
+  color: var(--muted);
+}
+
+.sub {
+  margin-top: 48px;
+  padding-top: 14px;
+  border-top: 2px solid var(--carbon);
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.palette li {
+  display: grid;
+  gap: 4px;
+}
+
+.swatch {
+  height: 72px;
+  border: 2px solid var(--carbon);
+}
+
+/* The Klein tag gets the studio tilt, scaled to stay inside its cell. */
+.palette li:nth-child(2) .swatch {
+  transform: rotate(var(--tilt)) scale(0.74);
+}
+
+.swatchName {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.swatchFrom {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.text .fine {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(40px, 6vw, 112px);
+  }
+}

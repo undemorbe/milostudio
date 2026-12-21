@@ -1,0 +1,39 @@
+.wrap {
+  position: relative;
+  background: var(--gesso-deep);
+}
+
+.img {
+  width: 100%;
+  height: auto;
+}
+
+.frame {
+  border: clamp(8px, 1.2vw, 14px) solid var(--carbon);
+}
+
+.circle {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.circle .img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.slant {
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+}
+
+/* Klein duotone from the shared SVG filter (components/art/DuotoneDefs). Real colors on hover. */
+@media (hover: hover) {
+  .duotone .img {
+    filter: url(#duotone-klein);
+    transition: filter 400ms var(--ease);
+  }
+  .duotone:hover .img,
+  :focus-within > .duotone .img {
+    filter: none;
+  }
+}

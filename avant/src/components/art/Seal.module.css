@@ -1,0 +1,41 @@
+.seal {
+  --bg: var(--vermilion);
+  --fg: var(--carbon);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(120px, 14vw, 180px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.seal[data-tone="klein"] {
+  --bg: var(--klein);
+  --fg: var(--gesso);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 24s linear infinite;
+}
+
+.text {
+  fill: currentColor;
+  font-family: var(--font-text), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.center {
+  --w: 50;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 0.8;
+  text-align: center;
+}

@@ -1,0 +1,210 @@
+.form {
+  display: grid;
+  gap: 36px;
+}
+
+.field,
+.fieldset {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.num {
+  --w: 50;
+  font-size: 34px;
+  line-height: 0.8;
+  color: var(--klein);
+}
+
+.hint {
+  font-family: var(--font-caption), serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Contract lines: no boxes, just a rule to write on. */
+.input {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 3px solid var(--carbon);
+  border-radius: 0;
+  background: transparent;
+  font-size: 22px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 160ms var(--ease);
+}
+
+.input::placeholder {
+  color: #8f897c;
+}
+
+.input:focus-visible {
+  border-bottom-color: var(--klein);
+  outline: none;
+  box-shadow: 0 3px 0 0 var(--klein);
+}
+
+.input[aria-invalid="true"] {
+  border-bottom-color: var(--vermilion);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.4;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  outline: none;
+}
+
+.service {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 2px solid var(--carbon);
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.service[data-invalid] {
+  border-color: var(--vermilion);
+}
+
+.service[aria-checked="true"] {
+  background: var(--carbon);
+  color: var(--gesso);
+}
+
+.mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+}
+.mark[data-shape="circle"] {
+  border-radius: 50%;
+}
+.mark[data-shape="triangle"] {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0.35;
+}
+.mark[data-shape="bar"] {
+  height: 6px;
+  transform: rotate(var(--tilt));
+}
+
+.service[aria-checked="true"] .mark {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  opacity: 1;
+}
+
+.error {
+  color: #c2290a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.failed {
+  padding: 14px 16px;
+  border: 2px solid var(--vermilion);
+  font-weight: 600;
+}
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 2px solid var(--carbon);
+}
+
+.privacy {
+  color: var(--muted);
+}
+
+/* ---------- sent ---------- */
+
+.sent {
+  scroll-margin-top: calc(var(--masthead-h) + 24px);
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--klein);
+  color: var(--gesso);
+}
+
+.sentTitle {
+  --w: 120;
+  margin-top: 16px;
+  font-size: clamp(48px, 6vw, 88px);
+}
+
+.sentBody {
+  max-width: 40ch;
+  margin-top: 14px;
+  font-size: 19px;
+}
+
+.dev {
+  margin-top: 20px;
+  padding: 12px;
+  border: 2px dashed var(--gesso);
+}
+
+.sentActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.sentActions :global(.btn) {
+  color: var(--gesso);
+}
+
+@media (min-width: 640px) {
+  .services {
+    grid-template-columns: 1fr 1fr;
+  }
+}

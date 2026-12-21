@@ -1,0 +1,98 @@
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: clamp(8px, 1.2vw, 14px) solid var(--carbon);
+  background: var(--gesso-deep);
+  user-select: none;
+}
+
+@media (min-width: 640px) {
+  .frame {
+    aspect-ratio: 43 / 32;
+  }
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.layer[data-side="before"] {
+  background: #d9d4c9;
+}
+
+.tag {
+  position: absolute;
+  top: 14px;
+  padding: 6px 10px;
+  background: var(--carbon);
+  color: var(--gesso);
+  pointer-events: none;
+  transition: opacity 200ms var(--ease);
+}
+.tag[data-side="before"] {
+  left: 14px;
+}
+.tag[data-side="after"] {
+  right: 14px;
+  background: var(--klein);
+}
+
+.cut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--vermilion);
+  pointer-events: none;
+}
+
+/* Lissitzky's red wedge as the handle. */
+.wedge {
+  position: absolute;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  padding: 0;
+  border: 0;
+  background: var(--vermilion);
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 22% 50%);
+  cursor: ew-resize;
+  touch-action: none;
+}
+.wedge:focus-visible {
+  outline: none;
+  background: var(--klein);
+}
+
+.under {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.switch {
+  display: flex;
+  gap: 8px;
+}
+
+.switch :global(.btn) {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.switch :global(.btn)[aria-pressed="true"] {
+  background: var(--carbon);
+  color: var(--gesso);
+}
+
+.caption {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}

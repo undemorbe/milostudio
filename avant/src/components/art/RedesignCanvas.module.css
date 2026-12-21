@@ -1,0 +1,25 @@
+.stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--carbon);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+  transition: opacity 600ms var(--ease);
+}
+
+.stage[data-phase="live"] .canvas {
+  opacity: 1;
+  cursor: crosshair;
+}
+
+.stage[data-phase="fallback"] .canvas {
+  display: none;
+}
