@@ -1,3 +1,4 @@
+import { withBasePath } from "@/lib/base-path";
 import type { CommonsFile } from "@/lib/wikimedia";
 
 /**
@@ -104,8 +105,8 @@ export const artworks: Artwork[] = [
 /** File name under public/art/. scripts/fetch-art.ts downloads each painting there once. */
 export const artFileName = (art: Pick<Artwork, "id">) => `${art.id}.jpg`;
 
-/** Public URL of the self-hosted copy. */
-export const artSrc = (art: Pick<Artwork, "id">) => `/art/${artFileName(art)}`;
+/** Public URL of the self-hosted copy, including the base path the site is served from. */
+export const artSrc = (art: Pick<Artwork, "id">) => withBasePath(`/art/${artFileName(art)}`);
 
 export function getArtwork(id: ArtworkId): Artwork {
   const found = artworks.find((a) => a.id === id);

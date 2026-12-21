@@ -29,7 +29,13 @@ jobs:
       - run: npm test
       - run: npm --prefix avant run typecheck
       - run: npm --prefix avant test
+      # base_path is "/<repo>" on a project site (or "" with a custom domain); without it
+      # the export links CSS/JS from the domain root and the styles never load.
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: ./scripts/build-pages.sh
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
