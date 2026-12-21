@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { ClientBriefForm } from "@/components/forms/ClientBriefForm";
+import { ClientBriefFormFromQuery } from "@/components/forms/ClientBriefFormFromQuery";
 import { BackToDesktop } from "@/components/navigation/BackToDesktop";
 import { Dock } from "@/components/navigation/Dock";
 import { process } from "@/data/services";
-import { SERVICE_OPTIONS, type ServiceOptionId } from "@/lib/validation/brief";
 
 export const metadata: Metadata = {
   title: "Client brief",
@@ -11,10 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/client-brief" },
 };
 
-export default async function ClientBriefPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
-  const { service } = await searchParams;
-  const initialService = SERVICE_OPTIONS.some((s) => s.id === service) ? (service as ServiceOptionId) : undefined;
-
+export default function ClientBriefPage() {
   return (
     <>
       <main id="main" className="relative z-10 px-4 pb-24 pt-[calc(var(--statusbar-h)+20px)] sm:px-6 lg:px-10">
@@ -41,7 +37,7 @@ export default async function ClientBriefPage({ searchParams }: { searchParams: 
               </ol>
             </div>
             <div className="enter-3">
-              <ClientBriefForm initialService={initialService} />
+              <ClientBriefFormFromQuery />
             </div>
           </div>
         </div>

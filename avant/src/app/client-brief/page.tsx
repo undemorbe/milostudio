@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Painting } from "@/components/art/Painting";
 import { WallLabel } from "@/components/art/WallLabel";
-import { CommissionForm } from "@/components/forms/CommissionForm";
+import { CommissionFormFromQuery } from "@/components/forms/CommissionFormFromQuery";
 import { getArtwork } from "@/data/art";
 import { process } from "@/data/offer";
-import { SERVICE_OPTIONS, type ServiceOptionId } from "@/lib/validation/brief";
 import s from "./commission.module.css";
 
 export const metadata: Metadata = {
@@ -13,10 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/client-brief" },
 };
 
-export default async function CommissionPage({ searchParams }: { searchParams: Promise<{ service?: string; series?: string }> }) {
-  const { service, series } = await searchParams;
-  const initialService = SERVICE_OPTIONS.some((o) => o.id === service) ? (service as ServiceOptionId) : undefined;
-  const popova = getArtwork("painterly-architectonic");
+export default function CommissionPage() {  const popova = getArtwork("painterly-architectonic");
 
   return (
     <main id="main" className={s.page}>
@@ -51,7 +47,7 @@ export default async function CommissionPage({ searchParams }: { searchParams: P
           <span>Project brief</span>
           <span>Milo Visual Lab · Brooklyn, NY</span>
         </p>
-        <CommissionForm initialService={initialService} initialSeries={series === "1"} />
+        <CommissionFormFromQuery />
       </div>
     </main>
   );
