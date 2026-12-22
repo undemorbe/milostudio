@@ -7,13 +7,15 @@ import { PaletteChips } from "@/components/case/PaletteChips";
 import { exampleDisclosure, exampleHref, examples, getExample, nextExample, type Example } from "@/data/examples";
 import s from "./work.module.css";
 
+type ExamplePageProps = { params: Promise<{ slug: string }> };
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
   return examples.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: ExamplePageProps): Promise<Metadata> {
   const example = getExample((await params).slug);
   if (!example) return {};
   const title = `${example.business}: a redesign concept`;
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 const longDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 
-export default async function ExamplePage({ params }: PageProps<"/work/[slug]">) {
+export default async function ExamplePage({ params }: ExamplePageProps) {
   const example = getExample((await params).slug);
   if (!example) notFound();
   const next = nextExample(example.slug);
