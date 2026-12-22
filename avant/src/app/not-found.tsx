@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <main id="main" style={room}>
       <p className="label">404 · Empty room</p>
-      <h1 className="display" style={{ fontSize: "clamp(64px, 14vw, 220px)", fontVariationSettings: '"wdth" 50' }}>
+      <h1 className="display" style={{ fontSize: "clamp(64px, 14vw, 220px)" }}>
         Wrong block.
       </h1>
       <p className="measure">This wall is bare. Malevich might call it a masterpiece; we call it a broken link.</p>

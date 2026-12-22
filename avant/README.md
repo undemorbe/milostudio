@@ -7,7 +7,7 @@ An experimental version of the Milo Visual Lab site, built to sell two things an
 
 The studio's own series is the proof: every episode is one public redesign. The home page goes offer → the two products → the series (flip an episode before/after) → one team from design to code → process → FAQ → brief. Every section answers one question a buyer has.
 
-Real public-domain paintings hang on its walls with museum labels, each with one job: Stella's bridge is the hero you can "redesign" with the cursor, Malevich's *Black Square* is the zero a build starts from, Lissitzky's Proun cube is drawn flat and then built in CSS 3D next to it.
+Real public-domain paintings hang on its walls with museum labels, each with one job: Stella's bridge is the painting you can "redesign" with the cursor, Malevich's *Black Square* is the zero a build starts from, Lissitzky's Proun cube is drawn flat and then built in CSS 3D next to it. The studio's own pictures are 3D: a Brooklyn Bridge that builds itself in the hero, a web page that rises into a city block as you scroll.
 
 ## Where the words live
 
@@ -61,11 +61,35 @@ Catalogue data lives in `src/data/art.ts`. `tests/unit/art.test.ts` checks every
 
 | Fig. | Work | Where it hangs |
 | --- | --- | --- |
-| 1 | Joseph Stella, *Brooklyn Bridge*, 1919–20, Yale | Home hero, the "redesign" canvas |
+| 1 | Joseph Stella, *Brooklyn Bridge*, 1919–20, Yale | Home, the "redesign" canvas under the hero |
 | 2 | Kazimir Malevich, *Black Square*, 1915, Tretyakov Gallery | "From scratch" offer, archive door |
 | 3 | Malevich, *Boy with a Knapsack*, 1915, MoMA | Studio page: Milo's "portrait" |
-| 4 | El Lissitzky, *Proun 99*, c. 1923–25, Yale | "Designed. Then built." with the CSS cube |
+| 4 | El Lissitzky, *Proun 99*, c. 1923–25, Yale | Under "Designed. Then built.", with the CSS cube |
 | 5 | Lyubov Popova, *Painterly Architectonic*, 1918, Dallas Museum of Art | Brief page |
+
+## Pre-rendered 3D
+
+The pictures are path-traced offline and shipped as video and WebP, so the site runs no 3D engine. `src/data/renders.ts` lists the files; `tests/unit/renders.test.ts` checks that they exist and stay light.
+
+| Scene | Where | How it plays |
+| --- | --- | --- |
+| `bridge-intro`, `bridge` | Hero | Builds itself once, then loops |
+| `camera` | The series | Loop |
+| `block` | "Designed. Then built." | Frames driven by the scrollbar |
+| `solid-1` to `solid-4` | Process steps | Loops |
+| `links` | Closing section | Loop |
+
+`components/film/Film` plays loops only while they are on screen; `components/film/ScrubSequence` pins a section and draws the frame for the scroll position. Under `prefers-reduced-motion`, with Save-Data, or when autoplay is refused, both show a still.
+
+To change a scene, edit `scripts/render/scenes.js` (camera, animation) or `scripts/render/scenes/*.glsl` (shapes, materials), then:
+
+```bash
+node avant/scripts/render/server.mjs   # http://localhost:3300
+# open http://localhost:3300/?scene=bridge&spp=48&scale=1&all  (needs WebGL2; about 10 s per hero frame on an M4)
+avant/scripts/render/encode.sh bridge  # frames in avant/.render -> files in avant/public/3d (needs ffmpeg and cwebp)
+```
+
+Rendering resumes where it stopped: frames that exist are skipped. Delete a scene's folder in `avant/.render` to render it again.
 
 ## Art direction
 
@@ -79,19 +103,20 @@ Catalogue data lives in `src/data/art.ts`. `tests/unit/art.test.ts` checks every
 | Black square | `#0C0C0D` | Malevich, 1915 |
 | Wedge red | `#FF3B12` | anything you can press |
 
-**Type:** Anybody (variable width 50–150, poster lockups), Jost (geometric text face, a nod to Futura), Newsreader italic (wall-label captions).
+**Type:** Jost for posters (800, set tight) and text: drawn after Futura, 1927, the geometry of the period the paintings come from. Newsreader italic for wall-label captions.
 
 **Signature:** the plane tilted at −12°. It shows up in buttons, the active nav mark, the phone mockup and the palette.
 
 ## What is different from the main site
 
 - **No Three.js, no Tailwind.** Hand-written CSS Modules, container-query units (`cqi`) to set poster lockups that fill their column exactly.
-- **"Redesign" hero.** A raw WebGL1 shader: the cursor trail cuts Stella's *Brooklyn Bridge* into a tilted grid of planes and recolors each one in the studio palette. Drifts on its own when idle, settles under reduced motion, falls back to the plain painting without WebGL.
-- **Scroll-driven animation** (`animation-timeline: view()`) behind `@supports`; no JS scroll listeners.
+- **The "redesign" painting.** A raw WebGL1 shader: the cursor trail cuts Stella's *Brooklyn Bridge* into a tilted grid of planes and recolors each one in the studio palette. Drifts on its own when idle, settles under reduced motion, falls back to the plain painting without WebGL.
+- **Scroll-driven animation** (`animation-timeline: view()`) behind `@supports`; JS listens to scroll only for the pinned 3D sequence.
 - **Duotone paintings** through an SVG filter (carbon → Klein → gesso) that lifts on hover.
 - **Masthead in `mix-blend-mode: difference`** so it reads on gesso, carbon and Klein sections alike.
-- **Micro 3D, no libraries:** offer visuals lean toward the cursor with a moving glare and layered depth (`components/motion/Tilt`); episodes flip in 3D from before to after (`components/series/EpisodeFlip`, turns once by itself on first view); Lissitzky's cube as six CSS planes (`components/motion/Cube`); process glyphs turn over as they scroll in; buttons sit on a hard shadow and press into the page; FAQ answers open with animated height (`::details-content`). Every piece is off for touch (tilt) or for `prefers-reduced-motion`.
+- **Micro 3D, no libraries:** offer visuals lean toward the cursor with a moving glare and layered depth (`components/motion/Tilt`); episodes flip in 3D from before to after (`components/series/EpisodeFlip`, turns once by itself on first view); Lissitzky's cube as six CSS planes (`components/motion/Cube`); buttons sit on a hard shadow and press into the page; FAQ answers open with animated height (`::details-content`). Every piece is off for touch (tilt) or for `prefers-reduced-motion`.
 - **A "now showing" ribbon** for the current episode, tilted across the page and clipped so it never widens it.
+- **A brief that is hard to lose.** Answers are kept as a draft in this browser until the brief is sent (`src/lib/brief-draft.ts`); the site question adapts to the project type; if the inbox can't take the brief, it can be copied as text.
 - **Pages:** home (offer + series), Episode 01 (before/after slider + vote + casting for the next episode), brief (project type + series opt-in), Studio (statement, why the avant-garde, palette), 0,10 (the archive lock inside *Black Square*, linked from the footer), 404 "Wrong block."
 
 The repo root `tsconfig.json` and `eslint.config.mjs` exclude `avant/`, so the fork is type-checked and linted only by its own configs.

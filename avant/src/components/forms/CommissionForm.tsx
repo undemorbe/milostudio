@@ -2,27 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import {
+  briefAsText,
+  briefFailure,
+  DRAFT_KEY,
+  EMPTY_BRIEF,
+  isWorthKeeping,
+  openingValues,
+  parseDraft,
+  serializeDraft,
+  siteField,
+  type BriefValues,
+} from "@/lib/brief-draft";
 import { briefSchema, fieldErrors, LIMITS, SERVICE_OPTIONS, type BriefField, type ServiceOptionId } from "@/lib/validation/brief";
 import s from "./CommissionForm.module.css";
 
-type Values = {
-  businessName: string;
-  websiteOrInstagram: string;
-  services: ServiceOptionId[];
-  contact: string;
-  notes: string;
-  featureInSeries: boolean;
-  company: string;
-};
-
 type Phase = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; devMock: boolean } | { kind: "failed"; message: string };
-
-const SERVER_ERRORS: Record<string, string> = {
-  "not-configured": "The brief inbox isn't connected yet, so nothing was sent. Please try again later.",
-  "delivery-failed": "We couldn't deliver your brief just now. Nothing was lost on your side: try again in a moment.",
-  "rate-limited": "That's a few briefs in a row. Wait a few minutes and try again.",
-  "payload-too-large": "That's a bit long. Trim the notes and try again.",
-};
 
 /** Suprematist marks for the project options: one basic form per option. */
 const SERVICE_SHAPE: Record<ServiceOptionId, "square" | "circle" | "triangle"> = {
@@ -31,19 +26,37 @@ const SERVICE_SHAPE: Record<ServiceOptionId, "square" | "circle" | "triangle"> =
   unsure: "circle",
 };
 
-const FIELD_ORDER: BriefField[] = ["businessName", "websiteOrInstagram", "services", "contact", "notes"];
+const FIELD_ORDER: BriefField[] = ["services", "businessName", "websiteOrInstagram", "contact", "notes"];
+
+function readDraft(): BriefValues | null {
+  try {
+    return parseDraft(localStorage.getItem(DRAFT_KEY));
+  } catch {
+    return null;
+  }
+}
+
+function storeDraft(values: BriefValues | null) {
+  try {
+    if (values && isWorthKeeping(values)) localStorage.setItem(DRAFT_KEY, serializeDraft(values));
+    else localStorage.removeItem(DRAFT_KEY);
+  } catch {
+    /* private mode: the form still works, it just won't survive a reload */
+  }
+}
+
+type Props = {
+  initialService?: ServiceOptionId;
+  initialSeries?: boolean;
+  /** Keep a draft in this browser. Off for the prerendered copy, which must match the server's HTML. */
+  keepDraft?: boolean;
+};
 
 /** Same brief, validation and API as the main site; laid out as a commission contract. */
-export function CommissionForm({ initialService, initialSeries = false }: { initialService?: ServiceOptionId; initialSeries?: boolean }) {
-  const [values, setValues] = useState<Values>({
-    businessName: "",
-    websiteOrInstagram: "",
-    services: initialService ? [initialService] : [],
-    contact: "",
-    notes: "",
-    featureInSeries: initialSeries,
-    company: "",
-  });
+export function CommissionForm({ initialService, initialSeries = false, keepDraft = false }: Props) {
+  const [draft] = useState(() => (keepDraft ? readDraft() : null));
+  const [values, setValues] = useState(() => openingValues(draft, { service: initialService, series: initialSeries }));
+  const [showRestored, setShowRestored] = useState(draft !== null);
   const [errors, setErrors] = useState<Partial<Record<BriefField, string>>>({});
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const inflight = useRef(false);
@@ -55,7 +68,17 @@ export function CommissionForm({ initialService, initialSeries = false }: { init
     if (phase.kind === "sent") sentRef.current?.focus();
   }, [phase.kind]);
 
-  const set = <K extends keyof Values>(key: K, v: Values[K]) => {
+  useEffect(() => {
+    if (keepDraft) storeDraft(values);
+  }, [keepDraft, values]);
+
+  const startOver = () => {
+    setValues({ ...EMPTY_BRIEF, services: values.services });
+    setErrors({});
+    setShowRestored(false);
+  };
+
+  const set = <K extends keyof BriefValues>(key: K, v: BriefValues[K]) => {
     setValues((prev) => ({ ...prev, [key]: v }));
     if (errors[key as BriefField]) setErrors((e) => ({ ...e, [key]: undefined }));
   };
@@ -93,9 +116,10 @@ export function CommissionForm({ initialService, initialSeries = false }: { init
         return;
       }
       if (!res.ok || !data.ok) {
-        setPhase({ kind: "failed", message: SERVER_ERRORS[data.error] ?? "Something went wrong and your brief was not sent. Please try again." });
+        setPhase({ kind: "failed", message: briefFailure(res.status, data.error) });
         return;
       }
+      storeDraft(null);
       setPhase({ kind: "sent", devMock: Boolean(data.devMock) });
     } catch {
       setPhase({ kind: "failed", message: "No connection. Your brief was not sent; your answers are still here." });
@@ -124,46 +148,22 @@ export function CommissionForm({ initialService, initialSeries = false }: { init
   }
 
   const sending = phase.kind === "sending";
+  const site = siteField(values.services[0]);
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className={s.form} aria-busy={sending}>
-      <Field n={1} id="businessName" label="Business / brand name" error={errors.businessName}>
-        <input
-          id="businessName"
-          data-field="businessName"
-          name="businessName"
-          autoComplete="organization"
-          maxLength={LIMITS.businessName}
-          placeholder="e.g. Shelsky's of Brooklyn"
-          value={values.businessName}
-          onChange={(e) => set("businessName", e.target.value)}
-          aria-invalid={!!errors.businessName}
-          aria-describedby={errors.businessName ? "businessName-error" : undefined}
-          className={s.input}
-        />
-      </Field>
-
-      <Field n={2} id="websiteOrInstagram" label="Current site or Instagram" optional error={errors.websiteOrInstagram}>
-        <input
-          id="websiteOrInstagram"
-          data-field="websiteOrInstagram"
-          name="websiteOrInstagram"
-          inputMode="url"
-          autoCapitalize="none"
-          autoCorrect="off"
-          maxLength={LIMITS.websiteOrInstagram}
-          placeholder="yoursite.com, @yourbrand, or leave empty"
-          value={values.websiteOrInstagram}
-          onChange={(e) => set("websiteOrInstagram", e.target.value)}
-          aria-invalid={!!errors.websiteOrInstagram}
-          aria-describedby={errors.websiteOrInstagram ? "websiteOrInstagram-error" : undefined}
-          className={s.input}
-        />
-      </Field>
+      {showRestored && (
+        <p className={s.restored} role="status">
+          <span>Welcome back. Your answers from last time are still here.</span>
+          <button type="button" onClick={startOver}>
+            Start over
+          </button>
+        </p>
+      )}
 
       <fieldset className={s.fieldset} aria-describedby={errors.services ? "services-error" : undefined}>
         <legend className={s.legend}>
-          <span className={`${s.num} display`}>3</span> What do you need?
+          <span className={`${s.num} display`}>1</span> What do you need?
         </legend>
         <div className={s.services}>
           {SERVICE_OPTIONS.map((o, i) => (
@@ -202,6 +202,40 @@ export function CommissionForm({ initialService, initialSeries = false }: { init
           </span>
         </label>
       </fieldset>
+
+      <Field n={2} id="businessName" label="Business / brand name" error={errors.businessName}>
+        <input
+          id="businessName"
+          data-field="businessName"
+          name="businessName"
+          autoComplete="organization"
+          maxLength={LIMITS.businessName}
+          placeholder="e.g. Shelsky's of Brooklyn"
+          value={values.businessName}
+          onChange={(e) => set("businessName", e.target.value)}
+          aria-invalid={!!errors.businessName}
+          aria-describedby={errors.businessName ? "businessName-error" : undefined}
+          className={s.input}
+        />
+      </Field>
+
+      <Field n={3} id="websiteOrInstagram" label={site.label} optional error={errors.websiteOrInstagram}>
+        <input
+          id="websiteOrInstagram"
+          data-field="websiteOrInstagram"
+          name="websiteOrInstagram"
+          inputMode="url"
+          autoCapitalize="none"
+          autoCorrect="off"
+          maxLength={LIMITS.websiteOrInstagram}
+          placeholder={site.placeholder}
+          value={values.websiteOrInstagram}
+          onChange={(e) => set("websiteOrInstagram", e.target.value)}
+          aria-invalid={!!errors.websiteOrInstagram}
+          aria-describedby={errors.websiteOrInstagram ? "websiteOrInstagram-error" : undefined}
+          className={s.input}
+        />
+      </Field>
 
       <Field n={4} id="contact" label="Email or best contact" error={errors.contact}>
         <input
@@ -243,9 +277,10 @@ export function CommissionForm({ initialService, initialSeries = false }: { init
       </div>
 
       {phase.kind === "failed" && (
-        <p role="alert" className={s.failed}>
-          {phase.message}
-        </p>
+        <div className={s.failed}>
+          <p role="alert">{phase.message}</p>
+          <CopyBrief text={briefAsText(values)} />
+        </div>
       )}
 
       <div className={s.submitRow}>
@@ -255,6 +290,30 @@ export function CommissionForm({ initialService, initialSeries = false }: { init
         </button>
       </div>
     </form>
+  );
+}
+
+/** The way out when the form can't deliver: take the brief with you and send it anywhere. */
+function CopyBrief({ text }: { text: string }) {
+  const [result, setResult] = useState<"copied" | "blocked" | null>(null);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setResult("copied");
+    } catch {
+      setResult("blocked");
+    }
+  };
+  return (
+    <>
+      <button type="button" className="btn" data-tone="line" onClick={copy}>
+        {result === "copied" ? "Copied" : "Copy the brief"}
+      </button>
+      <span className="sr-only" role="status">
+        {result === "copied" ? "Brief copied" : ""}
+      </span>
+      {result === "blocked" && <textarea className={s.copyText} readOnly rows={7} value={text} aria-label="Your brief as text" onFocus={(e) => e.target.select()} />}
+    </>
   );
 }
 

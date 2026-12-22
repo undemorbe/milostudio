@@ -47,12 +47,15 @@ const ERRORS: Record<string, string> = {
 
 type Loaded = { status: Status; summary: VoteSummary | null };
 
+/** 503: storage isn't configured. 404 and 405: static hosting, no API behind the page. Either way there is nothing to retry. */
+const isSwitchedOff = (res: Response) => [404, 405, 503].includes(res.status);
+
 /** Reads the current tally; never throws, failures come back as a status. */
 async function loadCounts(caseId: string): Promise<Loaded> {
   try {
     const res = await fetch(`/api/vote?caseId=${encodeURIComponent(caseId)}`, { cache: "no-store" });
+    if (isSwitchedOff(res)) return { status: { kind: "unavailable" }, summary: null };
     const data = await res.json();
-    if (res.status === 503) return { status: { kind: "unavailable" }, summary: null };
     if (!res.ok) throw new Error(data.error);
     const marker = readMarker(caseId);
     return { status: marker ? { kind: "voted", choice: marker, fresh: false } : { kind: "ready" }, summary: data.summary };
@@ -96,8 +99,8 @@ export function Ballot({ study }: { study: CaseStudy }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ caseId: study.id, choice, voterId: voterId() }),
       });
+      if (isSwitchedOff(res)) return setStatus({ kind: "unavailable" });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 503) return setStatus({ kind: "unavailable" });
       if (!res.ok) throw new Error(data.error ?? "unknown");
       setSummary(data.summary);
       try {

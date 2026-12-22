@@ -34,7 +34,6 @@
 }
 
 .center {
-  --w: 50;
   font-size: clamp(30px, 3.4vw, 44px);
   line-height: 0.8;
   text-align: center;

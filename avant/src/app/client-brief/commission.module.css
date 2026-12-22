@@ -14,16 +14,13 @@
   white-space: nowrap;
 }
 
-/* Measured lockup: wide line ~9.0em long, condensed line ~4.8em, both set to fill the column. */
+/* Measured lockup: the longer line is ~7.2em, so 13cqi fills the column. */
 .lets {
-  --w: 150;
-  font-size: 10.8cqi;
+  font-size: 13cqi;
 }
 
 .something {
-  --w: 64;
-  font-size: 15.1cqi;
-  letter-spacing: 0;
+  font-size: 13cqi;
   color: var(--klein);
 }
 

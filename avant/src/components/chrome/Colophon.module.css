@@ -13,7 +13,6 @@
 }
 
 .mark {
-  --w: 150;
   font-size: clamp(56px, 13vw, 200px);
   line-height: 0.8;
 }

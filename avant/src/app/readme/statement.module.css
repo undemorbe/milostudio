@@ -52,15 +52,12 @@
 }
 
 .title {
-  --w: 60;
   display: grid;
   margin-top: 18px;
   font-size: 15cqi;
 }
 
 .wide {
-  font-variation-settings: "wdth" 150;
-  font-size: 0.5em;
   color: var(--klein);
 }
 
@@ -168,7 +165,6 @@
 }
 
 .year {
-  --w: 50;
   font-size: 28px;
   color: var(--klein);
 }

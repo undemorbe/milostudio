@@ -4,6 +4,8 @@ import { RedesignCanvas } from "@/components/art/RedesignCanvas";
 import { Seal } from "@/components/art/Seal";
 import { WallLabel } from "@/components/art/WallLabel";
 import { CaseVisualView } from "@/components/case/CaseVisual";
+import { Film } from "@/components/film/Film";
+import { ScrubSequence } from "@/components/film/ScrubSequence";
 import { Cube } from "@/components/motion/Cube";
 import { Ribbon } from "@/components/motion/Ribbon";
 import { Tilt } from "@/components/motion/Tilt";
@@ -12,10 +14,9 @@ import { WatchLinks } from "@/components/series/WatchLinks";
 import { getArtwork, type ArtworkId } from "@/data/art";
 import { getActiveCase, type CaseVisual } from "@/data/cases";
 import { capabilities, faq, offers, process, unsure, type Offer } from "@/data/offer";
+import { blockSequence, bridgeFilm, cameraFilm, linksFilm, stepFilms } from "@/data/renders";
 import { series, seriesBriefHref } from "@/data/series";
 import s from "./page.module.css";
-
-const GLYPHS = ["square", "circle", "triangle", "bar"] as const;
 
 export default function HomePage() {
   const stella = getArtwork("brooklyn-bridge");
@@ -26,21 +27,35 @@ export default function HomePage() {
 
   return (
     <main id="main">
-      {/* I. The offer, in one line, next to a painting you can redesign with the cursor */}
+      {/* I. The offer, in one line, over a Brooklyn Bridge that builds itself */}
       <section className={s.hero} aria-labelledby="hero-title">
         <div className={s.heroText}>
           <p className={`${s.kicker} label`}>
-            Web studio <span aria-hidden>{"//"}</span> Brooklyn, NY <span aria-hidden>{"//"}</span> and a show about redesigns
+            Web studio <span aria-hidden>{"//"}</span> Brooklyn, NY
           </p>
           <h1 id="hero-title" className={s.headline}>
-            <span className={`${s.lead} label`}>Your website:</span>
-            <span className={`${s.l1} display`}>Redesign</span>
-            <span className={`${s.or} caption`}>or</span>
-            <span className={`${s.l2} display`}>build from scratch.</span>
+            <span className={`${s.lead} label`}>Your website:</span>{" "}
+            <span className={`${s.line} display`}>
+              <span>Redesign</span>
+            </span>{" "}
+            <span className={`${s.line} display`}>
+              <span>or build</span>
+            </span>{" "}
+            <span className={`${s.line} display`}>
+              <span>from scratch.</span>
+            </span>
           </h1>
+        </div>
+        <Film
+          film={bridgeFilm}
+          className={s.heroFilm}
+          alt="A toy-like 3D Brooklyn Bridge in blue, white and black, with a red ball on its cable, a golden sun behind it and a small shop below."
+          sizes="(min-width: 1000px) 100vw, 170vw"
+          eager
+        />
+        <div className={s.heroFoot}>
           <p className={s.lede}>
-            Milo Visual Lab designs and develops websites for small businesses. We fix the site you have, or build a new one from a blank page.
-            Design and code by one team, from the first sketch to launch.
+            Milo Visual Lab designs and develops websites for small businesses. Design and code by one team, from the first sketch to launch.
           </p>
           <div className={s.actions}>
             <Link href="/client-brief" className="btn" data-tone="red">
@@ -51,13 +66,6 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-
-        <figure className={s.heroArt}>
-          <span className={s.plane} aria-hidden />
-          <RedesignCanvas art={stella} sizes="(min-width: 960px) 44vw, 100vw" />
-          <Seal className={s.heroSeal} text="Move across the painting · this is a redesign · " center="Try it" />
-          <WallLabel art={stella}>Move across it. Same bridge, new order. That&apos;s a redesign.</WallLabel>
-        </figure>
       </section>
 
       <Ribbon
@@ -68,6 +76,20 @@ export default function HomePage() {
           "Redesign or build from scratch",
         ]}
       />
+
+      {/* The same bridge as a painting: a redesign you can do with the cursor */}
+      <section className={s.tryIt} aria-labelledby="try-title">
+        <figure className={s.tryArt}>
+          <span className={s.plane} aria-hidden />
+          <RedesignCanvas art={stella} sizes="(min-width: 960px) 40vw, 100vw" />
+          <Seal className={s.trySeal} text="Move across the painting · this is a redesign · " center="Try it" />
+          <WallLabel art={stella} />
+        </figure>
+        <h2 id="try-title" className={s.tryTitle}>
+          <span className="display">Same bridge,</span> <span className="display">new order.</span>{" "}
+          <span className="caption">Move across it. That&apos;s a redesign.</span>
+        </h2>
+      </section>
 
       {/* II. The two products. Nothing else is for sale. */}
       <section className={s.offers} aria-labelledby="offers-title">
@@ -100,8 +122,13 @@ export default function HomePage() {
           <h2 id="series-title" className={`${s.seriesTitle} display`}>
             {series.name}
           </h2>
-          <p className={s.seriesPitch}>{series.pitch}</p>
-          <p className={s.seriesPromise}>{series.promise}</p>
+          <div className={s.seriesIntro}>
+            <div>
+              <p className={s.seriesPitch}>{series.pitch}</p>
+              <p className={s.seriesPromise}>{series.promise}</p>
+            </div>
+            <Film film={cameraFilm} className={s.seriesFilm} alt="" sizes="(min-width: 900px) 40vw, 90vw" />
+          </div>
           <ol className={s.beats}>
             {series.beats.map((b, i) => (
               <li key={b.id}>
@@ -154,8 +181,20 @@ export default function HomePage() {
         <p className={`${s.disclosure} label`}>{series.disclosure}</p>
       </section>
 
-      {/* IV. One team from design to code: a flat cube in a painting, then the same cube built */}
+      {/* IV. One team from design to code: the scrollbar turns a flat page into a city block */}
       <section className={s.craft} aria-labelledby="craft-title">
+        <ScrubSequence
+          sequence={blockSequence}
+          alt="A web page layout seen from above rises into a small 3D city block with shops, awnings and a blue tower."
+          sizes="(min-width: 1000px) 58vw, 100vw"
+        >
+          <p className="label">One team</p>
+          <h2 id="craft-title" className={s.craftTitle}>
+            <span className="display">Designed.</span> <span className={`${s.built} display`}>Then built.</span>
+          </h2>
+          <p className={s.craftLede}>No handoff between an agency and a developer. The people who draw your site are the people who ship it.</p>
+        </ScrubSequence>
+        <div className={s.craftProof}>
         <figure className={s.craftArt}>
           <Painting art={proun} shape="frame" sizes="(min-width: 960px) 34vw, 80vw" />
           <Cube className={s.cube} size={150} />
@@ -164,13 +203,6 @@ export default function HomePage() {
             beside it is code, six planes in 3D.
           </WallLabel>
         </figure>
-        <div className={s.craftText}>
-          <p className="label">One team</p>
-          <h2 id="craft-title" className={s.craftTitle}>
-            <span className={`${s.designed} display`}>Designed.</span>
-            <span className={`${s.built} display`}>Then built.</span>
-          </h2>
-          <p className={s.craftLede}>No handoff between an agency and a developer. The people who draw your site are the people who ship it.</p>
           <div className={s.capabilities}>
             {capabilities.map((c) => (
               <section key={c.id} aria-labelledby={`cap-${c.id}`}>
@@ -196,7 +228,7 @@ export default function HomePage() {
         <ol className={s.steps}>
           {process.map((p, i) => (
             <li key={p.step} className={s.step}>
-              <span className={s.glyph} data-glyph={GLYPHS[i % GLYPHS.length]} aria-hidden />
+              <Film film={stepFilms[i]} className={s.solid} alt="" sizes="240px" />
               <p className="label">Step {p.step}</p>
               <h3 className={s.stepTitle}>{p.title}</h3>
               <p className={s.stepBody}>{p.body}</p>
@@ -225,6 +257,7 @@ export default function HomePage() {
 
       {/* VII. Closer */}
       <section className={s.closer} aria-labelledby="closer-title">
+        <Film film={linksFilm} className={s.closerFilm} alt="" sizes="(min-width: 1000px) 60vw, 100vw" />
         <h2 id="closer-title" className={s.closerTitle}>
           <span className={`${s.sendLink} display`}>Send the link.</span>
           <span className={`${s.orIdea} caption`}>Or just the idea.</span>

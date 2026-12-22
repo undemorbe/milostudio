@@ -6,7 +6,6 @@
 }
 
 .title {
-  --w: 70;
   margin-top: 14px;
   font-size: clamp(36px, 4.4vw, 64px);
 }

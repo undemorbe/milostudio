@@ -18,14 +18,9 @@
 }
 
 .mark {
-  --w: 62;
   font-size: 22px;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.wide {
-  font-variation-settings: "wdth" 150;
 }
 
 .links {
@@ -42,7 +37,7 @@
 }
 
 /* The tilted plane marks where you are. */
-.link[aria-current="page"]::after,
+.link[aria-current]::after,
 .link:hover::after {
   content: "";
   position: absolute;

@@ -6,7 +6,6 @@
 }
 
 .tab {
-  --w: 62;
   position: relative;
   min-height: 44px;
   padding: 0;
@@ -54,6 +53,6 @@
 .changes li::before {
   content: counter(change, decimal-leading-zero);
   font-family: var(--font-display), sans-serif;
-  font-weight: 900;
+  font-weight: 800;
   color: var(--klein);
 }

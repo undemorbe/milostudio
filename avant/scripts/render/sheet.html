@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Contact sheet</title>
+<style>
+  body { margin: 0; background: #eee7d7; display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 4px; }
+  img { width: 100%; display: block; }
+</style>
+<canvas hidden></canvas>
+<p id="status" hidden></p>
+<script type="module">
+  // ?sheet=bridge-intro&at=0,.5,1&spp=8&scale=.3 — several moments of a scene side by side.
+  import { render } from "./tracer.js";
+  const q = new URLSearchParams(location.search);
+  const canvas = document.querySelector("canvas");
+  document.body.style.setProperty("--cols", q.get("cols") ?? 3);
+  if (q.get("page")) document.body.style.background = q.get("page");
+  for (const t of (q.get("at") ?? "0,.5,1").split(",")) {
+    await render(q.get("sheet"), Number(t), { spp: Number(q.get("spp") ?? 8), scale: Number(q.get("scale") ?? 0.3) });
+    const img = new Image();
+    img.src = canvas.toDataURL();
+    document.body.append(img);
+  }
+  document.title = "ready";
+</script>

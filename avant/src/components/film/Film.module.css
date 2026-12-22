@@ -1,0 +1,44 @@
+.film {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.poster,
+.intro,
+.loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+}
+
+.intro,
+.loop {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The intro stays under the loop: it holds its last frame until the loop has really started. */
+.film:is([data-phase="intro"], [data-phase="loop"]) .intro,
+.film[data-phase="loop"] .loop {
+  opacity: 1;
+}
+
+/* An intro starts from the empty page, so the finished picture waits. If no video comes, it shows anyway. */
+@media (prefers-reduced-motion: no-preference) {
+  .film[data-opens][data-phase="still"] .poster {
+    animation: arrive 700ms 2.4s var(--ease) both;
+  }
+  .film[data-opens][data-phase="intro"] .poster {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}

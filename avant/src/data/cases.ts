@@ -40,7 +40,7 @@ export const cases: CaseStudy[] = [
     id: "01-shelskys",
     number: "#01",
     business: "Shelsky's of Brooklyn",
-    title: "A BROOKLYN CLASSIC, REIMAGINED.",
+    title: "A Brooklyn classic, reimagined.",
     neighborhood: "Carroll Gardens, Brooklyn",
     status: "INDEPENDENT CONCEPT REDESIGN",
     summary:
@@ -91,7 +91,7 @@ export const cases: CaseStudy[] = [
         ],
       },
     ],
-    votePrompt: "SHOULD THIS CONCEPT MAKE THE CUT?",
+    votePrompt: "Should this concept make the cut?",
     voteOptions: [
       { id: "yes", label: "🔥 YES, DROP IT" },
       { id: "skip", label: "SKIP" },

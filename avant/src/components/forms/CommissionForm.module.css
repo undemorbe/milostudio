@@ -24,7 +24,6 @@
 }
 
 .num {
-  --w: 50;
   font-size: 34px;
   line-height: 0.8;
   color: var(--klein);
@@ -70,6 +69,10 @@
   resize: vertical;
   min-height: 120px;
   line-height: 1.4;
+}
+
+.fieldset .legend {
+  margin-bottom: 10px;
 }
 
 .services {
@@ -165,9 +168,43 @@
 }
 
 .failed {
-  padding: 14px 16px;
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: 16px 18px 20px;
   border: 2px solid var(--vermilion);
   font-weight: 600;
+}
+
+.copyText {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--carbon);
+  background: transparent;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.restored {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 10px 16px;
+  background: var(--gesso-deep);
+  font-size: 16px;
+}
+
+.restored button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }
 
 .submitRow {
@@ -194,7 +231,6 @@
 }
 
 .sentTitle {
-  --w: 120;
   margin-top: 16px;
   font-size: clamp(48px, 6vw, 88px);
 }

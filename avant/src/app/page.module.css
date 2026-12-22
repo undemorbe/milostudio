@@ -10,69 +10,165 @@
 /* ---------- I. hero ---------- */
 
 .hero {
+  position: relative;
   display: grid;
-  gap: 48px;
-  min-height: 100svh;
-  padding: calc(var(--masthead-h) + 40px) var(--gutter) 72px;
+  align-content: start;
+  padding-top: calc(var(--masthead-h) + 20px);
+  overflow: clip;
 }
 
-.heroText {
-  container-type: inline-size;
+.heroText,
+.heroFoot {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--gutter);
 }
 
 .kicker {
   color: var(--muted);
 }
 
-/* Poster lockup: each line is sized to the column with container units, never by the viewport. */
 .headline {
+  --size: min(15.6vw, 120px);
   display: grid;
   justify-items: start;
-  margin-top: 28px;
+  margin-top: 18px;
   white-space: nowrap;
 }
 
 .lead {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: var(--klein);
-  font-size: clamp(13px, 2.2cqi, 16px);
+  font-size: 14px;
 }
 
-.l1 {
-  --w: 150;
-  font-size: 12.4cqi;
-  animation: rise 700ms var(--ease) both;
+/* Each line is a slot in the page: the letters come up through it and put on weight on the way. */
+.line {
+  margin: 0 -0.08em -0.14em;
+  padding: 0 0.08em 0.22em;
+  overflow: clip;
+  font-size: var(--size);
 }
 
-.or {
-  margin: 0.15em 0 0.05em;
-  font-size: clamp(20px, 4cqi, 36px);
-  line-height: 1;
-  animation: rise 700ms 120ms var(--ease) both;
+.line > span {
+  display: block;
+  transform-origin: 0 100%;
 }
 
-.l2 {
-  --w: 64;
-  font-size: 12.7cqi;
-  letter-spacing: 0;
+.line + .line {
   color: var(--klein);
-  animation: rise 700ms 220ms var(--ease) both;
+}
+
+.heroFilm {
+  --focus: 62% 100%;
+  order: 1;
+  /* The film's empty sky lies on the page, so its top edge can fade out. */
+  mask-image: linear-gradient(transparent, #000 14%);
 }
 
 .lede {
-  max-width: 40ch;
-  margin-top: 32px;
-  font-size: clamp(18px, 1.5vw, 21px);
+  max-width: 44ch;
+  margin-top: 26px;
+  font-size: clamp(17px, 1.3vw, 20px);
   font-weight: 500;
+  line-height: 1.45;
 }
 
-.heroArt {
+.heroFoot .actions {
+  margin-top: 22px;
+}
+
+@media (max-width: 999px) {
+  /* The sky is not needed when the headline has its own room above: show the bridge closer. */
+  .heroFilm {
+    aspect-ratio: 1 / 0.86 !important;
+    margin-top: -4%;
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero {
+    --hero-h: max(100svh, 56.25vw);
+    min-height: var(--hero-h);
+  }
+  /* Three lines have to end above the deck, which rises to 30vw from the bottom at the left edge. */
+  .headline {
+    --size: min(6.6vw, (var(--hero-h) - 30vw - 150px) / 2.95);
+  }
+  .heroFilm {
+    position: absolute;
+    /* Low enough that the deck stays clear of the headline when the camera swings. */
+    inset: auto 0 -3.4vw;
+  }
+  /* Under the deck, on the empty floor left of the bridge. */
+  .heroFoot {
+    position: absolute;
+    left: 0;
+    bottom: 2.2vw;
+    width: 37vw;
+  }
+  .lede {
+    margin-top: 0;
+    font-size: clamp(16px, 1.18vw, 20px); /* ends before the green block */
+    text-wrap: balance;
+  }
+  .heroFoot .actions {
+    margin-top: 18px;
+    flex-wrap: nowrap;
+  }
+  .heroFoot :global(.btn) {
+    min-height: 52px;
+    padding: 0 18px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+/* Too narrow for text under the deck: it moves into the empty sky. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .heroFoot {
+    inset: calc(var(--masthead-h) + 20px) 0 auto auto;
+    width: 48vw;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line > span {
+    animation: rollUp 1100ms var(--ease) both;
+  }
+  .line:nth-of-type(3) > span {
+    animation-delay: 110ms;
+  }
+  .line:nth-of-type(4) > span {
+    animation-delay: 220ms;
+  }
+  .lead,
+  .heroFoot {
+    animation: rise 800ms 500ms var(--ease) both;
+  }
+}
+
+@keyframes rollUp {
+  from {
+    font-weight: 300;
+    transform: translateY(112%) rotate(7deg);
+  }
+}
+
+/* ---------- the painting you can redesign ---------- */
+
+.tryIt {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  padding: clamp(64px, 8vw, 120px) var(--gutter) clamp(32px, 4vw, 64px);
+}
+
+.tryArt {
   position: relative;
   isolation: isolate;
-  align-self: start;
-  max-width: 640px;
   width: 100%;
-  justify-self: center;
+  max-width: 520px;
 }
 
 /* The signature plane: Milo's cobalt tag, scaled up and tilted. */
@@ -87,26 +183,39 @@
   transform: rotate(var(--tilt));
 }
 
-.heroSeal {
+.trySeal {
   position: absolute;
   top: 6%;
   right: -14px;
   width: clamp(104px, 10vw, 150px);
 }
 
-@media (min-width: 960px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    align-items: start;
-    gap: clamp(32px, 4vw, 72px);
+.tryTitle {
+  container-type: inline-size;
+  display: grid;
+}
+
+.tryTitle :global(.display) {
+  font-size: min(16cqi, 132px);
+}
+
+.tryTitle :global(.display) + :global(.display) {
+  color: var(--klein);
+}
+
+.tryTitle :global(.caption) {
+  margin-top: 20px;
+  font-size: clamp(22px, 2.6vw, 36px);
+  line-height: 1.2;
+}
+
+@media (min-width: 900px) {
+  .tryIt {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(72px, 9vw, 160px);
   }
-  .heroArt {
-    margin-top: 12px;
-  }
-  .heroSeal {
-    right: auto;
-    left: -64px;
-    top: 52%;
+  .trySeal {
+    right: -64px;
   }
 }
 
@@ -129,8 +238,7 @@
 }
 
 .offersTitle :global(.display) {
-  --w: 60;
-  font-size: clamp(64px, 11vw, 180px);
+  font-size: clamp(60px, 10vw, 164px);
 }
 
 .offersTitle :global(.caption) {
@@ -156,7 +264,6 @@
 }
 
 .offerNo {
-  --w: 50;
   display: block;
   font-size: clamp(120px, 16vw, 260px);
   line-height: 0.76;
@@ -168,7 +275,6 @@
 }
 
 .offerName {
-  --w: 120;
   margin-top: 14px;
   font-size: clamp(44px, 6.4vw, 104px);
 }
@@ -387,9 +493,20 @@
 }
 
 .seriesTitle {
-  --w: 150;
   margin-top: 16px;
-  font-size: min(10.6cqi, 220px);
+  font-size: min(11.2cqi, 210px);
+}
+
+.seriesIntro {
+  display: grid;
+  gap: 16px;
+  align-items: center;
+}
+
+.seriesFilm {
+  max-width: 560px;
+  justify-self: center;
+  mask-image: radial-gradient(closest-side, #000 82%, transparent);
 }
 
 .seriesPitch {
@@ -409,7 +526,7 @@
 .beats {
   display: grid;
   gap: 18px;
-  margin-top: 44px;
+  margin-top: 28px;
 }
 
 .beats li {
@@ -421,7 +538,6 @@
 }
 
 .beatNo {
-  --w: 50;
   grid-row: span 2;
   font-size: 46px;
 }
@@ -443,7 +559,6 @@
 }
 
 .episodeTitle {
-  --w: 70;
   margin-top: 14px;
   font-size: clamp(44px, 5.6vw, 92px);
 }
@@ -490,7 +605,6 @@
 }
 
 .castingTitle {
-  --w: 90;
   font-size: clamp(32px, 4vw, 60px);
 }
 
@@ -509,6 +623,9 @@
 }
 
 @media (min-width: 900px) {
+  .seriesIntro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  }
   .beats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -524,9 +641,13 @@
 /* ---------- IV. craft ---------- */
 
 .craft {
+  padding: clamp(48px, 6vw, 96px) 0 clamp(96px, 12vw, 180px);
+}
+
+.craftProof {
   display: grid;
   gap: 72px;
-  padding: clamp(96px, 12vw, 180px) var(--gutter);
+  padding: clamp(72px, 8vw, 120px) var(--gutter) 0;
 }
 
 .craftArt {
@@ -544,26 +665,28 @@
   transform-origin: 100% 0;
 }
 
-.craftText {
-  container-type: inline-size;
-}
-
 .craftTitle {
   display: grid;
   margin-top: 14px;
   white-space: nowrap;
 }
 
-.designed {
-  --w: 150;
-  font-size: 12cqi;
+.craftTitle :global(.display) {
+  font-size: min(20.5cqi, 150px);
 }
 
+/* --p comes from ScrubSequence: the second line fills with ink while the block is being built. */
 .built {
-  --w: 80;
-  font-size: 19.4cqi;
-  letter-spacing: 0;
-  color: var(--klein);
+  padding-bottom: 0.12em;
+  background: linear-gradient(90deg, var(--klein) 50%, rgb(12 12 13 / 0.14) 50%) calc(100% - var(--p, 1) * 100%) 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .built {
+    color: CanvasText;
+  }
 }
 
 .craftLede {
@@ -576,7 +699,6 @@
 .capabilities {
   display: grid;
   gap: 28px;
-  margin-top: 40px;
 }
 
 .capabilities h3 {
@@ -598,9 +720,9 @@
 }
 
 @media (min-width: 1100px) {
-  .craft {
+  .craftProof {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: start;
+    align-items: center;
     gap: clamp(56px, 6vw, 112px);
   }
   .cube {
@@ -624,7 +746,6 @@
 }
 
 .processTitle :global(.display) {
-  --w: 60;
   font-size: clamp(56px, 9vw, 150px);
 }
 
@@ -653,30 +774,11 @@
   box-shadow: 8px 8px 0 var(--klein);
 }
 
-/* One suprematist form per step; it turns over in 3D as it scrolls in and when hovered. */
-.glyph {
-  display: block;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 22px;
-  background: var(--carbon);
-}
-
-.glyph[data-glyph="circle"] {
-  border-radius: 50%;
-  background: var(--vermilion);
-}
-
-.glyph[data-glyph="triangle"] {
-  background: var(--klein);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.glyph[data-glyph="bar"] {
-  height: 12px;
-  margin-block: 16px 38px;
-  background: var(--viridian);
-  rotate: var(--tilt);
+/* One solid per step, turning on the page. */
+.solid {
+  max-width: 220px;
+  margin: -8px auto 12px;
+  mask-image: radial-gradient(closest-side, #000 84%, transparent);
 }
 
 .stepTitle {
@@ -693,12 +795,6 @@
 @media (min-width: 900px) {
   .steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .step:hover .glyph {
-    animation: turnOver 1.2s var(--ease);
   }
 }
 
@@ -719,14 +815,11 @@
 }
 
 .faqTitle :global(.display):first-child {
-  --w: 150;
-  font-size: 12.2cqi;
+  font-size: 24cqi;
 }
 
 .faqTitle :global(.display):last-child {
-  --w: 80;
-  font-size: 20.6cqi;
-  letter-spacing: 0;
+  font-size: 24cqi;
   color: var(--viridian);
 }
 
@@ -816,7 +909,7 @@
 
 .closer {
   container-type: inline-size;
-  padding: clamp(96px, 12vw, 180px) var(--gutter);
+  padding: clamp(40px, 5vw, 80px) var(--gutter) clamp(96px, 12vw, 180px);
   background: var(--carbon);
   color: var(--gesso);
 }
@@ -829,14 +922,20 @@
   color: var(--gesso);
 }
 
+.closerFilm {
+  max-width: 1000px;
+  margin: 0 auto -3%;
+  mask-image: radial-gradient(closest-side, #000 80%, transparent);
+}
+
 .closerTitle {
+  position: relative; /* above the film, which it overlaps */
   display: grid;
   white-space: nowrap;
 }
 
 .sendLink {
-  --w: 150;
-  font-size: 8.1cqi;
+  font-size: min(15.6cqi, 210px);
 }
 
 .orIdea {
@@ -862,11 +961,6 @@
       animation-timeline: view();
       animation-range: entry 0% cover 35%;
     }
-    .glyph {
-      animation: glyphIn linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 30%;
-    }
     .beats li,
     .capabilities li {
       animation: rise linear both;
@@ -880,18 +974,5 @@
   from {
     opacity: 0;
     transform: perspective(1200px) rotateX(32deg) translateY(80px) scale(0.92);
-  }
-}
-
-@keyframes glyphIn {
-  from {
-    opacity: 0;
-    transform: perspective(300px) rotateY(180deg) rotateX(60deg);
-  }
-}
-
-@keyframes turnOver {
-  to {
-    transform: perspective(300px) rotateY(360deg);
   }
 }

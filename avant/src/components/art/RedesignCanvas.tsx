@@ -34,7 +34,7 @@ export function RedesignCanvas({ art, sizes }: { art: Artwork; sizes: string }) 
 
   return (
     <div className={s.stage} style={{ aspectRatio: `${art.file.width} / ${art.file.height}` }} data-phase={phase}>
-      <Painting art={art} sizes={sizes} eager />
+      <Painting art={art} sizes={sizes} />
       <canvas ref={canvas} className={s.canvas} aria-hidden />
     </div>
   );

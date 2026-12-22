@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { activeSection } from "@/lib/scroll-spy";
 import s from "./Masthead.module.css";
 
 type NavLink = {
@@ -22,13 +24,46 @@ const LINKS: NavLink[] = [
   { href: "/client-brief", label: "Start a project", short: "Start", cta: true },
 ];
 
+const SECTION_IDS = LINKS.filter((l) => l.href.startsWith("/#")).map((l) => l.href.slice(2));
+
+/** Share of the viewport height where a section counts as "being read". */
+const READING_LINE = 0.4;
+
+/** Id of the home page section in view, so the nav shows where you are while you scroll. */
+function useCurrentSection(enabled: boolean): string | null {
+  const [current, setCurrent] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter((el) => el !== null);
+    const update = () => {
+      const boxes = elements.map((el) => {
+        const { top, bottom } = el.getBoundingClientRect();
+        return { id: el.id, top, bottom };
+      });
+      setCurrent(activeSection(boxes, window.innerHeight * READING_LINE));
+    };
+    // The root is squeezed to a line, so this fires only when a section edge crosses it.
+    const observer = new IntersectionObserver(update, { rootMargin: `-${READING_LINE * 100}% 0px -${(1 - READING_LINE) * 100}% 0px` });
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [enabled]);
+
+  return enabled ? current : null;
+}
+
 /** Inverts whatever it floats over (mix-blend-mode: difference), so it never needs its own background. */
 export function Masthead() {
   const pathname = usePathname();
+  const section = useCurrentSection(pathname === "/");
+  const currentFor = (l: NavLink) => {
+    if (pathname === l.href || pathname === l.match) return "page";
+    return section !== null && l.href === `/#${section}` ? "true" : undefined;
+  };
   return (
     <header className={s.bar}>
       <Link href="/" className={`${s.mark} display`} aria-current={pathname === "/" ? "page" : undefined}>
-        Milo <span className={s.wide}>Visual</span> Lab
+        Milo Visual Lab
       </Link>
       <nav aria-label="Main">
         <ul className={s.links}>
@@ -37,7 +72,7 @@ export function Masthead() {
               <Link
                 href={l.href}
                 className={`${s.link} ${l.cta ? s.cta : ""} label`}
-                aria-current={pathname === l.href || pathname === l.match ? "page" : undefined}
+                aria-current={currentFor(l)}
               >
                 <span className={l.short ? s.full : undefined}>{l.label}</span>
                 {l.short && (

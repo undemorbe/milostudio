@@ -137,15 +137,12 @@ textarea {
 
 /* ---------- Type ---------- */
 
-/* Poster capitals. Set --w between 50 (condensed) and 150 (expanded). */
+/* Poster type: heavy Futura-style lowercase, set tight. */
 .display {
-  --w: 100;
-  font-family: var(--font-display), "Arial Black", sans-serif;
-  font-variation-settings: "wdth" var(--w);
-  font-weight: 900;
-  line-height: 0.84;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  font-family: var(--font-display), "Futura", "Avenir Next", sans-serif;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
 }
 
 .label {
