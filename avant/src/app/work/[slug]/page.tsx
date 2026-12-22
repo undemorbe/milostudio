@@ -5,6 +5,7 @@ import { Decisions } from "@/components/case/Decisions";
 import { Diptych } from "@/components/case/Diptych";
 import { PaletteChips } from "@/components/case/PaletteChips";
 import { exampleDisclosure, exampleHref, examples, getExample, nextExample, type Example } from "@/data/examples";
+import { sharePreview } from "@/lib/seo";
 import s from "./work.module.css";
 
 type ExamplePageProps = { params: Promise<{ slug: string }> };
@@ -25,8 +26,7 @@ export async function generateMetadata({ params }: ExamplePageProps): Promise<Me
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url },
-    twitter: { card: "summary_large_image", title, description },
+    ...sharePreview({ title, description, path: url }),
   };
 }
 

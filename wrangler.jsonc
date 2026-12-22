@@ -1,0 +1,20 @@
+{
+  // Cloudflare: avant/ as static files on the domain, plus a small Worker for /api/brief.
+  // How to set it up: see "Deploy to Cloudflare" in avant/README.md.
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "milostudio",
+  "main": "avant/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Files are served without running the Worker. Every address without a file goes to it: /api/*,
+  // campaign spellings (/ACTIVE_JOBS), then the 404 page. Without this flag, browsers would skip it
+  // and get the 404 at once; so would a "run_worker_first" list for everything outside the list.
+  "compatibility_flags": ["assets_navigation_has_no_effect"],
+  // "server-only" throws outside React's server build; the Worker is already server code.
+  "alias": { "server-only": "./avant/worker/server-only.ts" },
+  "assets": {
+    "directory": "./avant/out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

@@ -3,6 +3,7 @@ import { DuotoneDefs } from "@/components/art/DuotoneDefs";
 import { Colophon } from "@/components/chrome/Colophon";
 import { Masthead } from "@/components/chrome/Masthead";
 import { siteConfig } from "@/data/site-config";
+import { studioJsonLd } from "@/lib/seo";
 import { caption, display, text } from "./fonts";
 import "./globals.css";
 
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="skip">
           Skip to content
         </a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: studioJsonLd() }} />
         <DuotoneDefs />
         <Masthead />
         {children}

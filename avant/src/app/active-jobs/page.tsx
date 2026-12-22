@@ -7,6 +7,7 @@ import { PaletteChips } from "@/components/case/PaletteChips";
 import { WatchLinks } from "@/components/series/WatchLinks";
 import { getActiveCase } from "@/data/cases";
 import { series, seriesBriefHref } from "@/data/series";
+import { sharePreview } from "@/lib/seo";
 import s from "./exhibit.module.css";
 
 const study = getActiveCase();
@@ -16,8 +17,7 @@ export const metadata: Metadata = {
   title: `Episode ${episodeNo}: ${study.business}`,
   description: study.share.description,
   alternates: { canonical: "/active-jobs" },
-  openGraph: { title: study.share.title, description: study.share.description, url: "/active-jobs" },
-  twitter: { card: "summary_large_image", title: study.share.title, description: study.share.description },
+  ...sharePreview({ ...study.share, path: "/active-jobs" }),
 };
 
 export default function ExhibitPage() {

@@ -61,6 +61,33 @@ API routes are copied from the main site and read the same variables. Next.js lo
 | `MILO_ALLOW_FILE_VOTES` | Set to `1` to allow the file vote store in production builds. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs and metadata. |
 
+## Deploy to Cloudflare
+
+The domain serves this version from its root. `scripts/build-cloudflare.sh` exports the pages to `avant/out`, and `worker/index.ts` handles what static files can't: `/api/brief` and redirects for campaign spellings like `/ACTIVE_JOBS`. `wrangler.jsonc` in the repo root ties them together. Pages are served without running the Worker.
+
+In the Cloudflare dashboard, create a Worker from the GitHub repository and set:
+
+| Setting | Value |
+| --- | --- |
+| Project name | `milostudio` (must match `name` in `wrangler.jsonc`) |
+| Root directory | the repo root |
+| Build command | `./scripts/build-cloudflare.sh` |
+| Deploy command | `npx wrangler@4 deploy` |
+| Build variable `NEXT_PUBLIC_SITE_URL` | the site's address, `https://` included. The build stops without it. |
+
+Then, under the Worker's own Settings > Variables and Secrets (not the build variables), add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` with the type Secret. Until both exist the form shows an error instead of pretending the brief was sent.
+
+After changing the domain, update `NEXT_PUBLIC_SITE_URL` and rebuild: canonical links, the sitemap and share images contain it.
+
+Voting isn't available there yet: `/api/vote` answers 404 and the ballot says it isn't switched on.
+
+To try it locally, from the repo root:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://example.com ./scripts/build-cloudflare.sh
+npx wrangler@4 dev
+```
+
 ## Paintings
 
 Images are self-hosted in `public/art/` (Wikimedia Commons files, 1920 px max). To download them again:
