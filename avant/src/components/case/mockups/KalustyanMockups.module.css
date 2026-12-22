@@ -1,0 +1,228 @@
+.wide {
+  width: 1200px;
+  height: 893px;
+}
+.compact {
+  width: 400px;
+  height: 500px;
+}
+
+/* ---------- before ---------- */
+.old {
+  overflow: hidden;
+  background: #fff;
+  color: #333;
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+.oldBand {
+  display: flex;
+  height: 250px;
+}
+.oldBand span {
+  flex: 1;
+}
+.oldHead {
+  margin: 44px 0 34px;
+  font-size: 58px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.oldDoors {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+}
+.oldDoors b {
+  display: block;
+  margin-top: 16px;
+  font-size: 24px;
+  letter-spacing: 0.1em;
+}
+.oldDoors u {
+  font: 17px Arial, sans-serif;
+  color: #a33;
+}
+.oldPhoto {
+  display: grid;
+  place-items: center;
+  width: 400px;
+  height: 270px;
+  color: rgb(255 255 255 / 0.7);
+  font: italic 18px Georgia, serif;
+}
+.old.compact .oldBand {
+  height: 110px;
+}
+.old.compact .oldHead {
+  margin: 28px 0 24px 18px;
+  text-align: left;
+}
+.old.compact .oldDoors {
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.old.compact .oldPhoto {
+  width: 300px;
+  height: 150px;
+}
+
+/* ---------- after ---------- */
+.new {
+  overflow: hidden;
+  background: #f6efe2;
+  color: #1c1714;
+  font-family: var(--font-karla), sans-serif;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  height: 78px;
+  padding: 0 40px;
+  font-size: 18px;
+}
+.bar b {
+  margin-right: auto;
+  font: 400 34px/1 var(--font-rozha), serif;
+  color: #6e1e2a;
+}
+.bag {
+  padding: 9px 18px;
+  background: #1c1714;
+  color: #f6efe2;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 740px;
+  height: 555px;
+}
+.left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 36px 8px 40px;
+}
+.ask h3 {
+  margin: 0;
+  font: 400 84px/0.94 var(--font-rozha), serif;
+  letter-spacing: -0.015em;
+}
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  margin-top: 30px;
+  padding-left: 18px;
+  background: #fffaf0;
+  border: 2px solid #1c1714;
+  font-size: 19px;
+  color: #6b5d50;
+}
+.field b {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  padding: 0 20px;
+  background: #b8341b;
+  color: #fffaf0;
+}
+.address {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.address b {
+  display: block;
+  font-size: 22px;
+}
+
+.counter {
+  position: relative;
+  overflow: hidden;
+}
+.counter img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: auto;
+  max-width: none;
+}
+/* The card tags pushed into the bins. */
+.tag {
+  position: absolute;
+  margin: 0 0 12px 12px;
+  padding: 6px 10px 7px;
+  background: #fffaf0;
+  box-shadow: 0 5px 8px rgb(28 23 20 / 0.35);
+  font-size: 15px;
+  line-height: 1.2;
+}
+.tag b {
+  display: block;
+  font-size: 17px;
+}
+
+.shelves {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100px;
+  padding: 0 40px;
+  font: 400 27px/1 var(--font-rozha), serif;
+}
+.shelves b {
+  font: 700 18px/1 var(--font-karla), sans-serif;
+}
+.trade {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 160px;
+  padding: 0 40px;
+  background: #e3a008;
+  font-size: 18px;
+}
+.trade p {
+  margin: 0;
+  font: 400 42px/1 var(--font-rozha), serif;
+  white-space: nowrap;
+}
+.trade span {
+  flex: 1;
+}
+.trade b {
+  padding: 17px 22px;
+  background: #1c1714;
+  color: #f6efe2;
+}
+
+.new.compact .bar {
+  height: 54px;
+  padding: 0 20px;
+}
+.new.compact .bar b {
+  font-size: 27px;
+}
+.new.compact .ask {
+  padding: 4px 20px 20px;
+}
+.new.compact h3 {
+  font-size: 50px;
+}
+.new.compact .field {
+  height: 50px;
+  margin-top: 16px;
+  font-size: 17px;
+}
+.new.compact .tag {
+  margin: 0 0 8px 8px;
+  padding: 4px 7px;
+  font-size: 13px;
+}
+.new.compact .tag b {
+  font-size: 15px;
+}

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Ballot } from "@/components/case/Ballot";
 import { CaseTabs } from "@/components/case/CaseTabs";
+import { Decisions } from "@/components/case/Decisions";
+import { PaletteChips } from "@/components/case/PaletteChips";
 import { WatchLinks } from "@/components/series/WatchLinks";
 import { getActiveCase } from "@/data/cases";
 import { series, seriesBriefHref } from "@/data/series";
@@ -17,8 +19,6 @@ export const metadata: Metadata = {
   openGraph: { title: study.share.title, description: study.share.description, url: "/active-jobs" },
   twitter: { card: "summary_large_image", title: study.share.title, description: study.share.description },
 };
-
-const SHAPES = ["square", "circle", "bar", "square", "circle"] as const;
 
 export default function ExhibitPage() {
   const next = String(Number(episodeNo) + 1).padStart(2, "0");
@@ -55,39 +55,11 @@ export default function ExhibitPage() {
         <div className={s.side}>
           <Ballot study={study} />
 
-          <section aria-labelledby="palette-title" className={s.palette}>
-            <h2 id="palette-title" className="label">
-              Palette, as a composition
-            </h2>
-            <ul className={s.chips}>
-              {study.palette.map((p, i) => (
-                <li key={p.hex} className={s.chip} data-shape={SHAPES[i % SHAPES.length]}>
-                  <span className={s.swatch} style={{ background: p.hex }} aria-hidden />
-                  <span className={s.chipName}>{p.name}</span>
-                  <span className={`${s.chipHex} label`}>{p.hex}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <PaletteChips id="palette-title" palette={study.palette} />
         </div>
       </div>
 
-      <section aria-labelledby="why-title" className={s.why}>
-        <h2 id="why-title" className={`${s.whyTitle} display`}>
-          Why it looks <span className={s.wide}>like this</span>
-        </h2>
-        <ol className={s.decisions}>
-          {study.decisions.map((d, i) => (
-            <li key={d.title} className={s.decision}>
-              <span className={`${s.decisionNum} display`} aria-hidden>
-                {i + 1}
-              </span>
-              <h3 className={s.decisionTitle}>{d.title}</h3>
-              <p>{d.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Decisions decisions={study.decisions} />
 
       <section className={s.next} aria-labelledby="next-title">
         <p className="label">Episode {next} · casting</p>

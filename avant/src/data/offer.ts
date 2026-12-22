@@ -1,16 +1,17 @@
 /**
- * What the studio sells: two products, nothing else.
+ * What the studio sells: three products, nothing else.
  *
  * Prices and durations are deliberately absent: the owner sets them per project.
  * Business promises (ownership, editing, remote work) live here, in one place, so they are easy to
  * check and change. Offer ids match the brief's service ids so `/client-brief?service=<id>` preselects.
  */
 import type { ArtworkId } from "./art";
+import { getExample, type Example } from "./examples";
 
-export type OfferId = "redesign" | "build";
+export type OfferId = "redesign" | "build" | "app";
 
-/** Redesign is proven by the case slider; a build from scratch starts from Malevich's zero. */
-export type OfferVisual = { kind: "case" } | { kind: "art"; art: ArtworkId; note: string };
+/** Redesign is proven by the case slider, a build from scratch starts from Malevich's zero, apps by two examples. */
+export type OfferVisual = { kind: "case" } | { kind: "examples"; examples: Example[] } | { kind: "art"; art: ArtworkId; note: string };
 
 export type Offer = {
   id: OfferId;
@@ -70,11 +71,31 @@ export const offers: Offer[] = [
       note: "For Malevich this square was “the zero of form”: nothing borrowed, everything decided. Every build starts there.",
     },
   },
+  {
+    id: "app",
+    number: "03",
+    name: "Apps",
+    promise: "In a pocket, not in a tab.",
+    signs: [
+      "Customers come back every week, and a website makes them start over.",
+      "You need the phone itself: notifications, camera, wallet, maps, offline.",
+      "You have an app, and its reviews are hard to read.",
+    ],
+    deliverables: [
+      "The few screens people open the app for, designed first",
+      "Swift for iPhone and Kotlin for Android, or one Flutter codebase for both",
+      "Testing on real phones, old ones included",
+      "App Store and Google Play release, under your own accounts",
+      "Launch and handoff",
+    ],
+    cta: "Start an app",
+    visual: { kind: "examples", examples: ["nypl", "peter-pan"].map(getExample).filter((e) => e !== undefined) },
+  },
 ];
 
 export const unsure = {
   title: "Not sure which one?",
-  body: "Send what you have, or a sentence about what you need. We'll tell you which one makes sense, even if the answer is to keep your current site.",
+  body: "Send what you have, or a sentence about what you need. We'll tell you which one makes sense, even if the answer is to keep what you have.",
   cta: "Ask us",
 } as const;
 
@@ -89,7 +110,8 @@ export const capabilities = [
     id: "code",
     title: "Code",
     items: [
-      "Next.js, React and TypeScript",
+      "Websites: Next.js, React and TypeScript",
+      "Apps: Swift, Kotlin or Flutter",
       "Fast on a real phone on a real network",
       "Accessible: keyboard, contrast, screen readers",
       "Booking, ordering, payments and forms wired in",
@@ -103,7 +125,7 @@ export const capabilities = [
 ] as const;
 
 export const process = [
-  { step: "01", title: "Brief", body: "Two minutes on the brief page. What you have, or don't, and what the site has to do." },
+  { step: "01", title: "Brief", body: "Two minutes on the brief page. What you have, or don't, and what it has to do." },
   { step: "02", title: "Call & quote", body: "A short call, then a fixed scope, price and dates in writing. No work starts before you agree." },
   { step: "03", title: "Design", body: "One clear direction as a clickable prototype on your phone. You review, we refine." },
   { step: "04", title: "Build & launch", body: "Code, content, testing on real devices, launch. Then the keys are yours." },
@@ -123,6 +145,14 @@ export const faq = [
     a: "If your site has content and search traffic worth keeping, a redesign. If it's a template you've outgrown, or there's nothing yet, from scratch. Pick “not sure” in the brief and we'll tell you.",
   },
   {
+    q: "Swift, Kotlin or Flutter: which one is right for my app?",
+    a: "Flutter if the app is mostly lists, forms and booking: one codebase covers iPhone and Android. Swift and Kotlin if it leans on the phone itself: wallet, widgets, background location, a watch. We recommend one before the quote and tell you why.",
+  },
+  {
+    q: "Do I need an app or a website?",
+    a: "Most businesses need a good website first. An app pays off when the same people come back often, or when it needs something a browser can't do. If you don't need one, we'll say so.",
+  },
+  {
     q: "Will a redesign hurt my Google ranking?",
     a: "Not if it's done right. We keep your URLs, or redirect every old one to its new page, so search engines and bookmarks keep working.",
   },
@@ -131,8 +161,8 @@ export const faq = [
     a: "Yes. Text, photos, menus, prices and hours live in a CMS you can edit without us.",
   },
   {
-    q: "Who owns the site?",
-    a: "You do: the code, the design files, the domain and the accounts.",
+    q: "Who owns the result?",
+    a: "You do: the code, the design files, the domain and the accounts, App Store and Google Play included.",
   },
   {
     q: "Do you only work in New York?",

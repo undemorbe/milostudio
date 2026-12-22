@@ -2,7 +2,7 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { process as steps } from "@/data/offer";
-import { blockSequence, bridgeFilm, cameraFilm, framePath, linksFilm, stepFilms } from "@/data/renders";
+import { blockSequence, bridgeFilm, cameraFilm, framePath, linksFilm, stepFilms, stills } from "@/data/renders";
 
 const onDisk = (file: string) => path.join(__dirname, "../../public", file);
 const films = [bridgeFilm, cameraFilm, linksFilm, ...stepFilms];
@@ -13,6 +13,13 @@ describe("pre-rendered 3D", () => {
   it("has every film and poster on disk", () => {
     for (const f of films) {
       for (const file of [f.loop, f.poster, f.intro]) if (file) expect(existsSync(onDisk(file)), file).toBe(true);
+    }
+  });
+
+  it("has every still on disk, light enough for a mockup", () => {
+    for (const still of Object.values(stills)) {
+      expect(existsSync(onDisk(still.src)), still.src).toBe(true);
+      expect(size([still.src])).toBeLessThan(0.5 * MB);
     }
   });
 

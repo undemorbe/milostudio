@@ -99,7 +99,7 @@
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 460px) {
   .bar {
     flex-direction: column;
     align-items: flex-start;

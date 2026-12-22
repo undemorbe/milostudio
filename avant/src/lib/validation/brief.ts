@@ -4,6 +4,7 @@ import { z } from "zod";
 export const SERVICE_OPTIONS = [
   { id: "redesign", label: "Redesign an existing site" },
   { id: "build", label: "New site from scratch" },
+  { id: "app", label: "An app: new or redesign" },
   { id: "unsure", label: "Not sure yet, advise me" },
 ] as const;
 

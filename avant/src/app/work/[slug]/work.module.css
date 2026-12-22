@@ -1,0 +1,178 @@
+.page {
+  padding: calc(var(--masthead-h) + 40px) var(--gutter) 0;
+}
+
+/* ---------- header ---------- */
+
+.head {
+  display: grid;
+  gap: 32px;
+}
+
+.headText {
+  container-type: inline-size;
+}
+
+.title {
+  margin-top: 18px;
+  font-size: clamp(44px, 11.5cqi, 136px);
+  text-wrap: balance;
+}
+
+.where {
+  margin-top: 18px;
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+.summary {
+  max-width: 46ch;
+  font-size: 19px;
+}
+
+.disclosure {
+  max-width: 62ch;
+  margin-top: 22px;
+  padding: 16px 18px;
+  border: 2px solid var(--carbon);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.disclosure p + p {
+  margin-top: 6px;
+}
+
+@media (min-width: 1024px) {
+  .head {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    align-items: end;
+    gap: clamp(32px, 5vw, 80px);
+  }
+}
+
+/* ---------- concept: as wide as the page, but never taller than the window ---------- */
+
+.concept {
+  max-width: max(640px, calc((100svh - 130px) * 43 / 32));
+  margin: clamp(40px, 5vw, 72px) auto 0;
+}
+
+/* ---------- seen / changed ---------- */
+
+.notes {
+  display: grid;
+  gap: 48px;
+  padding: clamp(64px, 8vw, 120px) 0;
+}
+
+.notes h2 {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--carbon);
+}
+
+.notes li {
+  position: relative;
+  max-width: 56ch;
+  margin-top: 16px;
+  padding-left: 30px;
+  font-size: 18px;
+}
+
+/* The same marks as in the offers: an empty circle for a symptom, a solid square for a fix. */
+.notes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 13px;
+  height: 13px;
+}
+
+.observed li::before {
+  border: 2px solid var(--carbon);
+  border-radius: 50%;
+}
+
+.changes li::before {
+  background: var(--klein);
+  transform: rotate(var(--tilt));
+}
+
+.source {
+  max-width: 56ch;
+  margin-top: 24px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* ---------- making ---------- */
+
+.making {
+  display: grid;
+  gap: 56px;
+  padding: clamp(56px, 7vw, 100px) 0;
+  border-top: 2px solid var(--carbon);
+}
+
+.tools {
+  margin-top: 18px;
+}
+
+.tools li {
+  font-size: clamp(38px, 4.6vw, 72px);
+  line-height: 1.08;
+}
+
+.tools li:nth-child(even) {
+  color: var(--klein);
+}
+
+.stackBody {
+  max-width: 50ch;
+  margin-top: 22px;
+  font-size: 18px;
+}
+
+@media (min-width: 900px) {
+  .notes,
+  .making {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(48px, 6vw, 112px);
+  }
+}
+
+/* ---------- next ---------- */
+
+.next {
+  margin: 0 calc(var(--gutter) * -1);
+  padding: clamp(64px, 9vw, 140px) var(--gutter);
+  background: var(--carbon);
+  color: var(--gesso);
+}
+
+.nextTitle {
+  max-width: 14ch;
+  margin: 16px 0 22px;
+  font-size: clamp(44px, 7vw, 112px);
+}
+
+.nextBody {
+  max-width: 44ch;
+  margin-bottom: 28px;
+  font-size: 19px;
+  color: var(--muted-on-dark);
+}
+
+.nextActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.next :global(.btn) {
+  --depth: var(--gesso);
+}
+
+.next :global(.btn)[data-tone="line"] {
+  color: var(--gesso);
+}

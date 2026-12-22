@@ -24,6 +24,7 @@ const orbit = (target, dist, az, el) => [
 const GESSO = [238, 231, 215];
 const KLEIN = [31, 43, 255];
 const CARBON = [12, 12, 13];
+const FJORD = [207, 224, 232];
 const KEY = { pos: [-7, 11, 8], u: [3.2, 0, 2.8], size: 3.4, color: [15, 14.2, 13] };
 
 function bridgeCamera(phase) {
@@ -103,6 +104,26 @@ export const scenes = {
       camera: { pos: orbit([0, 0, 0], 16, 0.42, 0.22), target: [0, 0, 0], fov: 0.3, aperture: 0.06, focus: 14.8 },
       p: [t * Math.PI, 0.12 * Math.sin(t * TAU)],
     }),
+  },
+  /** Stills for the redesign examples: a spice counter from above and an electric fat bike. */
+  spices: {
+    glsl: "spices",
+    size: [1600, 1200],
+    page: CARBON,
+    frames: 1,
+    noFloor: true,
+    strips: 12,
+    key: { pos: [-9, 9, -7], u: [2, 0, -2.4], size: 2.6, color: [17, 16, 14.6], aim: [0, 0, 0] },
+    // Far away with a long lens, so the bins stay square and the labels in the mockup line up.
+    at: () => ({ camera: { pos: [0, 40, 0.001], target: [0, 0, 0], fov: 2 * Math.atan(3 / 39.4) }, p: [] }),
+  },
+  fatbike: {
+    glsl: "fatbike",
+    size: [1600, 1100],
+    page: FJORD,
+    frames: 1,
+    key: { pos: [-5, 10, 8], u: [3, 0, 2.6], size: 3.2, color: [15, 14.4, 13.6] },
+    at: () => ({ camera: { pos: orbit([0.1, 1.36, 0], 16, 0.36, 0.14), target: [0.1, 1.36, 0], fov: 0.262, aperture: 0.02, focus: 15.6 }, p: [0.32] }),
   },
   "solid-1": solid(0, press),
   "solid-2": solid(1, () => 0),

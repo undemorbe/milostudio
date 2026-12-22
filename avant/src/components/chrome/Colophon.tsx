@@ -7,6 +7,8 @@ import s from "./Colophon.module.css";
 const FOOTER_LINKS = [
   { href: "/#redesign", label: "Redesign" },
   { href: "/#build", label: "From scratch" },
+  { href: "/#app", label: "Apps" },
+  { href: "/#work", label: "Examples" },
   { href: "/active-jobs", label: "Episode 01" },
   { href: "/readme", label: "Studio" },
   { href: "/client-brief", label: "Start a project" },

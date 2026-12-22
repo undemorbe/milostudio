@@ -1,0 +1,49 @@
+.palette {
+  padding-top: 8px;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.chip {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.swatch {
+  display: block;
+  aspect-ratio: 1;
+  border: 2px solid var(--carbon);
+}
+
+.chip[data-shape="circle"] .swatch {
+  border-radius: 50%;
+}
+
+.chip[data-shape="bar"] .swatch {
+  aspect-ratio: 1 / 1.6;
+  transform: rotate(var(--tilt)) scale(0.82);
+}
+
+.chip:nth-child(2) {
+  margin-top: 28px;
+}
+.chip:nth-child(4) {
+  margin-top: 14px;
+}
+
+.chipName {
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.chipHex {
+  font-size: 10px;
+  color: var(--muted);
+}

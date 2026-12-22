@@ -46,6 +46,16 @@ export const blockSequence: SequenceRender = {
   height: 1040,
 };
 
+export type StillRender = { src: string; width: number; height: number };
+
+/** Pictures inside the redesign examples. */
+export const stills = {
+  /** 4 x 3 bins, each a quarter of the width and a third of the height. */
+  spices: { src: "/3d/spices.webp", width: 1600, height: 1200 },
+  /** On the example's fjord blue, #cfe0e8. */
+  fatbike: { src: "/3d/fatbike.webp", width: 1600, height: 1100 },
+} satisfies Record<string, StillRender>;
+
 export function framePath(dir: string, frame: number): string {
   return `${dir}/${String(frame).padStart(3, "0")}.webp`;
 }

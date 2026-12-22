@@ -86,6 +86,7 @@ type SiteField = { label: string; placeholder: string };
 const SITE_FIELD: Record<ServiceOptionId, SiteField> = {
   redesign: { label: "Your current site", placeholder: "yoursite.com" },
   build: { label: "Instagram, map listing or domain", placeholder: "@yourbrand, or leave empty" },
+  app: { label: "Store link, site or Instagram", placeholder: "App Store or Google Play link, or leave empty" },
   unsure: { label: "Current site or Instagram", placeholder: "yoursite.com, @yourbrand, or leave empty" },
 };
 

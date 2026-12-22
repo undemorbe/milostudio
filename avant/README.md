@@ -1,11 +1,12 @@
 # Milo Visual Lab — avant-garde fork
 
-An experimental version of the Milo Visual Lab site, built to sell two things and nothing else:
+An experimental version of the Milo Visual Lab site, built to sell three things and nothing else:
 
 1. **Redesign** of an existing website.
 2. **Development from scratch** of a new one.
+3. **Apps**: Swift for iPhone, Kotlin for Android, or Flutter for both.
 
-The studio's own series is the proof: every episode is one public redesign. The home page goes offer → the two products → the series (flip an episode before/after) → one team from design to code → process → FAQ → brief. Every section answers one question a buyer has.
+The studio's own series is the proof: every episode is one public redesign. The home page goes offer → the three products → four redesign examples → the series (flip an episode before/after) → one team from design to code → process → FAQ → brief. Every section answers one question a buyer has.
 
 Real public-domain paintings hang on its walls with museum labels, each with one job: Stella's bridge is the painting you can "redesign" with the cursor, Malevich's *Black Square* is the zero a build starts from, Lissitzky's Proun cube is drawn flat and then built in CSS 3D next to it. The studio's own pictures are 3D: a Brooklyn Bridge that builds itself in the hero, a web page that rises into a city block as you scroll.
 
@@ -13,12 +14,24 @@ Real public-domain paintings hang on its walls with museum labels, each with one
 
 | File | What |
 | --- | --- |
-| `src/data/offer.ts` | The two products, capabilities, process, FAQ. Prices and durations are deliberately absent. |
+| `src/data/offer.ts` | The three products, capabilities, process, FAQ. Prices and durations are deliberately absent. |
+| `src/data/examples.ts` | Redesign examples at `/work/<slug>`: what we saw and where, what changed, decisions, how we'd build it. |
 | `src/data/series.ts` | The series: name (placeholder, change it here), format, casting copy, disclosure. |
 | `src/data/cases.ts` | Episodes (one case = one episode): before/after mockups, what changed, vote. |
-| `src/lib/validation/brief.ts` | Brief options: redesign / build / not sure, plus the "feature us in the series" opt-in. |
+| `src/lib/validation/brief.ts` | Brief options: redesign / build / app / not sure, plus the "feature us in the series" opt-in. |
 
-Business promises written into the copy that the owner should confirm: fixed price and scope in writing before work starts; the client owns code, files, domain and accounts; CMS editing by the client; work with businesses outside NYC.
+Business promises written into the copy that the owner should confirm: fixed price and scope in writing before work starts; the client owns code, files, domain and accounts; CMS editing by the client; work with businesses outside NYC; native (Swift, Kotlin) and Flutter development; testing on real, older phones; releasing apps under the client's own store accounts.
+
+## Redesign examples
+
+Four unsolicited concepts for real brands: Arngren.net and Kalustyan's (websites), Peter Pan Bus and The New York Public Library (apps). The rules they follow:
+
+- Every page says that the brand did not commission or approve the concept, and what in it is sample content.
+- Observations are facts seen at the linked source on the stated date. Check them again before you promote a page; sites change.
+- "Before" is a schematic drawn in code. No logos, photos or screenshots of the brands are used.
+- If a brand objects, delete its entry in `src/data/examples.ts`: its page, card and links go with it.
+
+An example is an entry in `src/data/examples.ts` plus two mockups in `src/components/case/mockups/` (each drawn wide, 1200×893, and compact, 400×500) registered in `components/case/CaseVisual.tsx`.
 
 ## Run it
 
@@ -78,6 +91,8 @@ The pictures are path-traced offline and shipped as video and WebP, so the site 
 | `block` | "Designed. Then built." | Frames driven by the scrollbar |
 | `solid-1` to `solid-4` | Process steps | Loops |
 | `links` | Closing section | Loop |
+| `spices` | Kalustyan's example | Still |
+| `fatbike` | Arngren example | Still |
 
 `components/film/Film` plays loops only while they are on screen; `components/film/ScrubSequence` pins a section and draws the frame for the scroll position. Under `prefers-reduced-motion`, with Save-Data, or when autoplay is refused, both show a still.
 
@@ -117,6 +132,6 @@ Rendering resumes where it stopped: frames that exist are skipped. Delete a scen
 - **Micro 3D, no libraries:** offer visuals lean toward the cursor with a moving glare and layered depth (`components/motion/Tilt`); episodes flip in 3D from before to after (`components/series/EpisodeFlip`, turns once by itself on first view); Lissitzky's cube as six CSS planes (`components/motion/Cube`); buttons sit on a hard shadow and press into the page; FAQ answers open with animated height (`::details-content`). Every piece is off for touch (tilt) or for `prefers-reduced-motion`.
 - **A "now showing" ribbon** for the current episode, tilted across the page and clipped so it never widens it.
 - **A brief that is hard to lose.** Answers are kept as a draft in this browser until the brief is sent (`src/lib/brief-draft.ts`); the site question adapts to the project type; if the inbox can't take the brief, it can be copied as text.
-- **Pages:** home (offer + series), Episode 01 (before/after slider + vote + casting for the next episode), brief (project type + series opt-in), Studio (statement, why the avant-garde, palette), 0,10 (the archive lock inside *Black Square*, linked from the footer), 404 "Wrong block."
+- **Pages:** home (offer + examples + series), a page per redesign example, Episode 01 (before/after slider + vote + casting for the next episode), brief (project type + series opt-in), Studio (statement, why the avant-garde, palette), 0,10 (the archive lock inside *Black Square*, linked from the footer), 404 "Wrong block."
 
 The repo root `tsconfig.json` and `eslint.config.mjs` exclude `avant/`, so the fork is type-checked and linted only by its own configs.

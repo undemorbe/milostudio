@@ -20,9 +20,10 @@ import s from "./CommissionForm.module.css";
 type Phase = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; devMock: boolean } | { kind: "failed"; message: string };
 
 /** Suprematist marks for the project options: one basic form per option. */
-const SERVICE_SHAPE: Record<ServiceOptionId, "square" | "circle" | "triangle"> = {
+const SERVICE_SHAPE: Record<ServiceOptionId, "square" | "circle" | "triangle" | "bar"> = {
   redesign: "square",
   build: "triangle",
+  app: "bar",
   unsure: "circle",
 };
 
@@ -261,7 +262,7 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
           name="notes"
           rows={4}
           maxLength={LIMITS.notes}
-          placeholder="What should the site do? A menu and hours, booking, ordering, a store..."
+          placeholder="What should it do? A menu and hours, booking, ordering, a store..."
           value={values.notes}
           onChange={(e) => set("notes", e.target.value)}
           aria-invalid={!!errors.notes}

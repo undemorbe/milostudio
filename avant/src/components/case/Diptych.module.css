@@ -22,20 +22,19 @@
   background: #d9d4c9;
 }
 
+/* Folder tabs on the frame, so they never cover the design. */
+.tags {
+  display: flex;
+  justify-content: space-between;
+}
+
 .tag {
-  position: absolute;
-  top: 14px;
   padding: 6px 10px;
   background: var(--carbon);
   color: var(--gesso);
-  pointer-events: none;
   transition: opacity 200ms var(--ease);
 }
-.tag[data-side="before"] {
-  left: 14px;
-}
 .tag[data-side="after"] {
-  right: 14px;
   background: var(--klein);
 }
 

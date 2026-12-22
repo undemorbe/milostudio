@@ -1,0 +1,19 @@
+/* The wide drawing from 640px up, the narrow one below: the same switch as the frames around them. */
+.wide,
+.narrow {
+  position: absolute;
+  inset: 0;
+}
+
+.wide {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .wide {
+    display: block;
+  }
+  .narrow {
+    display: none;
+  }
+}

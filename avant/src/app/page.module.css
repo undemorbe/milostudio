@@ -393,6 +393,28 @@
   font-weight: 600;
 }
 
+/* Apps: two posters. */
+.posters {
+  aspect-ratio: 6 / 5;
+}
+
+.poster {
+  position: absolute;
+  top: 3%;
+  left: 2%;
+  width: 54%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 2px solid var(--carbon);
+  rotate: -7deg;
+}
+
+.poster + .poster {
+  top: 14%;
+  left: 43%;
+  rotate: 5deg;
+}
+
 /* From scratch: Malevich's zero, with a Klein plane and a chip floating above it. */
 .zeroFig {
   width: 100%;
@@ -475,7 +497,53 @@
   }
 }
 
-/* ---------- III. series ---------- */
+/* ---------- III. examples ---------- */
+
+.work {
+  margin-top: clamp(96px, 12vw, 180px);
+  padding: 0 var(--gutter);
+}
+
+.workHead {
+  container-type: inline-size;
+}
+
+.workTitle {
+  margin-top: 14px;
+}
+
+.workTitle :global(.display) {
+  display: block;
+  font-size: min(14.4cqi, 230px);
+}
+
+.workTitle :global(.caption) {
+  display: block;
+  margin-top: clamp(16px, 2.4vw, 36px);
+  font-size: clamp(26px, 4vw, 60px);
+  line-height: 1.1;
+  color: var(--klein);
+}
+
+.workNote {
+  max-width: 60ch;
+  margin-top: 22px;
+}
+
+.workGrid {
+  display: grid;
+  gap: 56px;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+@media (min-width: 860px) {
+  .workGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(56px, 6vw, 96px) clamp(28px, 4vw, 64px);
+  }
+}
+
+/* ---------- IV. series ---------- */
 
 .series {
   margin-top: clamp(96px, 12vw, 180px);
@@ -638,7 +706,7 @@
   }
 }
 
-/* ---------- IV. craft ---------- */
+/* ---------- V. craft ---------- */
 
 .craft {
   padding: clamp(48px, 6vw, 96px) 0 clamp(96px, 12vw, 180px);
@@ -732,7 +800,7 @@
   }
 }
 
-/* ---------- V. process ---------- */
+/* ---------- VI. process ---------- */
 
 .process {
   padding: 0 var(--gutter) clamp(96px, 12vw, 180px);
@@ -798,7 +866,7 @@
   }
 }
 
-/* ---------- VI. FAQ ---------- */
+/* ---------- VII. FAQ ---------- */
 
 .faq {
   display: grid;
@@ -905,7 +973,7 @@
   }
 }
 
-/* ---------- VII. closer ---------- */
+/* ---------- VIII. closer ---------- */
 
 .closer {
   container-type: inline-size;

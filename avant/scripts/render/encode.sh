@@ -30,7 +30,7 @@ sequence() { # folder width quality step
 }
 
 scenes=("$@")
-[[ ${#scenes[@]} -gt 0 ]] || scenes=(bridge-intro bridge block camera links solid-1 solid-2 solid-3 solid-4)
+[[ ${#scenes[@]} -gt 0 ]] || scenes=(bridge-intro bridge block camera links solid-1 solid-2 solid-3 solid-4 spices fatbike)
 mkdir -p "$out"
 for scene in "${scenes[@]}"; do
   case "$scene" in
@@ -38,6 +38,7 @@ for scene in "${scenes[@]}"; do
     # Half a swing is rendered; played there and back it makes the loop. The turning frames are not repeated.
     bridge) film "$scene" 22 "split[a][b];[b]reverse,select='between(n,1,118)',setpts=N/($fps*TB)[r];[a][r]concat"; still "$scene" 0000 ;;
     block) sequence wide 1280 78 1; sequence narrow 720 74 2; still "$scene" 0071 ;;
+    spices | fatbike) still "$scene" 0000 ;;
     *) film "$scene" 20; still "$scene" 0000 ;;
   esac
   echo "$scene"

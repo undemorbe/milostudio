@@ -132,12 +132,22 @@ export async function render(name, t, { spp = 32, scale = 1, seed = 1 } = {}) {
   gl.uniform1i(loc("uBounces"), scene.bounces ?? 7);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE);
+  // A heavy scene draws each sample in strips: the system kills the GPU process when one draw takes too long.
+  const strips = scene.strips ?? 1;
+  gl.enable(gl.SCISSOR_TEST);
   for (let i = 0; i < spp; i++) {
     gl.uniform1i(loc("uSample"), i);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    for (let k = 0; k < strips; k++) {
+      const from = Math.round((h * k) / strips);
+      gl.scissor(0, from, w, Math.round((h * (k + 1)) / strips) - from);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (strips > 1) await finish();
+    }
     if (i % 4 === 3) await finish();
   }
+  gl.disable(gl.SCISSOR_TEST);
   gl.disable(gl.BLEND);
+  if (gl.isContextLost()) throw new Error(`The GPU gave up on "${name}": raise its "strips" in scenes.js`);
 
   const light = clean(denoise, acc, w, h, spp);
   const out = target(w, h, gl.RGBA8, 1);

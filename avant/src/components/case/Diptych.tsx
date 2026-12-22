@@ -2,14 +2,15 @@
 
 import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { CaseCategory } from "@/data/cases";
-import { CaseVisualView } from "./CaseVisual";
+import { AdaptiveVisual, CaseVisualView } from "./CaseVisual";
 import s from "./Diptych.module.css";
 
 /**
  * Before/after as a diptych cut by a red wedge. Drag only from the wedge (page scroll is never
  * hijacked on touch), arrow keys on the wedge, or the Before / After buttons.
  */
-export function Diptych({ category }: { category: CaseCategory }) {
+export function Diptych({ category, adaptive = false }: { category: Pick<CaseCategory, "label" | "before" | "after">; adaptive?: boolean }) {
+  const Visual = adaptive ? AdaptiveVisual : CaseVisualView;
   const [pos, setPos] = useState(50); // % of width showing "before" from the left
   const box = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -42,21 +43,22 @@ export function Diptych({ category }: { category: CaseCategory }) {
 
   return (
     <figure className={s.diptych}>
-      <div ref={box} className={s.frame}>
-        {/* AFTER underneath, BEFORE clipped on top */}
-        <div className={s.layer} data-side="after">
-          <CaseVisualView visual={category.after} />
-        </div>
-        <div className={s.layer} data-side="before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} aria-hidden={pos === 0}>
-          <CaseVisualView visual={category.before} />
-        </div>
-
+      <div className={s.tags}>
         <span className={`${s.tag} label`} data-side="before" style={{ opacity: pos > 10 ? 1 : 0 }}>
           Before · illustration
         </span>
         <span className={`${s.tag} label`} data-side="after" style={{ opacity: pos < 90 ? 1 : 0 }}>
           After · concept
         </span>
+      </div>
+      <div ref={box} className={s.frame}>
+        {/* AFTER underneath, BEFORE clipped on top */}
+        <div className={s.layer} data-side="after">
+          <Visual visual={category.after} />
+        </div>
+        <div className={s.layer} data-side="before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} aria-hidden={pos === 0}>
+          <Visual visual={category.before} />
+        </div>
 
         <span className={s.cut} style={{ left: `${pos}%` }} aria-hidden />
         <button

@@ -8,7 +8,7 @@ import s from "./commission.module.css";
 
 export const metadata: Metadata = {
   title: "Start a project",
-  description: "Website redesign or a new site from scratch. Two minutes on the brief, then questions and a fixed quote.",
+  description: "A redesign, a new site from scratch or an app. Two minutes on the brief, then questions and a fixed quote.",
   alternates: { canonical: "/client-brief" },
 };
 
@@ -23,7 +23,7 @@ export default function CommissionPage() {  const popova = getArtwork("painterly
           <span className={`${s.something} display`}>something good.</span>
         </h1>
         <p className={s.lede}>
-          A redesign or a new site from scratch: tell us what you have, or don&apos;t. You get questions back, then a fixed quote.
+          A redesign, a new site or an app: tell us what you have, or don&apos;t. You get questions back, then a fixed quote.
         </p>
 
         <figure className={s.art}>

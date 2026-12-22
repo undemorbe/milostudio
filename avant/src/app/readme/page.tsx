@@ -10,7 +10,7 @@ import s from "./statement.module.css";
 
 export const metadata: Metadata = {
   title: "Studio",
-  description: "Milo Visual Lab is a small web studio in Brooklyn. We redesign websites, build new ones from scratch and film the redesigns as a series.",
+  description: "Milo Visual Lab is a small studio in Brooklyn. We redesign websites, build new ones from scratch, make apps and film the redesigns as a series.",
   alternates: { canonical: "/readme" },
 };
 
@@ -44,8 +44,8 @@ export default function StatementPage() {
           We rebuild <span className={s.wide}>local legends.</span>
         </h1>
         <p className={s.lead}>
-          We are a small web studio in Brooklyn. We redesign websites and build new ones from scratch, and we film the redesigns as a series,
-          so you can see how we work before you hire us.
+          We are a small studio in Brooklyn. We redesign websites, build new ones from scratch and make apps in Swift, Kotlin and Flutter. We
+          film the redesigns as a series, so you can see how we work before you hire us.
         </p>
 
         <ul className={s.list}>
@@ -55,6 +55,9 @@ export default function StatementPage() {
           </li>
           <li>
             Flip and vote on the latest concept in <Link href="/active-jobs">Episode 01</Link>.
+          </li>
+          <li>
+            See <Link href="/#work">four real brands</Link> we redrew without being asked.
           </li>
           <li>
             Want to work together? <Link href="/client-brief">Start a project</Link>.
@@ -93,7 +96,7 @@ export default function StatementPage() {
 
         <h2 className={`${s.sub} label`}>The fine print</h2>
         <p className={s.fine}>
-          Episode concepts are independent and speculative unless we say a business is a client. We don&apos;t imply partnership or
+          Episode concepts and redesign examples are independent and speculative unless we say a business is a client. We don&apos;t imply partnership or
           endorsement, and we don&apos;t publish claims about a business we haven&apos;t checked. Every painting on this site is in the public
           domain; credits are at the bottom of every page.
         </p>

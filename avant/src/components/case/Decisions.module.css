@@ -1,0 +1,51 @@
+.why {
+  padding: clamp(56px, 8vw, 120px) 0;
+  border-top: 2px solid var(--carbon);
+}
+
+.whyTitle {
+  font-size: clamp(48px, 8vw, 128px);
+}
+
+.wide {
+  color: var(--klein);
+}
+
+.decisions {
+  display: grid;
+  gap: 40px 56px;
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+.decision {
+  position: relative;
+  padding-top: 18px;
+  border-top: 1px solid var(--carbon);
+}
+
+.decisionNum {
+  display: block;
+  font-size: 72px;
+  color: var(--klein);
+}
+
+.decisionTitle {
+  margin-top: 10px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.decision p {
+  max-width: 52ch;
+  margin-top: 10px;
+  font-size: 17px;
+}
+
+@media (min-width: 800px) {
+  .decisions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .decision:nth-child(even) {
+    margin-top: 72px;
+  }
+}

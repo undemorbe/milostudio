@@ -29,8 +29,8 @@ describe("briefSchema", () => {
     }
   });
 
-  it("accepts the three studio options", () => {
-    for (const id of ["redesign", "build", "unsure"]) {
+  it("accepts the four studio options", () => {
+    for (const id of ["redesign", "build", "app", "unsure"]) {
       expect(briefSchema.safeParse({ ...valid, services: [id] }).success, id).toBe(true);
     }
   });

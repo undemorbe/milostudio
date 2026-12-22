@@ -78,6 +78,7 @@ describe("siteField", () => {
   it("asks for the thing each kind of project actually has", () => {
     expect(siteField("redesign").label).toBe("Your current site");
     expect(siteField("build").label).toBe("Instagram, map listing or domain");
+    expect(siteField("app").label).toBe("Store link, site or Instagram");
     expect(siteField(undefined).label).toBe("Current site or Instagram");
   });
 });

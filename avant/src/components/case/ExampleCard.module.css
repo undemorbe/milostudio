@@ -1,0 +1,97 @@
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 38%;
+}
+
+.card {
+  position: relative;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 2px solid var(--carbon);
+  background: var(--gesso-deep);
+  box-shadow: 0 0 0 var(--klein);
+  transition:
+    transform 300ms var(--ease),
+    box-shadow 300ms var(--ease);
+}
+
+.card:hover .frame {
+  transform: translate(-5px, -5px);
+  box-shadow: 10px 10px 0 var(--klein);
+}
+
+@media (min-width: 640px) {
+  .frame {
+    aspect-ratio: 43 / 32;
+  }
+}
+
+/* --cut is how much of the old page is still on top. Without scroll-driven animation it rests at 38%. */
+.before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+
+.cut {
+  position: absolute;
+  inset: 0 auto 0 var(--cut);
+  width: 4px;
+  margin-left: -4px;
+  background: var(--vermilion);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .frame {
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: cover 34% cover 56%;
+    }
+  }
+}
+
+@keyframes wipe {
+  from {
+    --cut: 100%;
+  }
+  to {
+    --cut: 0%;
+  }
+}
+
+.kind {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+.name {
+  margin-top: 8px;
+  font-size: clamp(30px, 3.4vw, 52px);
+  text-wrap: balance;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card:hover .link {
+  color: var(--klein);
+}
+
+.title {
+  margin-top: 8px;
+  font-size: clamp(19px, 1.7vw, 25px);
+}

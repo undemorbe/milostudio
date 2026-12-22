@@ -4,9 +4,17 @@
  */
 export type VoteChoice = "yes" | "skip";
 
+/** Coded mockups, registered in components/case/CaseVisual. */
+export type MockupId =
+  | `deli-web-${"before" | "after"}`
+  | `arngren-${"before" | "after"}`
+  | `kalustyan-${"before" | "after"}`
+  | `peter-pan-${"before" | "after"}`
+  | `library-${"before" | "after"}`;
+
 /** A visual is either a coded mockup (registered in components/cases/mockups) or an image file. */
 export type CaseVisual =
-  | { kind: "mockup"; id: string; alt: string; caption: string }
+  | { kind: "mockup"; id: MockupId; alt: string; caption: string }
   | { kind: "image"; src: string; alt: string; caption: string; width: number; height: number };
 
 export type CaseCategory = {

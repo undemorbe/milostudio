@@ -11,7 +11,7 @@ type NavLink = {
   label: string;
   /** Label on narrow screens; null hides the link there (the home page sections are one scroll away). */
   short: string | null;
-  /** Other paths that count as "here". */
+  /** Another path that counts as "here"; ending in a slash, everything under it does. */
   match?: string;
   cta?: boolean;
 };
@@ -19,12 +19,18 @@ type NavLink = {
 const LINKS: NavLink[] = [
   { href: "/#redesign", label: "Redesign", short: null },
   { href: "/#build", label: "From scratch", short: null },
+  { href: "/#app", label: "Apps", short: null },
+  { href: "/#work", label: "Examples", short: "Work", match: "/work/" },
   { href: "/#series", label: "The series", short: "Series", match: "/active-jobs" },
   { href: "/readme", label: "Studio", short: "Studio" },
   { href: "/client-brief", label: "Start a project", short: "Start", cta: true },
 ];
 
 const SECTION_IDS = LINKS.filter((l) => l.href.startsWith("/#")).map((l) => l.href.slice(2));
+
+function isHere(pathname: string, { href, match }: NavLink): boolean {
+  return pathname === href || pathname === match || (match?.endsWith("/") === true && pathname.startsWith(match));
+}
 
 /** Share of the viewport height where a section counts as "being read". */
 const READING_LINE = 0.4;
@@ -57,7 +63,7 @@ export function Masthead() {
   const pathname = usePathname();
   const section = useCurrentSection(pathname === "/");
   const currentFor = (l: NavLink) => {
-    if (pathname === l.href || pathname === l.match) return "page";
+    if (isHere(pathname, l)) return "page";
     return section !== null && l.href === `/#${section}` ? "true" : undefined;
   };
   return (

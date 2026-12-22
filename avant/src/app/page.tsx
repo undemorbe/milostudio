@@ -4,6 +4,7 @@ import { RedesignCanvas } from "@/components/art/RedesignCanvas";
 import { Seal } from "@/components/art/Seal";
 import { WallLabel } from "@/components/art/WallLabel";
 import { CaseVisualView } from "@/components/case/CaseVisual";
+import { ExampleCard } from "@/components/case/ExampleCard";
 import { Film } from "@/components/film/Film";
 import { ScrubSequence } from "@/components/film/ScrubSequence";
 import { Cube } from "@/components/motion/Cube";
@@ -13,6 +14,7 @@ import { EpisodeFlip } from "@/components/series/EpisodeFlip";
 import { WatchLinks } from "@/components/series/WatchLinks";
 import { getArtwork, type ArtworkId } from "@/data/art";
 import { getActiveCase, type CaseVisual } from "@/data/cases";
+import { examples, type Example } from "@/data/examples";
 import { capabilities, faq, offers, process, unsure, type Offer } from "@/data/offer";
 import { blockSequence, bridgeFilm, cameraFilm, linksFilm, stepFilms } from "@/data/renders";
 import { series, seriesBriefHref } from "@/data/series";
@@ -31,10 +33,10 @@ export default function HomePage() {
       <section className={s.hero} aria-labelledby="hero-title">
         <div className={s.heroText}>
           <p className={`${s.kicker} label`}>
-            Web studio <span aria-hidden>{"//"}</span> Brooklyn, NY
+            Web and app studio <span aria-hidden>{"//"}</span> Brooklyn, NY
           </p>
           <h1 id="hero-title" className={s.headline}>
-            <span className={`${s.lead} label`}>Your website:</span>{" "}
+            <span className={`${s.lead} label`}>Your website or app:</span>{" "}
             <span className={`${s.line} display`}>
               <span>Redesign</span>
             </span>{" "}
@@ -55,14 +57,14 @@ export default function HomePage() {
         />
         <div className={s.heroFoot}>
           <p className={s.lede}>
-            Milo Visual Lab designs and develops websites for small businesses. Design and code by one team, from the first sketch to launch.
+            Milo Visual Lab designs and develops websites and apps for small businesses. Design and code by one team, from the first sketch to launch.
           </p>
           <div className={s.actions}>
             <Link href="/client-brief" className="btn" data-tone="red">
               Start a project
             </Link>
-            <Link href="#series" className="btn" data-tone="line">
-              Watch a redesign
+            <Link href="#work" className="btn" data-tone="line">
+              See redesigns
             </Link>
           </div>
         </div>
@@ -73,7 +75,7 @@ export default function HomePage() {
           `Now showing: Episode ${episodeNo}, ${episode.business}`,
           "Every episode, one local business redesigned",
           "Next episode: your business?",
-          "Redesign or build from scratch",
+          "Websites and apps",
         ]}
       />
 
@@ -91,12 +93,12 @@ export default function HomePage() {
         </h2>
       </section>
 
-      {/* II. The two products. Nothing else is for sale. */}
+      {/* II. The three products. Nothing else is for sale. */}
       <section className={s.offers} aria-labelledby="offers-title">
         <header className={s.offersHead}>
           <p className="label">What we sell</p>
           <h2 id="offers-title" className={s.offersTitle}>
-            <span className="display">Two jobs.</span> <span className="caption">Pick yours.</span>
+            <span className="display">Three jobs.</span> <span className="caption">Pick yours.</span>
           </h2>
         </header>
 
@@ -115,7 +117,28 @@ export default function HomePage() {
         </aside>
       </section>
 
-      {/* III. The show: every episode is a redesign you can watch, flip and vote on */}
+      {/* III. Proof on real brands: concepts nobody ordered, each with a page of its own */}
+      <section id="work" className={s.work} aria-labelledby="work-title">
+        <header className={s.workHead}>
+          <p className="label">Redesign examples</p>
+          <h2 id="work-title" className={s.workTitle}>
+            <span className="display">Nobody asked.</span> <span className="caption">We redrew four real brands anyway.</span>
+          </h2>
+          <p className={s.workNote}>
+            Independent concepts, not client work. None of these brands commissioned or approved them. The “before” pictures are our own
+            schematic drawings.
+          </p>
+        </header>
+        <ul className={s.workGrid}>
+          {examples.map((e) => (
+            <li key={e.slug}>
+              <ExampleCard example={e} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* IV. The show: every episode is a redesign you can watch, flip and vote on */}
       <section id="series" className={s.series} aria-labelledby="series-title">
         <header className={s.seriesHead}>
           <p className="label">The series</p>
@@ -181,7 +204,7 @@ export default function HomePage() {
         <p className={`${s.disclosure} label`}>{series.disclosure}</p>
       </section>
 
-      {/* IV. One team from design to code: the scrollbar turns a flat page into a city block */}
+      {/* V. One team from design to code: the scrollbar turns a flat page into a city block */}
       <section className={s.craft} aria-labelledby="craft-title">
         <ScrubSequence
           sequence={blockSequence}
@@ -220,7 +243,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* V. Process */}
+      {/* VI. Process */}
       <section className={s.process} aria-labelledby="process-title">
         <h2 id="process-title" className={s.processTitle}>
           <span className="display">How it goes</span> <span className="caption">four steps, no surprises.</span>
@@ -237,7 +260,7 @@ export default function HomePage() {
         </ol>
       </section>
 
-      {/* VI. Questions people ask before they hire anyone */}
+      {/* VII. Questions people ask before they hire anyone */}
       <section className={s.faq} aria-labelledby="faq-title">
         <h2 id="faq-title" className={s.faqTitle}>
           <span className="display">Straight</span> <span className="display">answers.</span>
@@ -255,7 +278,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* VII. Closer */}
+      {/* VIII. Closer */}
       <section className={s.closer} aria-labelledby="closer-title">
         <Film film={linksFilm} className={s.closerFilm} alt="" sizes="(min-width: 1000px) 60vw, 100vw" />
         <h2 id="closer-title" className={s.closerTitle}>
@@ -338,11 +361,31 @@ function OfferRow({ offer: o, episodeNo, episodeBusiness, before, after }: RowPr
               <Link href="#series">Flip it yourself.</Link>
             </figcaption>
           </figure>
+        ) : o.visual.kind === "examples" ? (
+          <AppVisual examples={o.visual.examples} />
         ) : (
           <BuildVisual art={o.visual.art} note={o.visual.note} />
         )}
       </div>
     </article>
+  );
+}
+
+/** Two app concepts as posters, one leaning over the other. */
+function AppVisual({ examples: apps }: { examples: Example[] }) {
+  return (
+    <figure className={s.stageFig}>
+      <Tilt className={s.posters} max={9}>
+        {apps.map((e, i) => (
+          <div key={e.slug} className={s.poster} data-depth={i + 1}>
+            <CaseVisualView visual={e.after} compact />
+          </div>
+        ))}
+      </Tilt>
+      <figcaption className={`${s.stageCaption} caption`}>
+        Our concepts for {apps.map((e) => e.business).join(" and ")}. <Link href="#work">See how we got there.</Link>
+      </figcaption>
+    </figure>
   );
 }
 
