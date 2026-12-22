@@ -1,0 +1,101 @@
+Milo Visual Lab Educational Source License, Version 1.0
+
+Copyright (c) 2026 Boris Stankov (Milo Visual Lab). All rights reserved.
+
+This is a source-available license. It is NOT an open-source license.
+
+1. Definitions
+
+"Work" means everything in this repository, including source code, design,
+layouts, styles, shaders, rendered images and video, written copy, brand name,
+the character Milo and documentation, as well as the websites built from it and
+their content. Third-party material listed in section 6 is not part of the Work.
+
+"Owner" means the copyright holder named above.
+
+"You" means any person or organization other than the Owner.
+
+"AI System" means any machine learning model or system, including large
+language models, code assistants, image and video generators and embedding
+models.
+
+2. What You may do
+
+You may, free of charge, for personal study and non-commercial education only:
+
+  a) read the Work;
+  b) download it and run it on your own computer;
+  c) modify your private local copy in order to learn how it works;
+  d) quote short excerpts in teaching, reviews or articles, naming the Owner
+     and linking to this repository.
+
+Teachers and students may use the Work this way in non-commercial classes.
+
+3. What You may not do
+
+Without the Owner's prior written permission, You may not:
+
+  a) use the Work, or any part or derivative of it, in production: on any
+     public or internal website, app, product or service, live, staging or
+     demo, whether or not it earns money;
+  b) use it for any commercial purpose, including client work, paid courses
+     and portfolios used to win paid work;
+  c) copy, publish, redistribute, sublicense, sell or rent it, in original or
+     modified form;
+  d) present the Work, or anything derived from it, as Your own;
+  e) use the Milo Visual Lab name, logo or the character Milo;
+  f) remove or alter this license or any copyright notice.
+
+4. No AI training
+
+You may not use the Work, in whole or in part, to create, train, fine-tune,
+evaluate or benchmark any AI System, nor to build datasets, embeddings or
+retrieval indexes intended for such use. You may not collect it by crawling or
+scraping for any of these purposes, and You may not permit or enable a third
+party to do so.
+
+The Owner expressly reserves all rights to text and data mining of the Work,
+including for the purposes of Article 4(3) of Directive (EU) 2019/790.
+
+This section applies even where the purpose is non-commercial or educational.
+
+5. The Owner's rights
+
+The restrictions above do not apply to the Owner. The Owner uses the Work in
+production and commercially, and may license it to others on separate terms.
+
+6. Third-party material
+
+This license does not cover, and does not restrict Your rights in:
+
+  a) the public-domain paintings in avant/public/art/;
+  b) open-source packages and fonts that the Work depends on, each under its
+     own license;
+  c) names and trademarks of other businesses mentioned in design concepts,
+     which belong to their owners.
+
+7. Platform terms and mandatory law
+
+The Work is hosted on GitHub. Nothing here limits the rights that GitHub's
+Terms of Service give other GitHub users to view and fork a public repository
+within GitHub. A fork gives no further rights: this license applies to it.
+
+Nothing here limits any right that applicable law grants and that cannot be
+excluded by a license.
+
+8. Termination
+
+Any breach of this license ends Your rights under it immediately and
+automatically.
+
+9. No warranty
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NON-INFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THE OWNER IS NOT LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE WORK OR ITS USE.
+
+10. Permission requests
+
+For any use not allowed above, ask first by opening an issue at
+https://github.com/undemorbe/milostudio/issues
