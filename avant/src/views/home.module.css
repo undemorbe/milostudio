@@ -740,7 +740,7 @@
 }
 
 .craftTitle :global(.display) {
-  font-size: min(20.5cqi, 150px);
+  font-size: calc(var(--fit, 1) * min(20.5cqi, 150px));
 }
 
 /* --p comes from ScrubSequence: the second line fills with ink while the block is being built. */
@@ -814,7 +814,7 @@
 }
 
 .processTitle :global(.display) {
-  font-size: clamp(56px, 9vw, 150px);
+  font-size: calc(var(--fit, 1) * clamp(56px, 9vw, 150px));
 }
 
 .processTitle :global(.caption) {
@@ -883,11 +883,11 @@
 }
 
 .faqTitle :global(.display):first-child {
-  font-size: 24cqi;
+  font-size: calc(var(--fit, 1) * 24cqi);
 }
 
 .faqTitle :global(.display):last-child {
-  font-size: 24cqi;
+  font-size: calc(var(--fit, 1) * 24cqi);
   color: var(--viridian);
 }
 
@@ -1003,7 +1003,7 @@
 }
 
 .sendLink {
-  font-size: min(15.6cqi, 210px);
+  font-size: calc(var(--fit, 1) * min(15.6cqi, 210px));
 }
 
 .orIdea {
@@ -1044,3 +1044,23 @@
     transform: perspective(1200px) rotateX(32deg) translateY(80px) scale(0.92);
   }
 }
+
+/*
+ * The big titles are sized so the English line fills its column. Longer translations are scaled to the same
+ * column: --fit is the width of the column over the width of the longest line, a little under.
+ */
+.craftTitle:lang(ru) { --fit: 0.79; }
+.craftTitle:lang(uk) { --fit: 0.73; }
+.craftTitle:lang(fr) { --fit: 0.78; }
+.craftTitle:lang(de) { --fit: 0.88; }
+.craftTitle:lang(it) { --fit: 0.98; }
+
+.processTitle:lang(uk) { --fit: 0.88; }
+
+.faqTitle:lang(uk),
+.faqTitle:lang(fr) { --fit: 0.95; }
+.faqTitle:lang(de) { --fit: 0.83; }
+
+.closerTitle:lang(ru) { --fit: 0.73; }
+.closerTitle:lang(uk) { --fit: 0.9; }
+.closerTitle:lang(fr) { --fit: 0.91; }

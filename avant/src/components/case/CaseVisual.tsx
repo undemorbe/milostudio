@@ -3,7 +3,7 @@
 import { Archivo, JetBrains_Mono } from "next/font/google";
 import Image from "next/image";
 import type { ComponentType } from "react";
-import type { CaseVisual, MockupId } from "@/data/cases";
+import type { CaseVisual, MockupId, VisualNotes } from "@/data/cases";
 import s from "./CaseVisual.module.css";
 import { ArngrenAfter, ArngrenBefore } from "./mockups/ArngrenMockups";
 import { DeliWebAfter, DeliWebBefore } from "./mockups/DeliMockups";
@@ -19,7 +19,7 @@ import { ScaleToFit } from "./mockups/ScaleToFit";
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-mono-jb", display: "swap" });
 
-type Mockup = { component: ComponentType<{ compact?: boolean }>; size: [number, number]; compactSize?: [number, number]; cover?: boolean };
+type Mockup = { component: ComponentType<{ compact?: boolean; notes?: VisualNotes }>; size: [number, number]; compactSize?: [number, number]; cover?: boolean };
 
 /** The examples fill their frame edge to edge: 43:32 when wide, 4:5 when compact. */
 const sheet = (component: Mockup["component"]): Mockup => ({ component, size: [1200, 893], compactSize: [400, 500], cover: true });
@@ -51,7 +51,7 @@ export function CaseVisualView({ visual, compact = false }: { visual: CaseVisual
   return (
     <div role="img" aria-label={visual.alt} className={`${archivo.variable} ${mono.variable}`} style={fill}>
       <ScaleToFit width={w} height={h} cover={entry.cover}>
-        <Comp compact={compact} />
+        <Comp compact={compact} notes={visual.notes} />
       </ScaleToFit>
     </div>
   );

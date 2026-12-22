@@ -110,4 +110,7 @@
   .link {
     min-height: 32px;
   }
+  .links {
+    gap: 9px;
+  }
 }

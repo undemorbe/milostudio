@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { localePath, type Locale } from "@/i18n/config";
+import { fill } from "@/i18n/text";
+import type { Ui } from "@/i18n/types";
 import {
   briefAsText,
   briefFailure,
@@ -14,7 +17,7 @@ import {
   siteField,
   type BriefValues,
 } from "@/lib/brief-draft";
-import { briefSchema, fieldErrors, LIMITS, SERVICE_OPTIONS, type BriefField, type ServiceOptionId } from "@/lib/validation/brief";
+import { briefSchema, fieldProblems, LIMITS, SERVICE_OPTIONS, type BriefField, type FieldProblem, type ServiceOptionId } from "@/lib/validation/brief";
 import s from "./CommissionForm.module.css";
 
 type Phase = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; devMock: boolean } | { kind: "failed"; message: string };
@@ -27,7 +30,17 @@ const SERVICE_SHAPE: Record<ServiceOptionId, "square" | "circle" | "triangle" | 
   unsure: "circle",
 };
 
-const FIELD_ORDER: BriefField[] = ["services", "businessName", "websiteOrInstagram", "contact", "notes"];
+type Form = Ui["form"];
+type ShownField = keyof Form["errors"];
+type Problems = Partial<Record<BriefField, FieldProblem>>;
+
+const FIELD_ORDER: ShownField[] = ["services", "businessName", "websiteOrInstagram", "contact", "notes"];
+
+/** What is wrong with a field, in the page's language. */
+function explain(copy: Form, field: ShownField, problem: FieldProblem | undefined): string | undefined {
+  if (!problem) return undefined;
+  return fill(copy.errors[field][problem], { max: field === "services" ? SERVICE_OPTIONS.length : LIMITS[field] });
+}
 
 function readDraft(): BriefValues | null {
   try {
@@ -47,6 +60,8 @@ function storeDraft(values: BriefValues | null) {
 }
 
 type Props = {
+  locale: Locale;
+  copy: Form;
   initialService?: ServiceOptionId;
   initialSeries?: boolean;
   /** Keep a draft in this browser. Off for the prerendered copy, which must match the server's HTML. */
@@ -54,11 +69,11 @@ type Props = {
 };
 
 /** Same brief, validation and API as the main site; laid out as a commission contract. */
-export function CommissionForm({ initialService, initialSeries = false, keepDraft = false }: Props) {
+export function CommissionForm({ locale, copy, initialService, initialSeries = false, keepDraft = false }: Props) {
   const [draft] = useState(() => (keepDraft ? readDraft() : null));
   const [values, setValues] = useState(() => openingValues(draft, { service: initialService, series: initialSeries }));
   const [showRestored, setShowRestored] = useState(draft !== null);
-  const [errors, setErrors] = useState<Partial<Record<BriefField, string>>>({});
+  const [problems, setProblems] = useState<Problems>({});
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const inflight = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -75,19 +90,19 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
 
   const startOver = () => {
     setValues({ ...EMPTY_BRIEF, services: values.services });
-    setErrors({});
+    setProblems({});
     setShowRestored(false);
   };
 
   const set = <K extends keyof BriefValues>(key: K, v: BriefValues[K]) => {
     setValues((prev) => ({ ...prev, [key]: v }));
-    if (errors[key as BriefField]) setErrors((e) => ({ ...e, [key]: undefined }));
+    if (problems[key as BriefField]) setProblems((e) => ({ ...e, [key]: undefined }));
   };
 
   const chooseService = (id: ServiceOptionId) => set("services", [id]);
 
-  const focusFirstError = (errs: Partial<Record<BriefField, string>>) => {
-    const first = FIELD_ORDER.find((k) => errs[k]);
+  const focusFirstError = (found: Problems) => {
+    const first = FIELD_ORDER.find((k) => found[k]);
     if (first) formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"]`)?.focus();
   };
 
@@ -96,9 +111,9 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
     if (inflight.current) return;
     const parsed = briefSchema.safeParse(values);
     if (!parsed.success) {
-      const errs = fieldErrors(parsed.error);
-      setErrors(errs);
-      focusFirstError(errs);
+      const found = fieldProblems(parsed.error);
+      setProblems(found);
+      focusFirstError(found);
       return;
     }
     inflight.current = true;
@@ -110,20 +125,20 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
         body: JSON.stringify(values),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 422 && data.fields) {
-        setErrors(data.fields);
-        focusFirstError(data.fields);
+      if (res.status === 422 && data.problems) {
+        setProblems(data.problems);
+        focusFirstError(data.problems);
         setPhase({ kind: "idle" });
         return;
       }
       if (!res.ok || !data.ok) {
-        setPhase({ kind: "failed", message: briefFailure(res.status, data.error) });
+        setPhase({ kind: "failed", message: briefFailure(res.status, data.error, copy.failures) });
         return;
       }
       storeDraft(null);
       setPhase({ kind: "sent", devMock: Boolean(data.devMock) });
     } catch {
-      setPhase({ kind: "failed", message: "No connection. Your brief was not sent; your answers are still here." });
+      setPhase({ kind: "failed", message: copy.failures.offline });
     } finally {
       inflight.current = false;
     }
@@ -132,16 +147,16 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
   if (phase.kind === "sent") {
     return (
       <div ref={sentRef} tabIndex={-1} className={s.sent} role="status" aria-live="polite">
-        <p className="label">Brief received</p>
-        <p className={`${s.sentTitle} display`}>Signed. Sealed.</p>
-        <p className={s.sentBody}>We&apos;ll read it, look at what you have and reply with questions and next steps.</p>
-        {phase.devMock && <p className={`${s.dev} label`}>Dev mode: Telegram isn&apos;t configured, so this brief was only printed to the server console.</p>}
+        <p className="label">{copy.received}</p>
+        <p className={`${s.sentTitle} display`}>{copy.sentTitle}</p>
+        <p className={s.sentBody}>{copy.sentBody}</p>
+        {phase.devMock && <p className={`${s.dev} label`}>{copy.devMode}</p>}
         <div className={s.sentActions}>
-          <Link href="/active-jobs" className="btn" data-tone="line">
-            See the redesign case
+          <Link href={localePath(locale, "/active-jobs")} className="btn" data-tone="line">
+            {copy.seeCase}
           </Link>
-          <Link href="/" className="btn" data-tone="line">
-            Back to the studio
+          <Link href={localePath(locale, "/")} className="btn" data-tone="line">
+            {copy.back}
           </Link>
         </div>
       </div>
@@ -149,22 +164,23 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
   }
 
   const sending = phase.kind === "sending";
-  const site = siteField(values.services[0]);
+  const site = siteField(values.services[0], copy.site);
+  const errors = Object.fromEntries(FIELD_ORDER.map((f) => [f, explain(copy, f, problems[f])])) as Partial<Record<ShownField, string>>;
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className={s.form} aria-busy={sending}>
       {showRestored && (
         <p className={s.restored} role="status">
-          <span>Welcome back. Your answers from last time are still here.</span>
+          <span>{copy.restored}</span>
           <button type="button" onClick={startOver}>
-            Start over
+            {copy.startOver}
           </button>
         </p>
       )}
 
       <fieldset className={s.fieldset} aria-describedby={errors.services ? "services-error" : undefined}>
         <legend className={s.legend}>
-          <span className={`${s.num} display`}>1</span> What do you need?
+          <span className={`${s.num} display`}>1</span> {copy.need}
         </legend>
         <div className={s.services}>
           {SERVICE_OPTIONS.map((o, i) => (
@@ -179,7 +195,7 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
                 className="sr-only"
               />
               <span className={s.mark} data-shape={SERVICE_SHAPE[o.id]} aria-hidden />
-              {o.label}
+              {copy.services[o.id]}
             </label>
           ))}
         </div>
@@ -198,20 +214,20 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
           />
           <span className={s.mark} data-shape="bar" aria-hidden />
           <span>
-            Feature us in the series
-            <span className={s.seriesHint}>Your project can become an episode. Optional.</span>
+            {copy.feature}
+            <span className={s.seriesHint}>{copy.featureHint}</span>
           </span>
         </label>
       </fieldset>
 
-      <Field n={2} id="businessName" label="Business / brand name" error={errors.businessName}>
+      <Field n={2} id="businessName" label={copy.name} error={errors.businessName}>
         <input
           id="businessName"
           data-field="businessName"
           name="businessName"
           autoComplete="organization"
           maxLength={LIMITS.businessName}
-          placeholder="e.g. Shelsky's of Brooklyn"
+          placeholder={copy.namePlaceholder}
           value={values.businessName}
           onChange={(e) => set("businessName", e.target.value)}
           aria-invalid={!!errors.businessName}
@@ -220,7 +236,7 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
         />
       </Field>
 
-      <Field n={3} id="websiteOrInstagram" label={site.label} optional error={errors.websiteOrInstagram}>
+      <Field n={3} id="websiteOrInstagram" label={site.label} hint={copy.optional} error={errors.websiteOrInstagram}>
         <input
           id="websiteOrInstagram"
           data-field="websiteOrInstagram"
@@ -238,7 +254,7 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
         />
       </Field>
 
-      <Field n={4} id="contact" label="How do we reach you?" required error={errors.contact}>
+      <Field n={4} id="contact" label={copy.contact} hint={copy.required} error={errors.contact}>
         <input
           id="contact"
           data-field="contact"
@@ -246,7 +262,7 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
           autoComplete="email"
           autoCapitalize="none"
           maxLength={LIMITS.contact}
-          placeholder="Email, phone or @handle"
+          placeholder={copy.contactPlaceholder}
           value={values.contact}
           onChange={(e) => set("contact", e.target.value)}
           aria-required
@@ -256,14 +272,14 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
         />
       </Field>
 
-      <Field n={5} id="notes" label="Quick notes" optional error={errors.notes}>
+      <Field n={5} id="notes" label={copy.notes} hint={copy.optional} error={errors.notes}>
         <textarea
           id="notes"
           data-field="notes"
           name="notes"
           rows={4}
           maxLength={LIMITS.notes}
-          placeholder="What should it do? A menu and hours, booking, ordering, a store..."
+          placeholder={copy.notesPlaceholder}
           value={values.notes}
           onChange={(e) => set("notes", e.target.value)}
           aria-invalid={!!errors.notes}
@@ -274,21 +290,21 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
 
       {/* Honeypot: hidden from people and assistive tech */}
       <div aria-hidden className={s.honeypot}>
-        <label htmlFor="company">Company (leave empty)</label>
+        <label htmlFor="company">{copy.honeypot}</label>
         <input id="company" name="company" tabIndex={-1} autoComplete="off" value={values.company} onChange={(e) => set("company", e.target.value)} />
       </div>
 
       {phase.kind === "failed" && (
         <div className={s.failed}>
           <p role="alert">{phase.message}</p>
-          <CopyBrief text={briefAsText(values)} />
+          <CopyBrief text={briefAsText(values, copy)} copy={copy} />
         </div>
       )}
 
       <div className={s.submitRow}>
-        <p className={`${s.privacy} label`}>We only use this to reply to you.</p>
+        <p className={`${s.privacy} label`}>{copy.privacy}</p>
         <button type="submit" disabled={sending} className="btn" data-tone="red">
-          {sending ? "Sending…" : "Sign & send the brief"}
+          {sending ? copy.sending : copy.send}
         </button>
       </div>
     </form>
@@ -296,9 +312,9 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
 }
 
 /** The way out when the form can't deliver: take the brief with you and send it anywhere. */
-function CopyBrief({ text }: { text: string }) {
+function CopyBrief({ text, copy }: { text: string; copy: Form }) {
   const [result, setResult] = useState<"copied" | "blocked" | null>(null);
-  const copy = async () => {
+  const copyText = async () => {
     try {
       await navigator.clipboard.writeText(text);
       setResult("copied");
@@ -308,23 +324,22 @@ function CopyBrief({ text }: { text: string }) {
   };
   return (
     <>
-      <button type="button" className="btn" data-tone="line" onClick={copy}>
-        {result === "copied" ? "Copied" : "Copy the brief"}
+      <button type="button" className="btn" data-tone="line" onClick={copyText}>
+        {result === "copied" ? copy.copied : copy.copy}
       </button>
       <span className="sr-only" role="status">
-        {result === "copied" ? "Brief copied" : ""}
+        {result === "copied" ? copy.copiedStatus : ""}
       </span>
-      {result === "blocked" && <textarea className={s.copyText} readOnly rows={7} value={text} aria-label="Your brief as text" onFocus={(e) => e.target.select()} />}
+      {result === "blocked" && <textarea className={s.copyText} readOnly rows={7} value={text} aria-label={copy.asText} onFocus={(e) => e.target.select()} />}
     </>
   );
 }
 
-function Field({ n, id, label, optional, required, error, children }: { n: number; id: string; label: string; optional?: boolean; required?: boolean; error?: string; children: ReactNode }) {
+function Field({ n, id, label, hint, error, children }: { n: number; id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
   return (
     <div className={s.field}>
       <label htmlFor={id} className={s.legend}>
-        <span className={`${s.num} display`}>{n}</span> {label} {optional && <span className={s.hint}>optional</span>}
-        {required && <span className={s.hint}>required</span>}
+        <span className={`${s.num} display`}>{n}</span> {label} {hint && <span className={s.hint}>{hint}</span>}
       </label>
       {children}
       {error && (

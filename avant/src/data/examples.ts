@@ -3,6 +3,8 @@
  * They are concepts, not client work, and every page says so. Facts about the originals come from the public
  * page in `source` on the day in `source.seen`; check them again before changing the copy.
  */
+import { enUi } from "@/i18n/locales/en";
+import { fill } from "@/i18n/text";
 import type { CaseVisual } from "./cases";
 
 export type Example = {
@@ -297,11 +299,11 @@ export const examples: readonly Example[] = [
 ];
 
 /** The same promise on every page: whose idea this was, and what the "before" picture is. */
-export function exampleDisclosure({ business, kind, sample }: Pick<Example, "business" | "kind" | "sample">): string {
-  return (
-    `An independent concept made by Milo Visual Lab to show how we work. Not commissioned, approved or endorsed by ${business}. ` +
-    `The “before” is our own schematic drawing of the public ${kind}, not a screenshot, and no logos are copied. ${sample}`
-  );
+export function exampleDisclosure(
+  { business, kind, sample }: Pick<Example, "business" | "kind" | "sample">,
+  wording: Record<Example["kind"], string> = enUi.work.disclosure,
+): string {
+  return fill(wording[kind], { business, sample });
 }
 
 export function getExample(slug: string): Example | undefined {

@@ -91,6 +91,18 @@ export function fieldErrors(error: z.ZodError): Partial<Record<BriefField, strin
   return out;
 }
 
+/** Why a field was refused, without the wording, so a page can say it in its own language. */
+export type FieldProblem = "missing" | "tooLong";
+
+export function fieldProblems(error: z.ZodError): Partial<Record<BriefField, FieldProblem>> {
+  const out: Partial<Record<BriefField, FieldProblem>> = {};
+  for (const issue of error.issues) {
+    const key = issue.path[0] as BriefField | undefined;
+    if (key && !out[key]) out[key] = issue.code === "too_big" ? "tooLong" : "missing";
+  }
+  return out;
+}
+
 export function serviceLabel(id: ServiceOptionId): string {
   return SERVICE_OPTIONS.find((s) => s.id === id)?.label ?? id;
 }

@@ -2,14 +2,18 @@
 
 import { useCallback, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { CaseCategory } from "@/data/cases";
+import { fill } from "@/i18n/text";
+import type { Ui } from "@/i18n/types";
 import { AdaptiveVisual, CaseVisualView } from "./CaseVisual";
 import s from "./Diptych.module.css";
+
+type Props = { category: Pick<CaseCategory, "label" | "before" | "after">; copy: Ui["compare"]; adaptive?: boolean };
 
 /**
  * Before/after as a diptych cut by a red wedge. Drag only from the wedge (page scroll is never
  * hijacked on touch), arrow keys on the wedge, or the Before / After buttons.
  */
-export function Diptych({ category, adaptive = false }: { category: Pick<CaseCategory, "label" | "before" | "after">; adaptive?: boolean }) {
+export function Diptych({ category, copy, adaptive = false }: Props) {
   const Visual = adaptive ? AdaptiveVisual : CaseVisualView;
   const [pos, setPos] = useState(50); // % of width showing "before" from the left
   const box = useRef<HTMLDivElement>(null);
@@ -45,10 +49,10 @@ export function Diptych({ category, adaptive = false }: { category: Pick<CaseCat
     <figure className={s.diptych}>
       <div className={s.tags}>
         <span className={`${s.tag} label`} data-side="before" style={{ opacity: pos > 10 ? 1 : 0 }}>
-          Before · illustration
+          {copy.beforeTag}
         </span>
         <span className={`${s.tag} label`} data-side="after" style={{ opacity: pos < 90 ? 1 : 0 }}>
-          After · concept
+          {copy.afterTag}
         </span>
       </div>
       <div ref={box} className={s.frame}>
@@ -64,11 +68,11 @@ export function Diptych({ category, adaptive = false }: { category: Pick<CaseCat
         <button
           type="button"
           role="slider"
-          aria-label={`${category.label}: drag to compare before and after`}
+          aria-label={fill(copy.drag, { name: category.label })}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(pos)}
-          aria-valuetext={`${Math.round(pos)}% before`}
+          aria-valuetext={fill(copy.value, { n: Math.round(pos) })}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -79,17 +83,17 @@ export function Diptych({ category, adaptive = false }: { category: Pick<CaseCat
         />
       </div>
       <div className={s.under}>
-        <div className={s.switch} role="group" aria-label={`${category.label} view`}>
+        <div className={s.switch} role="group" aria-label={fill(copy.view, { name: category.label })}>
           <button type="button" className="btn" data-tone="line" onClick={() => setPos(100)} aria-pressed={pos === 100}>
-            Before
+            {copy.before}
           </button>
           <button type="button" className="btn" data-tone="line" onClick={() => setPos(0)} aria-pressed={pos === 0}>
-            After
+            {copy.after}
           </button>
         </div>
         <figcaption className={s.caption}>
-          <span>Before: {category.before.caption}</span>
-          <span>After: {category.after.caption}</span>
+          <span>{fill(copy.beforeCaption, { caption: category.before.caption })}</span>
+          <span>{fill(copy.afterCaption, { caption: category.after.caption })}</span>
         </figcaption>
       </div>
     </figure>

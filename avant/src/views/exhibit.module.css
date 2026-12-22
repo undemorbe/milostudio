@@ -20,6 +20,11 @@
   font-size: clamp(48px, 12.5cqi, 144px);
 }
 
+/* "Бруклинская" is wider than a 320px screen at 48px. */
+.title:lang(ru) {
+  font-size: clamp(44px, 12.5cqi, 144px);
+}
+
 .where {
   margin-top: 18px;
   font-size: clamp(20px, 2vw, 28px);

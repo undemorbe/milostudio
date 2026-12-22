@@ -4,6 +4,7 @@
  * deliberately unbranded. "After" panels are Milo's speculative concept.
  */
 import type { ReactNode } from "react";
+import type { VisualNotes } from "@/data/cases";
 
 const C = {
   paper: "#F3EBDD",
@@ -52,7 +53,7 @@ export function Bagel({ size = 120, color = C.navy, fill = "none" }: { size?: nu
 }
 
 /* ---------- WEBSITE: BEFORE (generic illustration) ---------- */
-export function DeliWebBefore() {
+export function DeliWebBefore({ notes }: { notes?: VisualNotes }) {
   return (
     <div style={{ width: 860, height: 640, display: "flex", alignItems: "center", justifyContent: "center", gap: 48 }}>
       <Phone tilt={-2} bg="#f4f4f4">
@@ -82,17 +83,17 @@ export function DeliWebBefore() {
           </div>
         </div>
       </Phone>
-      <div style={{ width: 300, ...mono, color: "#a8afbb", fontSize: 13, lineHeight: 1.7 }}>
-        <p style={{ color: "#f4f5f7", fontSize: 12, letterSpacing: ".08em" }}>THE USUAL PROBLEMS</p>
-        <ol style={{ marginTop: 14, paddingLeft: 18, listStyle: "decimal" }}>
-          <li>Tiny text built for a desktop monitor</li>
-          <li>Menu hidden in a heavy PDF</li>
-          <li>No way to order from the phone</li>
-          <li>Hours: &ldquo;please call&rdquo;</li>
-          <li>The shop&apos;s character is nowhere</li>
-        </ol>
-        <p style={{ marginTop: 18, fontSize: 11, color: "#6f7683" }}>Generic illustration. Not any real business&apos;s website.</p>
-      </div>
+      {notes && (
+        <div style={{ width: 300, ...mono, color: "#a8afbb", fontSize: 13, lineHeight: 1.7 }}>
+          <p style={{ color: "#f4f5f7", fontSize: 12, letterSpacing: ".08em" }}>{notes.title}</p>
+          <ol style={{ marginTop: 14, paddingLeft: 18, listStyle: "decimal" }}>
+            {notes.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+          <p style={{ marginTop: 18, fontSize: 11, color: "#6f7683" }}>{notes.disclaimer}</p>
+        </div>
+      )}
     </div>
   );
 }

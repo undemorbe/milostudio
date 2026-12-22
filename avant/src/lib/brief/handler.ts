@@ -1,7 +1,7 @@
 import { formatBriefMessage } from "@/lib/brief/format";
 import type { NotifierResolution } from "@/lib/brief/notifier";
 import { createRateLimiter, type RateLimiter } from "@/lib/rate-limit/memory";
-import { briefSchema, fieldErrors } from "@/lib/validation/brief";
+import { briefSchema, fieldErrors, fieldProblems } from "@/lib/validation/brief";
 
 const MAX_BODY_BYTES = 8 * 1024;
 
@@ -29,7 +29,9 @@ export function createBriefHandler(
     }
 
     const parsed = briefSchema.safeParse(body);
-    if (!parsed.success) return json({ error: "validation", fields: fieldErrors(parsed.error) }, 422);
+    if (!parsed.success) {
+      return json({ error: "validation", fields: fieldErrors(parsed.error), problems: fieldProblems(parsed.error) }, 422);
+    }
 
     // Honeypot filled: answer like a success so bots don't adapt, but send nothing.
     if (parsed.data.company) return json({ ok: true }, 202);

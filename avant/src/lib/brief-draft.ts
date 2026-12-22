@@ -1,4 +1,6 @@
-import { LIMITS, SERVICE_OPTIONS, serviceLabel, type ServiceOptionId } from "@/lib/validation/brief";
+import { enUi } from "@/i18n/locales/en";
+import type { Ui } from "@/i18n/types";
+import { LIMITS, SERVICE_OPTIONS, type ServiceOptionId } from "@/lib/validation/brief";
 
 /** What the brief form holds while it is being filled in. */
 export type BriefValues = {
@@ -68,42 +70,27 @@ export function openingValues(draft: BriefValues | null, link: { service?: Servi
 }
 
 /** The brief as a message, for when the form can't deliver it. */
-export function briefAsText(values: BriefValues): string {
+export function briefAsText(values: BriefValues, { message, services }: Pick<Ui["form"], "message" | "services"> = enUi.form): string {
   const lines: [string, string][] = [
-    ["Business", values.businessName],
-    ["Needs", values.services.map(serviceLabel).join(", ")],
-    ["Site or Instagram", values.websiteOrInstagram],
-    ["Contact", values.contact],
-    ["Notes", values.notes],
-    ["Open to being featured in the series", values.featureInSeries ? "yes" : ""],
+    [message.business, values.businessName],
+    [message.needs, values.services.map((id) => services[id]).join(", ")],
+    [message.site, values.websiteOrInstagram],
+    [message.contact, values.contact],
+    [message.notes, values.notes],
+    [message.series, values.featureInSeries ? message.yes : ""],
   ];
   const answered = lines.filter(([, value]) => value.trim() !== "").map(([label, value]) => `${label}: ${value.trim()}`);
-  return ["Project brief for Milo Visual Lab", ...answered].join("\n");
+  return [message.title, ...answered].join("\n");
 }
-
-type SiteField = { label: string; placeholder: string };
-
-const SITE_FIELD: Record<ServiceOptionId, SiteField> = {
-  redesign: { label: "Your current site", placeholder: "yoursite.com" },
-  build: { label: "Instagram, map listing or domain", placeholder: "@yourbrand, or leave empty" },
-  app: { label: "Store link, site or Instagram", placeholder: "App Store or Google Play link, or leave empty" },
-  unsure: { label: "Current site or Instagram", placeholder: "yoursite.com, @yourbrand, or leave empty" },
-};
 
 /** The link we ask for depends on what the project starts from. */
-export function siteField(service: ServiceOptionId | undefined): SiteField {
-  return SITE_FIELD[service ?? "unsure"];
+export function siteField(service: ServiceOptionId | undefined, fields: Ui["form"]["site"] = enUi.form.site): Ui["form"]["site"]["unsure"] {
+  return fields[service ?? "unsure"];
 }
 
-const FAILURES: Record<string, string> = {
-  "not-configured": "The brief inbox isn't connected yet, so nothing was sent. Your answers are safe here: copy them or come back later.",
-  "delivery-failed": "We couldn't deliver your brief just now. Nothing was lost on your side: try again in a moment.",
-  "rate-limited": "That's a few briefs in a row. Wait a few minutes and try again.",
-  "payload-too-large": "That's a bit long. Trim the notes and try again.",
-};
-
 /** On static hosting there is no API at all, which reads as 404 or 405: the same news as an unconfigured inbox. */
-export function briefFailure(status: number, error: string | undefined): string {
-  if (status === 404 || status === 405) return FAILURES["not-configured"];
-  return FAILURES[error ?? ""] ?? "Something went wrong and your brief was not sent. Please try again.";
+export function briefFailure(status: number, error: string | undefined, failures: Ui["form"]["failures"] = enUi.form.failures): string {
+  if (status === 404 || status === 405) return failures["not-configured"];
+  const known: Partial<Record<string, string>> = failures;
+  return known[error ?? ""] ?? failures.unknown;
 }

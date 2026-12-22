@@ -12,9 +12,12 @@ export type MockupId =
   | `peter-pan-${"before" | "after"}`
   | `library-${"before" | "after"}`;
 
+/** Milo's remarks printed beside a mockup. */
+export type VisualNotes = { title: string; items: string[]; disclaimer: string };
+
 /** A visual is either a coded mockup (registered in components/cases/mockups) or an image file. */
 export type CaseVisual =
-  | { kind: "mockup"; id: MockupId; alt: string; caption: string }
+  | { kind: "mockup"; id: MockupId; alt: string; caption: string; notes?: VisualNotes }
   | { kind: "image"; src: string; alt: string; caption: string; width: number; height: number };
 
 export type CaseCategory = {
@@ -85,6 +88,17 @@ export const cases: CaseStudy[] = [
           id: "deli-web-before",
           alt: "Illustration of a typical older small-business website on a phone: tiny text, a large photo slider, menu as a PDF link and the order button buried at the bottom.",
           caption: "Illustration: a typical older deli site, not Shelsky's actual website.",
+          notes: {
+            title: "THE USUAL PROBLEMS",
+            items: [
+              "Tiny text built for a desktop monitor",
+              "Menu hidden in a heavy PDF",
+              "No way to order from the phone",
+              "Hours: “please call”",
+              "The shop's character is nowhere",
+            ],
+            disclaimer: "Generic illustration. Not any real business's website.",
+          },
         },
         after: {
           kind: "mockup",

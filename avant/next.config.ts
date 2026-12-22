@@ -10,6 +10,8 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Each language tree has its own root layout, so no layout is left for a shared 404: app/global-not-found.tsx stands alone.
+  experimental: { globalNotFound: true },
   // The fork has no node_modules of its own: packages resolve from the main project one level up.
   turbopack: { root: path.join(__dirname, "..") },
   ...(basePath && { basePath }),

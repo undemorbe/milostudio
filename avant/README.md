@@ -19,8 +19,24 @@ Real public-domain paintings hang on its walls with museum labels, each with one
 | `src/data/series.ts` | The series: name (placeholder, change it here), format, casting copy, disclosure. |
 | `src/data/cases.ts` | Episodes (one case = one episode): before/after mockups, what changed. |
 | `src/lib/validation/brief.ts` | Brief options: redesign / build / app / not sure, plus the "feature us in the series" opt-in. |
+| `src/i18n/locales/en.ts` | English interface text: menus, headings, form, errors, page titles. |
+| `src/i18n/locales/{ru,uk,fr,de,it}.ts` | The translations: the interface and everything from the files above. |
 
 Business promises written into the copy that the owner should confirm: fixed price and scope in writing before work starts; the client owns code, files, domain and accounts; CMS editing by the client; work with businesses outside NYC; native (Swift, Kotlin) and Flutter development; testing on real, older phones; releasing apps under the client's own store accounts.
+
+## Languages
+
+English keeps the plain addresses; Russian, Ukrainian, French, German and Italian live under `/ru`, `/uk`, `/fr`, `/de` and `/it`.
+
+- **First visit:** an English page checks the browser's language list and opens the matching version (`src/i18n/detect-script.ts`). It runs in the browser because the pages are static files. Other languages see English.
+- **The visitor's pick wins:** a choice in the header or footer is remembered and beats the system language. A shared `/ru` link always opens in Russian.
+- **Search engines** get `hreflang` links on every page and in the sitemap.
+
+When you change English copy, change it in all five translation files too. TypeScript catches a missing key, `tests/unit/i18n.test.ts` checks structure and typography, and nothing catches a translation that has gone out of date.
+
+To add a language, extend `src/i18n/config.ts`, add a file in `src/i18n/locales/` and register it in `src/i18n/site.ts`.
+
+Not translated: brand names, the interface drawn inside the mockups, the share image, and the Telegram message with a brief.
 
 ## Redesign examples
 
@@ -29,9 +45,9 @@ Four unsolicited concepts for real brands: Arngren.net and Kalustyan's (websites
 - Every page says that the brand did not commission or approve the concept, and what in it is sample content.
 - Observations are facts seen at the linked source on the stated date. Check them again before you promote a page; sites change.
 - "Before" is a schematic drawn in code. No logos, photos or screenshots of the brands are used.
-- If a brand objects, delete its entry in `src/data/examples.ts`: its page, card and links go with it.
+- If a brand objects, delete its entry in `src/data/examples.ts` and its text in each `src/i18n/locales` file: its page, card and links go with it.
 
-An example is an entry in `src/data/examples.ts` plus two mockups in `src/components/case/mockups/` (each drawn wide, 1200×893, and compact, 400×500) registered in `components/case/CaseVisual.tsx`.
+An example is an entry in `src/data/examples.ts`, its text in each translation, and two mockups in `src/components/case/mockups/` (each drawn wide, 1200×893, and compact, 400×500) registered in `components/case/CaseVisual.tsx`.
 
 ## Run it
 

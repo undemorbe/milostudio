@@ -1,22 +1,28 @@
 import Link from "next/link";
-import { artworks } from "@/data/art";
 import { siteConfig } from "@/data/site-config";
+import { localePath } from "@/i18n/config";
+import type { Site } from "@/i18n/site";
+import { fill } from "@/i18n/text";
 import { commonsPageUrl } from "@/lib/wikimedia";
+import { LanguageLinks } from "./LanguageLinks";
 import s from "./Colophon.module.css";
 
-const FOOTER_LINKS = [
-  { href: "/#redesign", label: "Redesign" },
-  { href: "/#build", label: "From scratch" },
-  { href: "/#app", label: "Apps" },
-  { href: "/#work", label: "Examples" },
-  { href: "/active-jobs", label: "Episode 01" },
-  { href: "/readme", label: "Studio" },
-  { href: "/client-brief", label: "Start a project" },
-  { href: "/archive", label: "0,10", title: "Archive. Locked." },
+const footerLinks = ({ ui: { nav, common, footer }, content }: Site) => [
+  { href: "/#redesign", label: nav.redesign },
+  { href: "/#build", label: nav.build },
+  { href: "/#app", label: nav.app },
+  { href: "/#work", label: nav.work },
+  { href: "/active-jobs", label: fill(common.episode, { n: content.episode.number.replace("#", "") }) },
+  { href: "/readme", label: nav.studio },
+  { href: "/client-brief", label: nav.start },
+  { href: "/archive", label: "0,10", title: footer.archiveHint },
 ];
 
 /** Footer as a catalogue colophon: who made it, where to find us, and where every picture came from. */
-export function Colophon() {
+export function Colophon({ site }: { site: Site }) {
+  const { locale, ui, content } = site;
+  const { footer, nav } = ui;
+  const socials = siteConfig.socials.map((so) => (so.id === "email" ? { ...so, label: footer.email } : so));
   return (
     <footer className={s.foot}>
       <div className={s.top}>
@@ -28,13 +34,13 @@ export function Colophon() {
           Lab
         </p>
         <div className={s.facts}>
-          <p className="label">{siteConfig.location}</p>
+          <p className="label">{footer.location}</p>
           <p className="label">
-            <span className={s.dot} aria-hidden /> {siteConfig.availability}
+            <span className={s.dot} aria-hidden /> {footer.availability}
           </p>
-          <nav aria-label="Social and contact" className={s.socials}>
+          <nav aria-label={footer.social} className={s.socials}>
             <ul>
-              {siteConfig.socials.map((so) =>
+              {socials.map((so) =>
                 so.href ? (
                   <li key={so.id}>
                     <a
@@ -47,8 +53,8 @@ export function Colophon() {
                     </a>
                   </li>
                 ) : (
-                  <li key={so.id} className="label" title={`${so.label} link not configured yet (src/data/site-config.ts)`}>
-                    {so.label} <span className={s.soon}>soon</span>
+                  <li key={so.id} className="label" title={fill(footer.notConfigured, { name: so.label })}>
+                    {so.label} <span className={s.soon}>{footer.soon}</span>
                   </li>
                 ),
               )}
@@ -57,11 +63,11 @@ export function Colophon() {
         </div>
       </div>
 
-      <nav aria-label="Footer" className={s.sitemap}>
+      <nav aria-label={footer.label} className={s.sitemap}>
         <ul>
-          {FOOTER_LINKS.map((l) => (
+          {footerLinks(site).map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className="label" title={l.title}>
+              <Link href={localePath(locale, l.href)} className="label" title={l.title}>
                 {l.label}
               </Link>
             </li>
@@ -69,18 +75,22 @@ export function Colophon() {
         </ul>
       </nav>
 
+      <nav aria-label={nav.language} className={s.languages}>
+        <LanguageLinks locale={locale} />
+      </nav>
+
       <section aria-labelledby="credits-title" className={s.credits}>
         <h2 id="credits-title" className="label">
-          Picture credits
+          {footer.credits}
         </h2>
         <ol>
-          {artworks.map((a, i) => (
+          {content.artworks.map((a, i) => (
             <li key={a.id}>
-              <span className={s.num}>Fig. {i + 1}</span>
+              <span className={s.num}>{fill(footer.figure, { n: i + 1 })}</span>
               <span>
                 {a.artist}, <i className="caption">{a.title}</i>, {a.date}. {a.collection}.{" "}
                 <a href={commonsPageUrl(a.file)} target="_blank" rel="noopener noreferrer">
-                  Public domain, via Wikimedia Commons
+                  {footer.commons}
                 </a>
               </span>
             </li>
@@ -88,7 +98,7 @@ export function Colophon() {
         </ol>
       </section>
 
-      <p className={`${s.fine} label`}>Concepts are independent and unaffiliated unless stated. No museum endorses this site.</p>
+      <p className={`${s.fine} label`}>{footer.fine}</p>
     </footer>
   );
 }

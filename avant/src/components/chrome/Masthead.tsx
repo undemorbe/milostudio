@@ -3,10 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { localePath, splitLocale, type Locale } from "@/i18n/config";
+import type { Ui } from "@/i18n/types";
 import { activeSection } from "@/lib/scroll-spy";
+import { LanguageSelect } from "./LanguageSelect";
 import s from "./Masthead.module.css";
 
 type NavLink = {
+  /** English address; the link itself goes to the page's language. */
   href: string;
   label: string;
   /** Label on narrow screens; null hides the link there (the home page sections are one scroll away). */
@@ -16,17 +20,17 @@ type NavLink = {
   cta?: boolean;
 };
 
-const LINKS: NavLink[] = [
-  { href: "/#redesign", label: "Redesign", short: null },
-  { href: "/#build", label: "From scratch", short: null },
-  { href: "/#app", label: "Apps", short: null },
-  { href: "/#work", label: "Examples", short: "Work", match: "/work/" },
-  { href: "/#series", label: "The series", short: "Series", match: "/active-jobs" },
-  { href: "/readme", label: "Studio", short: "Studio" },
-  { href: "/client-brief", label: "Start a project", short: "Start", cta: true },
+const navLinks = (nav: Ui["nav"]): NavLink[] => [
+  { href: "/#redesign", label: nav.redesign, short: null },
+  { href: "/#build", label: nav.build, short: null },
+  { href: "/#app", label: nav.app, short: null },
+  { href: "/#work", label: nav.work, short: nav.workShort, match: "/work/" },
+  { href: "/#series", label: nav.series, short: nav.seriesShort, match: "/active-jobs" },
+  { href: "/readme", label: nav.studio, short: nav.studioShort },
+  { href: "/client-brief", label: nav.start, short: nav.startShort, cta: true },
 ];
 
-const SECTION_IDS = LINKS.filter((l) => l.href.startsWith("/#")).map((l) => l.href.slice(2));
+const SECTION_IDS = ["redesign", "build", "app", "work", "series"];
 
 function isHere(pathname: string, { href, match }: NavLink): boolean {
   return pathname === href || pathname === match || (match?.endsWith("/") === true && pathname.startsWith(match));
@@ -59,8 +63,8 @@ function useCurrentSection(enabled: boolean): string | null {
 }
 
 /** Inverts whatever it floats over (mix-blend-mode: difference), so it never needs its own background. */
-export function Masthead() {
-  const pathname = usePathname();
+export function Masthead({ locale, nav }: { locale: Locale; nav: Ui["nav"] }) {
+  const { path: pathname } = splitLocale(usePathname());
   const section = useCurrentSection(pathname === "/");
   const currentFor = (l: NavLink) => {
     if (isHere(pathname, l)) return "page";
@@ -68,15 +72,15 @@ export function Masthead() {
   };
   return (
     <header className={s.bar}>
-      <Link href="/" className={`${s.mark} display`} aria-current={pathname === "/" ? "page" : undefined}>
+      <Link href={localePath(locale, "/")} className={`${s.mark} display`} aria-current={pathname === "/" ? "page" : undefined}>
         Milo Visual Lab
       </Link>
-      <nav aria-label="Main">
+      <nav aria-label={nav.main}>
         <ul className={s.links}>
-          {LINKS.map((l) => (
+          {navLinks(nav).map((l) => (
             <li key={l.href} className={l.short === null ? s.wideOnly : undefined}>
               <Link
-                href={l.href}
+                href={localePath(locale, l.href)}
                 className={`${s.link} ${l.cta ? s.cta : ""} label`}
                 aria-current={currentFor(l)}
               >
@@ -89,6 +93,9 @@ export function Masthead() {
               </Link>
             </li>
           ))}
+          <li>
+            <LanguageSelect locale={locale} label={nav.language} />
+          </li>
         </ul>
       </nav>
     </header>

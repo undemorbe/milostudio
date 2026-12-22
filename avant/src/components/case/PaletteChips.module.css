@@ -41,6 +41,8 @@
   font-size: 13px;
   line-height: 1.2;
   font-weight: 600;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .chipHex {

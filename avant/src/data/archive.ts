@@ -4,11 +4,8 @@
  * Later episodes can set a real puzzle answer here.
  */
 export const archiveConfig = {
-  title: "RESTRICTED // 00_ARCHIVE",
   codeLength: 4,
   unlockCode: null as string | null,
-  deniedMessage: "ACCESS DENIED // 00. TRY LOOKING CLOSER.",
-  unlockedMessage: "ACCESS GRANTED. Episode files coming soon.",
 } as const;
 
 export function checkArchiveCode(code: string): boolean {

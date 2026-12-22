@@ -2,10 +2,11 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import type { CaseCategory } from "@/data/cases";
+import type { Ui } from "@/i18n/types";
 import s from "./CaseTabs.module.css";
 import { Diptych } from "./Diptych";
 
-export function CaseTabs({ categories }: { categories: CaseCategory[] }) {
+export function CaseTabs({ categories, copy }: { categories: CaseCategory[]; copy: Ui["compare"] }) {
   const [active, setActive] = useState(0);
   const base = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -27,15 +28,15 @@ export function CaseTabs({ categories }: { categories: CaseCategory[] }) {
   if (categories.length === 1) {
     return (
       <div className={s.panel}>
-        <Diptych category={cat} />
-        <Changes list={cat.changes} />
+        <Diptych category={cat} copy={copy} />
+        <Changes title={copy.changed} list={cat.changes} />
       </div>
     );
   }
 
   return (
     <div>
-      <div role="tablist" aria-label="Concept deliverables" className={s.tabs} onKeyDown={onKey}>
+      <div role="tablist" aria-label={copy.deliverables} className={s.tabs} onKeyDown={onKey}>
         {categories.map((c, i) => (
           <button
             key={c.id}
@@ -55,17 +56,17 @@ export function CaseTabs({ categories }: { categories: CaseCategory[] }) {
         ))}
       </div>
       <div role="tabpanel" id={`${base}-panel-${cat.id}`} aria-labelledby={`${base}-tab-${cat.id}`} className={s.panel}>
-        <Diptych key={cat.id} category={cat} />
-        <Changes list={cat.changes} />
+        <Diptych key={cat.id} category={cat} copy={copy} />
+        <Changes title={copy.changed} list={cat.changes} />
       </div>
     </div>
   );
 }
 
-function Changes({ list }: { list: string[] }) {
+function Changes({ title, list }: { title: string; list: string[] }) {
   return (
     <div className={s.changes}>
-      <h3 className="label">What changed</h3>
+      <h3 className="label">{title}</h3>
       <ol>
         {list.map((ch) => (
           <li key={ch}>{ch}</li>

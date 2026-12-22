@@ -104,7 +104,8 @@
   }
 }
 
-.sitemap ul {
+.sitemap ul,
+.languages ul {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 28px;
@@ -112,11 +113,14 @@
   border-top: 1px solid rgb(238 231 215 / 0.2);
 }
 
-.sitemap a {
+.sitemap a,
+.languages a {
   text-decoration: none;
 }
 
-.sitemap a:hover {
+.sitemap a:hover,
+.languages a:hover,
+.languages a[aria-current] {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
