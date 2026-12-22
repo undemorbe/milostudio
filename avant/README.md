@@ -69,7 +69,7 @@ In the Cloudflare dashboard, create a Worker from the GitHub repository and set:
 
 | Setting | Value |
 | --- | --- |
-| Project name | `milostudio` (must match `name` in `wrangler.jsonc`) |
+| Project name | `milo` (must match `name` in `wrangler.jsonc`) |
 | Root directory | the repo root |
 | Build command | `./scripts/build-cloudflare.sh` |
 | Deploy command | `npx wrangler@4 deploy` |

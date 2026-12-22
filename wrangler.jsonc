@@ -2,7 +2,7 @@
   // Cloudflare: avant/ as static files on the domain, plus a small Worker for /api/brief.
   // How to set it up: see "Deploy to Cloudflare" in avant/README.md.
   "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
-  "name": "milostudio",
+  "name": "milo",
   "main": "avant/worker/index.ts",
   "compatibility_date": "2026-12-01",
   // Files are served without running the Worker. Every address without a file goes to it: /api/*,
