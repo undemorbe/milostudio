@@ -17,7 +17,7 @@ Real public-domain paintings hang on its walls with museum labels, each with one
 | `src/data/offer.ts` | The three products, capabilities, process, FAQ. Prices and durations are deliberately absent. |
 | `src/data/examples.ts` | Redesign examples at `/work/<slug>`: what we saw and where, what changed, decisions, how we'd build it. |
 | `src/data/series.ts` | The series: name (placeholder, change it here), format, casting copy, disclosure. |
-| `src/data/cases.ts` | Episodes (one case = one episode): before/after mockups, what changed, vote. |
+| `src/data/cases.ts` | Episodes (one case = one episode): before/after mockups, what changed. |
 | `src/lib/validation/brief.ts` | Brief options: redesign / build / app / not sure, plus the "feature us in the series" opt-in. |
 
 Business promises written into the copy that the owner should confirm: fixed price and scope in writing before work starts; the client owns code, files, domain and accounts; CMS editing by the client; work with businesses outside NYC; native (Swift, Kotlin) and Flutter development; testing on real, older phones; releasing apps under the client's own store accounts.
@@ -56,7 +56,7 @@ API routes are copied from the main site and read the same variables. Next.js lo
 
 | Variable | Used by |
 | --- | --- |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | `/api/brief` sends the brief to Telegram. Without them, dev mode logs the brief instead. |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | `/api/brief` sends the brief to Telegram, each in its own topic. Without them, dev mode logs the brief instead. |
 | `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | `/api/vote` storage. In dev, votes fall back to a local file in `avant/.data/`. |
 | `MILO_ALLOW_FILE_VOTES` | Set to `1` to allow the file vote store in production builds. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs and metadata. |
@@ -79,7 +79,9 @@ Then, under the Worker's own Settings > Variables and Secrets (not the build var
 
 After changing the domain, update `NEXT_PUBLIC_SITE_URL` and rebuild: canonical links, the sitemap and share images contain it.
 
-Voting isn't available there yet: `/api/vote` answers 404 and the ballot says it isn't switched on.
+The chat is a supergroup with Topics turned on, and the bot is an admin with the "Manage topics" right: each brief opens a topic named after the business. Without that right the brief still arrives, in the main chat.
+
+Voting is off the site for now. The code stays (`components/case/Ballot`, `/api/vote`, `lib/votes`), but no page uses it; to bring it back, connect the storage, serve `/api/vote` from the Worker and put `<Ballot>` on the episode page.
 
 To try it locally, from the repo root:
 
@@ -159,6 +161,6 @@ Rendering resumes where it stopped: frames that exist are skipped. Delete a scen
 - **Micro 3D, no libraries:** offer visuals lean toward the cursor with a moving glare and layered depth (`components/motion/Tilt`); episodes flip in 3D from before to after (`components/series/EpisodeFlip`, turns once by itself on first view); Lissitzky's cube as six CSS planes (`components/motion/Cube`); buttons sit on a hard shadow and press into the page; FAQ answers open with animated height (`::details-content`). Every piece is off for touch (tilt) or for `prefers-reduced-motion`.
 - **A "now showing" ribbon** for the current episode, tilted across the page and clipped so it never widens it.
 - **A brief that is hard to lose.** Answers are kept as a draft in this browser until the brief is sent (`src/lib/brief-draft.ts`); the site question adapts to the project type; if the inbox can't take the brief, it can be copied as text.
-- **Pages:** home (offer + examples + series), a page per redesign example, Episode 01 (before/after slider + vote + casting for the next episode), brief (project type + series opt-in), Studio (statement, why the avant-garde, palette), 0,10 (the archive lock inside *Black Square*, linked from the footer), 404 "Wrong block."
+- **Pages:** home (offer + examples + series), a page per redesign example, Episode 01 (before/after slider + casting for the next episode), brief (project type + series opt-in), Studio (statement, why the avant-garde, palette), 0,10 (the archive lock inside *Black Square*, linked from the footer), 404 "Wrong block."
 
 The repo root `tsconfig.json` and `eslint.config.mjs` exclude `avant/`, so the fork is type-checked and linted only by its own configs.

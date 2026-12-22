@@ -36,7 +36,7 @@ describe("brief handler", () => {
     const res = await createBriefHandler()(post(brief), resolution, "a");
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, devMock: false });
-    expect(notify).toHaveBeenCalledWith(expect.stringContaining("Business: Joe's Bagels"));
+    expect(notify).toHaveBeenCalledWith({ client: "Joe's Bagels", text: expect.stringContaining("Business: Joe's Bagels") });
   });
 
   it("rejects broken, oversized and incomplete briefs without sending", async () => {
@@ -45,6 +45,7 @@ describe("brief handler", () => {
     expect((await handle(post("{"), resolution, "a")).status).toBe(400);
     expect((await handle(post("x".repeat(9000)), resolution, "a")).status).toBe(413);
     expect((await handle(post({ ...brief, contact: "" }), resolution, "a")).status).toBe(422);
+    expect((await handle(post({ ...brief, contact: "call me" }), resolution, "a")).status).toBe(422);
     expect(notify).not.toHaveBeenCalled();
   });
 
@@ -101,6 +102,7 @@ describe("Cloudflare worker", () => {
     const env = { ASSETS: assets, TELEGRAM_BOT_TOKEN: "T", TELEGRAM_CHAT_ID: "-1001" };
     const res = await worker.fetch(post(brief, { "cf-connecting-ip": "192.0.2.1" }), env);
     expect(res.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledWith("https://api.telegram.org/botT/createForumTopic", expect.anything());
     expect(fetchMock).toHaveBeenCalledWith("https://api.telegram.org/botT/sendMessage", expect.objectContaining({ body: expect.stringContaining('"chat_id":"-1001"') }));
   });
 

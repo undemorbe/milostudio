@@ -23,8 +23,8 @@ export function resolveNotifier(env: NotifierEnv = process.env): NotifierResolut
   if (env.NODE_ENV !== "production") {
     return {
       mode: "dev-mock",
-      notify: async (text) => {
-        console.info("\n[brief:DEV-MOCK] Telegram not configured. Message that would be sent:\n" + text + "\n");
+      notify: async ({ client, text }) => {
+        console.info("\n[brief:DEV-MOCK] Telegram not configured. Message that would be sent to the topic \"" + client + "\":\n" + text + "\n");
         return { ok: true };
       },
     };

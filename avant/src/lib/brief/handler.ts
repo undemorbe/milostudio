@@ -43,7 +43,10 @@ export function createBriefHandler(
     }
 
     // Server-generated timestamp only.
-    const result = await notifier.notify(formatBriefMessage(parsed.data, new Date()));
+    const result = await notifier.notify({
+      client: parsed.data.businessName,
+      text: formatBriefMessage(parsed.data, new Date()),
+    });
     if (!result.ok) return json({ error: "delivery-failed" }, 502);
 
     return json({ ok: true, devMock: notifier.mode === "dev-mock" });

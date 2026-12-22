@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { briefSchema, LIMITS } from "@/lib/validation/brief";
+import { briefSchema, fieldErrors, LIMITS } from "@/lib/validation/brief";
 import { voteSchema } from "@/lib/validation/vote";
 
 const valid = {
@@ -54,10 +54,17 @@ describe("briefSchema", () => {
     expect(r.success).toBe(false);
   });
 
-  it("validates email only when it looks like an email", () => {
-    expect(briefSchema.safeParse({ ...valid, contact: "@joe_insta" }).success).toBe(true);
-    expect(briefSchema.safeParse({ ...valid, contact: "joe@" }).success).toBe(false);
-    expect(briefSchema.safeParse({ ...valid, contact: "joe@shop" }).success).toBe(false);
+  it("takes any contact we can actually reply to", () => {
+    const reachable = ["joe@joes.nyc", "@joe_insta", "(718) 555-0142", "+1 718 555 0142", "instagram.com/joesbagels", "https://t.me/joe", "Joe, joe@joes.nyc or 718.555.0142"];
+    for (const contact of reachable) expect(briefSchema.safeParse({ ...valid, contact }).success, contact).toBe(true);
+  });
+
+  it("rejects a contact nobody could reply to, and says what to leave instead", () => {
+    for (const contact of ["", "call me", "joe", "joe@", "joe@shop", "@", "12345", "n/a"]) {
+      const r = briefSchema.safeParse({ ...valid, contact });
+      expect(r.success, contact).toBe(false);
+      if (!r.success) expect(fieldErrors(r.error).contact, contact).toMatch(/email, phone or @handle/);
+    }
   });
 
   it("enforces max lengths", () => {

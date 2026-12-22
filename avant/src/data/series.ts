@@ -13,7 +13,7 @@ export const series = {
     { id: "pick", title: "Pick a shop", body: "A deli, a bakery, a corner store worth saving." },
     { id: "before", title: "Show the site as it is", body: "What a customer sees on a phone, honestly." },
     { id: "redesign", title: "Redesign on camera", body: "Structure, type, color, the order button." },
-    { id: "vote", title: "You vote", body: "Enough yeses and the concept gets a full build in the next episode." },
+    { id: "compare", title: "Put them side by side", body: "Flip between the old site and the new one, and judge for yourself." },
   ],
   disclosure: "Episodes are independent concepts unless we say a business is a client. No partnership or endorsement is implied.",
   casting: {

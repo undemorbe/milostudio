@@ -33,7 +33,14 @@ const requiredText = (max: number, label: string) =>
         .max(max, { error: `${label} is too long (max ${max} characters).` }),
     );
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Anything we can reply to, wherever it sits in the text: "Joe, joe@shop.com or 718 555 0142" is fine. */
+const REACHABLE = [
+  /[^\s@]+@[^\s@]+\.[^\s@]{2,}/, // email
+  /(^|\s)@[\w.]{2,}/, // @handle
+  /\d(?:[\s().-]*\d){6,14}/, // phone, 7 to 15 digits
+  /[\w-]+\.[a-z]{2,}\/\S/i, // profile link, e.g. instagram.com/joe
+];
+const CONTACT_HINT = "Leave an email, phone or @handle so we can reply.";
 
 export const briefSchema = z.object({
   businessName: requiredText(LIMITS.businessName, "Business name"),
@@ -49,9 +56,16 @@ export const briefSchema = z.object({
     .max(serviceIds.length)
     .transform((list) => Array.from(new Set(list)))
     .pipe(z.array(z.enum(serviceIds)).min(1, { error: "Pick at least one option." })),
-  contact: requiredText(LIMITS.contact, "Contact").refine((v) => !v.includes("@") || v.startsWith("@") || EMAIL_RE.test(v), {
-    error: "That email looks incomplete. Or leave an @handle instead.",
-  }),
+  /** Required: a brief we can't answer is lost. */
+  contact: z
+    .string({ error: CONTACT_HINT })
+    .transform(clean)
+    .pipe(
+      z
+        .string()
+        .max(LIMITS.contact, { error: `Contact is too long (max ${LIMITS.contact} characters).` })
+        .refine((v) => REACHABLE.some((re) => re.test(v)), { error: CONTACT_HINT }),
+    ),
   notes: z
     .string()
     .optional()

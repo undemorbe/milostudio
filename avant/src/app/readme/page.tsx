@@ -54,7 +54,7 @@ export default function StatementPage() {
             {socialsLive.length === 0 && <span className={s.soon}> Links coming soon.</span>}
           </li>
           <li>
-            Flip and vote on the latest concept in <Link href="/active-jobs">Episode 01</Link>.
+            Flip the latest concept in <Link href="/active-jobs">Episode 01</Link>.
           </li>
           <li>
             See <Link href="/#work">four real brands</Link> we redrew without being asked.

@@ -238,7 +238,7 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
         />
       </Field>
 
-      <Field n={4} id="contact" label="Email or best contact" error={errors.contact}>
+      <Field n={4} id="contact" label="How do we reach you?" required error={errors.contact}>
         <input
           id="contact"
           data-field="contact"
@@ -246,9 +246,10 @@ export function CommissionForm({ initialService, initialSeries = false, keepDraf
           autoComplete="email"
           autoCapitalize="none"
           maxLength={LIMITS.contact}
-          placeholder="you@business.com or Instagram handle"
+          placeholder="Email, phone or @handle"
           value={values.contact}
           onChange={(e) => set("contact", e.target.value)}
+          aria-required
           aria-invalid={!!errors.contact}
           aria-describedby={errors.contact ? "contact-error" : undefined}
           className={s.input}
@@ -318,11 +319,12 @@ function CopyBrief({ text }: { text: string }) {
   );
 }
 
-function Field({ n, id, label, optional, error, children }: { n: number; id: string; label: string; optional?: boolean; error?: string; children: ReactNode }) {
+function Field({ n, id, label, optional, required, error, children }: { n: number; id: string; label: string; optional?: boolean; required?: boolean; error?: string; children: ReactNode }) {
   return (
     <div className={s.field}>
       <label htmlFor={id} className={s.legend}>
         <span className={`${s.num} display`}>{n}</span> {label} {optional && <span className={s.hint}>optional</span>}
+        {required && <span className={s.hint}>required</span>}
       </label>
       {children}
       {error && (

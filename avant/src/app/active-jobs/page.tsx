@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Ballot } from "@/components/case/Ballot";
 import { CaseTabs } from "@/components/case/CaseTabs";
 import { Decisions } from "@/components/case/Decisions";
 import { PaletteChips } from "@/components/case/PaletteChips";
@@ -53,8 +52,6 @@ export default function ExhibitPage() {
         </section>
 
         <div className={s.side}>
-          <Ballot study={study} />
-
           <PaletteChips id="palette-title" palette={study.palette} />
         </div>
       </div>

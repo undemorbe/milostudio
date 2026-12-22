@@ -138,7 +138,7 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* IV. The show: every episode is a redesign you can watch, flip and vote on */}
+      {/* IV. The show: every episode is a redesign you can watch and flip */}
       <section id="series" className={s.series} aria-labelledby="series-title">
         <header className={s.seriesHead}>
           <p className="label">The series</p>
@@ -181,9 +181,6 @@ export default function HomePage() {
             <div className={s.actions}>
               <Link href="/active-jobs" className="btn" data-tone="red">
                 Open the episode
-              </Link>
-              <Link href="/active-jobs#vote" className="btn" data-tone="line">
-                Vote on it
               </Link>
             </div>
             <WatchLinks className={s.watch} />
