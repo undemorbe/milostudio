@@ -5,7 +5,17 @@ export const it: Translation = {
   ui: {
     skip: "Vai al contenuto",
     meta: {
-      title: "Milo Visual Lab — Siti web e app, da rifare o da creare da zero",
+      title: "Restyling e creazione di siti web, sviluppo app — Milo Visual Lab",
+      keywords: [
+        "restyling sito web",
+        "creazione siti web",
+        "realizzazione sito da zero",
+        "studio di web design",
+        "sito web per piccole imprese",
+        "sviluppo app mobile",
+        "sviluppo app Flutter",
+        "design di app",
+      ],
       shareTitle: "Milo Visual Lab — Siti web e app, Brooklyn",
       description:
         "Uno studio di Brooklyn. Rifacciamo siti web, ne costruiamo di nuovi da zero e sviluppiamo app in Swift, Kotlin e Flutter. Guarda come abbiamo ridisegnato quattro marchi famosi.",
@@ -119,7 +129,7 @@ export const it: Translation = {
       closerBody: "Due minuti per il brief. Ricevi qualche domanda, poi un preventivo a prezzo fisso. Ti va di finire in video? Spunta la casella della serie.",
     },
     episode: {
-      metaTitle: "Episodio {n}: {business}",
+      metaTitle: "{business}: redesign del sito, episodio {n}",
       nextTitle: "La prossima potrebbe essere la tua attività.",
       skipCamera: "Senza telecamera: inizia un progetto",
     },
@@ -129,7 +139,7 @@ export const it: Translation = {
         website: "Esempio di redesign · sito web · concept indipendente",
         app: "Esempio di redesign · app · concept indipendente",
       },
-      metaTitle: "{business}: un concept di redesign",
+      metaTitle: { website: "{business}: concept di redesign del sito", app: "{business}: concept di redesign dell'app" },
       metaDescription: {
         website: "Un concept indipendente per un sito web. {summary}",
         app: "Un concept indipendente per un'app. {summary}",
@@ -152,7 +162,7 @@ export const it: Translation = {
       next: "Avanti: {business}",
     },
     brief: {
-      metaTitle: "Inizia un progetto",
+      metaTitle: "Richiedi un preventivo per sito o app",
       metaDescription: "Un redesign, un sito nuovo da zero o un'app. Due minuti per il brief, poi qualche domanda e un preventivo a prezzo fisso.",
       label: "Inizia un progetto · circa due minuti",
       title: ["Facciamo", "qualcosa di bello."],
@@ -232,7 +242,7 @@ export const it: Translation = {
       },
     },
     studio: {
-      metaTitle: "Lo studio",
+      metaTitle: "Studio di web design a Brooklyn",
       metaDescription:
         "Milo Visual Lab è un piccolo studio di Brooklyn. Rifacciamo siti web, ne costruiamo di nuovi da zero, creiamo app e filmiamo i redesign come una serie.",
       portraitTitle: "Realismo pittorico di un ragazzo con la tracolla",

@@ -3,24 +3,29 @@ import Link from "next/link";
 import { CaseTabs } from "@/components/case/CaseTabs";
 import { Decisions } from "@/components/case/Decisions";
 import { PaletteChips } from "@/components/case/PaletteChips";
+import { JsonLd } from "@/components/JsonLd";
 import { WatchLinks } from "@/components/series/WatchLinks";
 import type { CaseStudy } from "@/data/cases";
 import { seriesBriefHref } from "@/data/series";
 import { localePath } from "@/i18n/config";
 import type { Site } from "@/i18n/site";
 import { fill } from "@/i18n/text";
-import { pageAlternates, sharePreview } from "@/lib/seo";
+import { pageAlternates, pageJsonLd, sharePreview } from "@/lib/seo";
 import s from "./exhibit.module.css";
 
 const PATH = "/active-jobs";
 
 const numberOf = (study: CaseStudy) => study.number.replace("#", "");
 
+function titleOf({ ui, content: { episode } }: Site): string {
+  return fill(ui.episode.metaTitle, { n: numberOf(episode), business: episode.business });
+}
+
 export function exhibitMetadata(site: Site): Metadata {
-  const { locale, ui, content } = site;
+  const { locale, content } = site;
   const { episode } = content;
   return {
-    title: fill(ui.episode.metaTitle, { n: numberOf(episode), business: episode.business }),
+    title: titleOf(site),
     description: episode.share.description,
     alternates: pageAlternates(locale, PATH),
     ...sharePreview({ ...episode.share, path: localePath(locale, PATH) }, site),
@@ -34,6 +39,7 @@ export function ExhibitPage({ site }: { site: Site }) {
   const next = String(Number(episodeNo) + 1).padStart(2, "0");
   return (
     <main id="main" className={s.page}>
+      <JsonLd json={pageJsonLd({ title: titleOf(site), path: PATH }, site)} />
       <header className={s.head}>
         <div className={s.headText}>
           <p className="label">

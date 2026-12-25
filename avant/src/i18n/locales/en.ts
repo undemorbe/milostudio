@@ -8,7 +8,17 @@ import { siteConfig } from "@/data/site-config";
 export const enUi = {
   skip: "Skip to content",
   meta: {
-    title: "Milo Visual Lab — Websites and apps, redesigned or from scratch",
+    title: "Website redesign and app development in Brooklyn — Milo Visual Lab",
+    keywords: [
+      "website redesign",
+      "web design studio",
+      "website from scratch",
+      "small business website",
+      "mobile app development",
+      "app design",
+      "Flutter app development",
+      "web design Brooklyn",
+    ],
     shareTitle: siteConfig.seo.title as string,
     description: siteConfig.seo.description as string,
     /** Describes src/app/opengraph-image.jpg, whose words are English in every language. */
@@ -121,14 +131,14 @@ export const enUi = {
     closerBody: "Two minutes on the brief. You get questions back, then a fixed quote. Want it on camera? Tick the series box.",
   },
   episode: {
-    metaTitle: "Episode {n}: {business}",
+    metaTitle: "{business}: website redesign, episode {n}",
     nextTitle: "Your business could be next.",
     skipCamera: "Skip the camera, start a project",
   },
   work: {
     kind: { website: "website", app: "app" },
     label: { website: "Redesign example · website · independent concept", app: "Redesign example · app · independent concept" },
-    metaTitle: "{business}: a redesign concept",
+    metaTitle: { website: "{business}: website redesign concept", app: "{business}: app redesign concept" },
     metaDescription: { website: "An independent website concept. {summary}", app: "An independent app concept. {summary}" },
     disclosure: {
       website:
@@ -148,7 +158,7 @@ export const enUi = {
     next: "Next: {business}",
   },
   brief: {
-    metaTitle: "Start a project",
+    metaTitle: "Request a website or app quote",
     metaDescription: "A redesign, a new site from scratch or an app. Two minutes on the brief, then questions and a fixed quote.",
     label: "Start a project · about two minutes",
     title: ["Let's make", "something good."],
@@ -226,7 +236,7 @@ export const enUi = {
     },
   },
   studio: {
-    metaTitle: "Studio",
+    metaTitle: "Web design studio in Brooklyn",
     metaDescription:
       "Milo Visual Lab is a small studio in Brooklyn. We redesign websites, build new ones from scratch, make apps and film the redesigns as a series.",
     portraitTitle: "Painterly Realism of a Boy with a Crossbody Bag",

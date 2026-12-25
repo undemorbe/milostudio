@@ -5,7 +5,17 @@ export const de: Translation = {
   ui: {
     skip: "Zum Inhalt springen",
     meta: {
-      title: "Milo Visual Lab — Websites und Apps: Redesign oder ganz neu",
+      title: "Webdesign, Website-Redesign und App-Entwicklung — Milo Visual Lab",
+      keywords: [
+        "Website-Redesign",
+        "Website erstellen lassen",
+        "Webdesign-Studio",
+        "Website für kleine Unternehmen",
+        "App-Entwicklung",
+        "App-Design",
+        "Flutter-App entwickeln lassen",
+        "Webdesign Angebot",
+      ],
       shareTitle: "Milo Visual Lab — Websites und Apps, Brooklyn",
       description:
         "Ein Studio in Brooklyn. Wir gestalten Websites neu, bauen neue von Grund auf und entwickeln Apps in Swift, Kotlin und Flutter. Sehen Sie, wie wir vier bekannte Marken neu gezeichnet haben.",
@@ -119,7 +129,7 @@ export const de: Translation = {
       closerBody: "Zwei Minuten für das Briefing. Sie bekommen Rückfragen, dann ein Festpreisangebot. Lust auf die Kamera? Setzen Sie das Häkchen bei der Serie.",
     },
     episode: {
-      metaTitle: "Folge {n}: {business}",
+      metaTitle: "{business}: Website-Redesign, Folge {n}",
       nextTitle: "Ihr Geschäft könnte das nächste sein.",
       skipCamera: "Ohne Kamera: Projekt starten",
     },
@@ -129,7 +139,7 @@ export const de: Translation = {
         website: "Redesign-Beispiel · Website · unabhängiges Konzept",
         app: "Redesign-Beispiel · App · unabhängiges Konzept",
       },
-      metaTitle: "{business}: ein Redesign-Konzept",
+      metaTitle: { website: "{business}: Konzept für ein Website-Redesign", app: "{business}: Konzept für ein App-Redesign" },
       metaDescription: {
         website: "Ein unabhängiges Website-Konzept. {summary}",
         app: "Ein unabhängiges App-Konzept. {summary}",
@@ -152,7 +162,7 @@ export const de: Translation = {
       next: "Weiter: {business}",
     },
     brief: {
-      metaTitle: "Projekt starten",
+      metaTitle: "Angebot für Website oder App anfragen",
       metaDescription: "Ein Redesign, eine neue Website von Grund auf oder eine App. Zwei Minuten für das Briefing, dann Rückfragen und ein Festpreisangebot.",
       label: "Projekt starten · etwa zwei Minuten",
       title: ["Machen wir", "etwas Gutes."],
@@ -232,7 +242,7 @@ export const de: Translation = {
       },
     },
     studio: {
-      metaTitle: "Das Studio",
+      metaTitle: "Webdesign-Studio in Brooklyn",
       metaDescription:
         "Milo Visual Lab ist ein kleines Studio in Brooklyn. Wir gestalten Websites neu, bauen neue von Grund auf, entwickeln Apps und filmen die Redesigns als Serie.",
       portraitTitle: "Malerischer Realismus eines Jungen mit Umhängetasche",

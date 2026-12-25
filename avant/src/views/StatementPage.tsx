@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
 import { Painting } from "@/components/art/Painting";
 import { WallLabel } from "@/components/art/WallLabel";
+import { JsonLd } from "@/components/JsonLd";
 import { LinkedLine } from "@/components/LinkedLine";
 import { siteConfig } from "@/data/site-config";
 import { localePath } from "@/i18n/config";
 import { artworkOf, type Site } from "@/i18n/site";
 import { fill } from "@/i18n/text";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, pageJsonLd, sharePreview } from "@/lib/seo";
 import s from "./statement.module.css";
 
-export function statementMetadata({ locale, ui }: Site): Metadata {
+const PATH = "/readme";
+
+export function statementMetadata(site: Site): Metadata {
+  const { locale, ui } = site;
+  const { metaTitle: title, metaDescription: description } = ui.studio;
   return {
-    title: ui.studio.metaTitle,
-    description: ui.studio.metaDescription,
-    alternates: pageAlternates(locale, "/readme"),
+    title,
+    description,
+    alternates: pageAlternates(locale, PATH),
+    ...sharePreview({ title, description, path: localePath(locale, PATH) }, site),
   };
 }
 
@@ -25,6 +31,7 @@ export function StatementPage({ site }: { site: Site }) {
 
   return (
     <main id="main" className={s.page}>
+      <JsonLd json={pageJsonLd({ title: site.ui.studio.metaTitle, path: PATH }, site)} />
       <div className={s.portrait}>
         <figure>
           <Painting art={boy} sizes="(min-width: 1024px) 30vw, 80vw" eager />

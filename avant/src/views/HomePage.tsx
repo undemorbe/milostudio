@@ -4,6 +4,7 @@ import { Painting } from "@/components/art/Painting";
 import { RedesignCanvas } from "@/components/art/RedesignCanvas";
 import { Seal } from "@/components/art/Seal";
 import { WallLabel } from "@/components/art/WallLabel";
+import { JsonLd } from "@/components/JsonLd";
 import { LinkedLine } from "@/components/LinkedLine";
 import { CaseVisualView } from "@/components/case/CaseVisual";
 import { ExampleCard } from "@/components/case/ExampleCard";
@@ -22,7 +23,7 @@ import { seriesBriefHref } from "@/data/series";
 import { localePath } from "@/i18n/config";
 import { artworkOf, type Site } from "@/i18n/site";
 import { fill } from "@/i18n/text";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, websiteJsonLd } from "@/lib/seo";
 import s from "./home.module.css";
 
 export function homeMetadata({ locale }: Site): Metadata {
@@ -43,6 +44,7 @@ export function HomePage({ site }: { site: Site }) {
 
   return (
     <main id="main">
+      <JsonLd json={websiteJsonLd(site)} />
       {/* I. The offer, in one line, over a Brooklyn Bridge that builds itself */}
       <section className={s.hero} aria-labelledby="hero-title">
         <div className={s.heroText}>

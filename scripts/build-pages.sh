@@ -27,6 +27,8 @@ rm -rf site out avant/out
 rm -rf "${STRIP[@]}"
 
 export PAGES_EXPORT=1
+# These are public copies of the real site (the Cloudflare build), so search engines are told to skip them.
+export SITE_NOINDEX=1
 NEXT_PUBLIC_BASE_PATH="$BASE/v2" npx next build
 NEXT_PUBLIC_BASE_PATH="$BASE/v1" npm --prefix avant run build
 

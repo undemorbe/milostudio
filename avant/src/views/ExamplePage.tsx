@@ -3,17 +3,22 @@ import Link from "next/link";
 import { Decisions } from "@/components/case/Decisions";
 import { Diptych } from "@/components/case/Diptych";
 import { PaletteChips } from "@/components/case/PaletteChips";
+import { JsonLd } from "@/components/JsonLd";
 import { exampleDisclosure, exampleHref, nextExample, type Example } from "@/data/examples";
 import { localePath } from "@/i18n/config";
 import { exampleOf, offerOf, type Site } from "@/i18n/site";
 import { fill, longDate, splitLink } from "@/i18n/text";
-import { pageAlternates, sharePreview } from "@/lib/seo";
+import { exampleJsonLd, pageAlternates, pageJsonLd, sharePreview } from "@/lib/seo";
 import s from "./work.module.css";
+
+function titleOf(example: Example, { ui }: Site): string {
+  return fill(ui.work.metaTitle[example.kind], { business: example.business });
+}
 
 export function exampleMetadata(site: Site, slug: string): Metadata {
   const { locale, ui } = site;
   const example = exampleOf(site, slug);
-  const title = fill(ui.work.metaTitle, { business: example.business });
+  const title = titleOf(example, site);
   const description = fill(ui.work.metaDescription[example.kind], { summary: example.summary });
   const path = exampleHref(example);
   return {
@@ -33,6 +38,8 @@ export function ExamplePage({ site, slug }: { site: Site; slug: string }) {
 
   return (
     <main id="main" className={s.page}>
+      <JsonLd json={pageJsonLd({ title: titleOf(example, site), path: exampleHref(example) }, site)} />
+      <JsonLd json={exampleJsonLd(example, site)} />
       <header className={s.head}>
         <div className={s.headText}>
           <p className="label">{work.label[example.kind]}</p>

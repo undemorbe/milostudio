@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
 import { Painting } from "@/components/art/Painting";
 import { WallLabel } from "@/components/art/WallLabel";
+import { JsonLd } from "@/components/JsonLd";
 import { CommissionFormFromQuery } from "@/components/forms/CommissionFormFromQuery";
+import { localePath } from "@/i18n/config";
 import { artworkOf, type Site } from "@/i18n/site";
 import { fill } from "@/i18n/text";
-import { pageAlternates } from "@/lib/seo";
+import { pageAlternates, pageJsonLd, sharePreview } from "@/lib/seo";
 import s from "./commission.module.css";
 
-export function commissionMetadata({ locale, ui }: Site): Metadata {
+const PATH = "/client-brief";
+
+export function commissionMetadata(site: Site): Metadata {
+  const { locale, ui } = site;
+  const { metaTitle: title, metaDescription: description } = ui.brief;
   return {
-    title: ui.brief.metaTitle,
-    description: ui.brief.metaDescription,
-    alternates: pageAlternates(locale, "/client-brief"),
+    title,
+    description,
+    alternates: pageAlternates(locale, PATH),
+    ...sharePreview({ title, description, path: localePath(locale, PATH) }, site),
   };
 }
 
@@ -21,6 +28,7 @@ export function CommissionPage({ site }: { site: Site }) {
 
   return (
     <main id="main" className={s.page}>
+      <JsonLd json={pageJsonLd({ title: site.ui.brief.metaTitle, path: PATH }, site)} />
       <div className={s.intro}>
         <p className="label">{brief.label}</p>
         <h1 className={s.title}>

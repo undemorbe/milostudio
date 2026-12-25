@@ -5,7 +5,17 @@ export const fr: Translation = {
   ui: {
     skip: "Aller au contenu",
     meta: {
-      title: "Milo Visual Lab — Sites et applis, refonte ou création de zéro",
+      title: "Refonte et création de sites web, applis mobiles — Milo Visual Lab",
+      keywords: [
+        "refonte de site web",
+        "création de site internet",
+        "studio de design web",
+        "site web pour petite entreprise",
+        "développement d’applications mobiles",
+        "design d’application",
+        "application Flutter",
+        "devis site web",
+      ],
       shareTitle: "Milo Visual Lab — Sites et applis, Brooklyn",
       description:
         "Un studio à Brooklyn. Nous refaisons des sites, en créons de zéro et développons des applis en Swift, Kotlin et Flutter. Voyez comment nous avons redessiné quatre marques connues.",
@@ -119,7 +129,7 @@ export const fr: Translation = {
       closerBody: "Deux minutes pour le brief. Vous recevez des questions, puis un devis ferme. Envie de passer à l’écran ? Cochez la case de la série.",
     },
     episode: {
-      metaTitle: "Épisode {n} : {business}",
+      metaTitle: "{business} : refonte du site, épisode {n}",
       nextTitle: "Votre entreprise pourrait être la prochaine.",
       skipCamera: "Lancer un projet sans caméra",
     },
@@ -129,7 +139,7 @@ export const fr: Translation = {
         website: "Exemple de refonte · site · concept indépendant",
         app: "Exemple de refonte · appli · concept indépendant",
       },
-      metaTitle: "{business} : un concept de refonte",
+      metaTitle: { website: "{business} : concept de refonte du site", app: "{business} : concept de refonte de l’appli" },
       metaDescription: {
         website: "Un concept de site indépendant. {summary}",
         app: "Un concept d’appli indépendant. {summary}",
@@ -152,7 +162,7 @@ export const fr: Translation = {
       next: "Suivant : {business}",
     },
     brief: {
-      metaTitle: "Lancer un projet",
+      metaTitle: "Demander un devis pour un site ou une appli",
       metaDescription: "Une refonte, un nouveau site créé de zéro ou une appli. Deux minutes pour le brief, puis des questions et un devis ferme.",
       label: "Lancer un projet · environ deux minutes",
       title: ["Créons", "du solide."],
@@ -232,7 +242,7 @@ export const fr: Translation = {
       },
     },
     studio: {
-      metaTitle: "Le studio",
+      metaTitle: "Studio de design web à Brooklyn",
       metaDescription:
         "Milo Visual Lab est un petit studio à Brooklyn. Nous refaisons des sites, en créons de zéro, développons des applis et filmons les refontes sous forme de série.",
       portraitTitle: "Réalisme pictural d’un garçon au sac en bandoulière",

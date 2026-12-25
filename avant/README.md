@@ -106,6 +106,15 @@ NEXT_PUBLIC_SITE_URL=https://example.com ./scripts/build-cloudflare.sh
 npx wrangler@4 dev
 ```
 
+## Search engines
+
+- Titles, descriptions and keywords: `ui.meta` and each page's `metaTitle` / `metaDescription` in `src/i18n/locales/`. Titles say what the studio does first and end with its name.
+- Structured data: `src/lib/seo.ts`. The studio and its three services are on every page, the site itself on the home page, breadcrumbs on inner pages, a `CreativeWork` on every example. Only facts the page states: no prices, ratings or phone numbers until they exist.
+- No `FAQPage` markup: Google stopped showing FAQ results in May 2026.
+- The GitHub Pages copies are `noindex` (`SITE_NOINDEX=1` in `scripts/build-pages.sh`). The Cloudflare build must not set that variable.
+
+Ownership in Google Search Console, Bing Webmaster Tools and Yandex Webmaster is proven with a DNS record, so there are no verification tags in the code. Submit `/sitemap.xml` in each. `www` has to redirect to the bare domain with a Cloudflare Redirect Rule: pages are served without the Worker, so code here can't do it.
+
 ## Paintings
 
 Images are self-hosted in `public/art/` (Wikimedia Commons files, 1920 px max). To download them again:

@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: siteConfig.seo.title, description: siteConfig.seo.description },
   alternates: { canonical: "/" },
+  // scripts/build-pages.sh sets this: the GitHub Pages copy must not compete with the real site.
+  ...(process.env.SITE_NOINDEX === "1" && { robots: { index: false } }),
 };
 
 export const viewport: Viewport = {

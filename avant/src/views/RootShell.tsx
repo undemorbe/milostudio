@@ -4,19 +4,22 @@ import "@/app/globals.css";
 import { DuotoneDefs } from "@/components/art/DuotoneDefs";
 import { Colophon } from "@/components/chrome/Colophon";
 import { Masthead } from "@/components/chrome/Masthead";
+import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/data/site-config";
 import { OG_LOCALES } from "@/i18n/config";
 import type { Site } from "@/i18n/site";
-import { studioJsonLd } from "@/lib/seo";
+import { indexing, studioJsonLd } from "@/lib/seo";
 
 export function shellMetadata({ locale, ui }: Site): Metadata {
-  const { title, shareTitle, description, shareImageAlt } = ui.meta;
+  const { title, keywords, shareTitle, description, shareImageAlt } = ui.meta;
   const images = [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: shareImageAlt }];
   return {
     metadataBase: new URL(siteConfig.siteUrl),
     title: { default: title, template: "%s · Milo Visual Lab" },
     description,
+    keywords,
     applicationName: siteConfig.shortName,
+    ...indexing(),
     openGraph: { type: "website", locale: OG_LOCALES[locale], siteName: siteConfig.shortName, title: shareTitle, description, images },
     twitter: { card: "summary_large_image", title: shareTitle, description, images },
   };
@@ -37,7 +40,7 @@ export function RootShell({ site, children, head }: Props) {
     <html lang={site.locale} className={fontVariables(site.locale)}>
       {head}
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: studioJsonLd(site) }} />
+        <JsonLd json={studioJsonLd(site)} />
         <DuotoneDefs />
         <Frame site={site}>{children}</Frame>
       </body>
